@@ -1,4 +1,38 @@
 ---
+import { optimizedImage } from "../../lib/optimized-image";
+import img1MuseumBackViewWebsiteSrc from "../../assets/9. Graduate Thesis/1. museum back view -website.png";
+import locationSrc from "../../assets/9. Graduate Thesis/Icons/location.png";
+import siteLocationHSrc from "../../assets/9. Graduate Thesis/Site location-h.png";
+import handSrc from "../../assets/9. Graduate Thesis/Icons/hand.png";
+import sITEPLANFINALCIRCLESFINALLatestSrc from "../../assets/9. Graduate Thesis/SITE PLAN_FINAL_CIRCLES_FINAL-latest.jpg";
+import siteSectionAASrc from "../../assets/9. Graduate Thesis/Site Section AA'.jpg";
+import solutionSrc from "../../assets/9. Graduate Thesis/Icons/solution.png";
+import aXOPLANSINONEABOVEOTHERSrc from "../../assets/9. Graduate Thesis/AXO_PLANS IN ONE ABOVE OTHER.jpg";
+import rolledSectionSrc from "../../assets/9. Graduate Thesis/Rolled section.png";
+import img00GROUNDMUSEUMFINALNEWSrc from "../../assets/9. Graduate Thesis/00_GROUND_MUSEUM_FINAL-NEW.png";
+import photoCameraSrc from "../../assets/9. Graduate Thesis/Icons/photo-camera.png";
+import img7DETAILSSrc from "../../assets/9. Graduate Thesis/7_DETAILS.jpg";
+import adminAerialWebsiteSrc from "../../assets/9. Graduate Thesis/admin aerial -website.png";
+import tigerSExhibitWebsiteLowerSrc from "../../assets/9. Graduate Thesis/Tiger's exhibit-website-lower.png";
+import snakeFrontViewWebsiteSrc from "../../assets/9. Graduate Thesis/snake front view-website.png";
+import elephantsBathingAreaWebsiteLowerMinSrc from "../../assets/9. Graduate Thesis/Elephants' bathing area-website-lower-min.png";
+
+const img1MuseumBackViewWebsite = await optimizedImage(img1MuseumBackViewWebsiteSrc);
+const location = await optimizedImage(locationSrc);
+const siteLocationH = await optimizedImage(siteLocationHSrc);
+const hand = await optimizedImage(handSrc);
+const sITEPLANFINALCIRCLESFINALLatest = await optimizedImage(sITEPLANFINALCIRCLESFINALLatestSrc);
+const siteSectionAA = await optimizedImage(siteSectionAASrc);
+const solution = await optimizedImage(solutionSrc);
+const aXOPLANSINONEABOVEOTHER = await optimizedImage(aXOPLANSINONEABOVEOTHERSrc);
+const rolledSection = await optimizedImage(rolledSectionSrc);
+const img00GROUNDMUSEUMFINALNEW = await optimizedImage(img00GROUNDMUSEUMFINALNEWSrc);
+const photoCamera = await optimizedImage(photoCameraSrc);
+const img7DETAILS = await optimizedImage(img7DETAILSSrc);
+const adminAerialWebsite = await optimizedImage(adminAerialWebsiteSrc);
+const tigerSExhibitWebsiteLower = await optimizedImage(tigerSExhibitWebsiteLowerSrc);
+const snakeFrontViewWebsite = await optimizedImage(snakeFrontViewWebsiteSrc);
+const elephantsBathingAreaWebsiteLowerMin = await optimizedImage(elephantsBathingAreaWebsiteLowerMinSrc);
 ---
 <html lang="en">
 <head>
@@ -290,7 +324,7 @@
       </div>
     </div>
     <div class="hero-right">
-      <img src="/9.%20Graduate%20Thesis/1.%20museum%20back%20view%20-website.png" alt="Graduate Thesis — Museum Back View" />
+      <img src={img1MuseumBackViewWebsite} alt="Graduate Thesis — Museum Back View" />
     </div>
   </div>
 
@@ -320,11 +354,11 @@
       <p>This aim to conserve native flora and fauna and bring humans closer to their co-inhabitants in an urban context led to the proposal of a 'Zoological Park'. It gives shelter to all the native non-human species struggling to survive in the wildlife due to various industrial or natural issues. The park was designed in such a way as to merge the adjacent mountain ranges of 'The Western Ghats' and house hundreds of species native to this tropical ecosystem. It also welcomes visitors, which are immersed in natural life and not vice versa.</p>
     </div>
 
-    <h2 class="section-heading" style="display: flex; align-items: center; gap: 12px; margin-top: 64px;"><img src="/9.%20Graduate%20Thesis/Icons/location.png" alt="" style="width: 28px; height: 28px; object-fit: contain;" />Site Context &amp; Challenges</h2>
+    <h2 class="section-heading" style="display: flex; align-items: center; gap: 12px; margin-top: 64px;"><img src={location} alt="" style="width: 28px; height: 28px; object-fit: contain;" />Site Context &amp; Challenges</h2>
 
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; align-items: start; margin-top: 48px; margin-bottom: 8px;">
       <div>
-        <img class="full-img" src="/9.%20Graduate%20Thesis/Site%20location-h.png" alt="Site Location — Kharghar, Mumbai" style="width: 115%;" />
+        <img class="full-img" src={siteLocationH} alt="Site Location — Kharghar, Mumbai" style="width: 115%;" />
         <p class="img-caption">Site location: Kharghar, Mumbai</p>
       </div>
       <div>
@@ -335,37 +369,37 @@
       </div>
     </div>
 
-    <h2 class="section-heading" style="display: flex; align-items: center; gap: 12px; margin-top: 64px;"><img src="/9.%20Graduate%20Thesis/Icons/hand.png" alt="" style="width: 28px; height: 28px; object-fit: contain;" />Design Proposal</h2>
+    <h2 class="section-heading" style="display: flex; align-items: center; gap: 12px; margin-top: 64px;"><img src={hand} alt="" style="width: 28px; height: 28px; object-fit: contain;" />Design Proposal</h2>
 
     <div class="body-text" style="margin-bottom: 48px;">
       <p>The proposal for the zoological park was based on an 'Ex-situ conservation' concept, which is part of the 'Pan-situ conservation' or 'Hybrid conservation' approach. Here animal enrichment is given the highest priority in a way to retain their natural behavior. So, when they are reintroduced back to the wild they can adapt to the environment.</p>
     </div>
 
-    <img class="full-img" src="/9.%20Graduate%20Thesis/SITE%20PLAN_FINAL_CIRCLES_FINAL-latest.jpg" alt="Site Plan" />
-    <img class="full-img" src="/9.%20Graduate%20Thesis/Site%20Section%20AA'.jpg" alt="Section AA'" style="margin-top: 8px;" />
+    <img class="full-img" src={sITEPLANFINALCIRCLESFINALLatest} alt="Site Plan" />
+    <img class="full-img" src={siteSectionAA} alt="Section AA'" style="margin-top: 8px;" />
     <p class="img-caption">Section AA'</p>
 
-    <h2 class="section-heading" style="display: flex; align-items: center; gap: 12px; margin-top: 64px;"><img src="/9.%20Graduate%20Thesis/Icons/solution.png" alt="" style="width: 28px; height: 28px; object-fit: contain;" />Sustainability Strategies</h2>
+    <h2 class="section-heading" style="display: flex; align-items: center; gap: 12px; margin-top: 64px;"><img src={solution} alt="" style="width: 28px; height: 28px; object-fit: contain;" />Sustainability Strategies</h2>
 
-    <img class="full-img" src="/9.%20Graduate%20Thesis/AXO_PLANS%20IN%20ONE%20ABOVE%20OTHER.jpg" alt="Axonometric and Floor Plans" />
+    <img class="full-img" src={aXOPLANSINONEABOVEOTHER} alt="Axonometric and Floor Plans" />
 
-    <img class="full-img" src="/9.%20Graduate%20Thesis/Rolled%20section.png" alt="Rolled Section" />
+    <img class="full-img" src={rolledSection} alt="Rolled Section" />
 
-    <img class="full-img" src="/9.%20Graduate%20Thesis/00_GROUND_MUSEUM_FINAL-NEW.png" alt="Ground Museum View" style="margin-top: 8px;" />
+    <img class="full-img" src={img00GROUNDMUSEUMFINALNEW} alt="Ground Museum View" style="margin-top: 8px;" />
 
-    <h2 class="section-heading" style="display: flex; align-items: center; gap: 12px; margin-top: 64px;"><img src="/9.%20Graduate%20Thesis/Icons/photo-camera.png" alt="" style="width: 28px; height: 28px; object-fit: contain;" />Construction Details &amp; Architectural Views</h2>
+    <h2 class="section-heading" style="display: flex; align-items: center; gap: 12px; margin-top: 64px;"><img src={photoCamera} alt="" style="width: 28px; height: 28px; object-fit: contain;" />Construction Details &amp; Architectural Views</h2>
 
-    <img class="full-img" src="/9.%20Graduate%20Thesis/7_DETAILS.jpg" alt="Construction Details" />
+    <img class="full-img" src={img7DETAILS} alt="Construction Details" />
     <p class="img-caption">Construction Details</p>
 
     <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 4px;">
       <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 8px;">
-        <img src="/9.%20Graduate%20Thesis/admin%20aerial%20-website.png" alt="Admin Block Aerial View" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
-        <img src="/9.%20Graduate%20Thesis/Tiger's%20exhibit-website-lower.png" alt="Tiger's Exhibit" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+        <img src={adminAerialWebsite} alt="Admin Block Aerial View" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+        <img src={tigerSExhibitWebsiteLower} alt="Tiger's Exhibit" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
       </div>
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-        <img src="/9.%20Graduate%20Thesis/snake%20front%20view-website.png" alt="Snake Exhibit Front View" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
-        <img src="/9.%20Graduate%20Thesis/Elephants'%20bathing%20area-website-lower-min.png" alt="Elephants' Bathing Area" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+        <img src={snakeFrontViewWebsite} alt="Snake Exhibit Front View" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+        <img src={elephantsBathingAreaWebsiteLowerMin} alt="Elephants' Bathing Area" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
       </div>
     </div>
     <p class="img-caption">Admin Block and Entrance Pavilion (Top Left), Amphitheater and Snake House (Bottom Left),<br/>Lookout Viewing Trail in Tiger's (Top Right), Elephants' Bathing Area (Bottom Right)</p>

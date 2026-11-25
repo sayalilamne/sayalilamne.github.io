@@ -1,4 +1,14 @@
 ---
+import { optimizedImage } from "../../lib/optimized-image";
+import img2Src from "../../assets/2. Shaping Daylight through Simulation/Part-2 (Spatial Dayalight Analysis)/2.jpg";
+import heroImageSrc from "../../assets/3. Environmnetal Performance Analysis/Hero image.png";
+import carnegieMellonUniversityAnsysHall996x55411Src from "../../assets/4. Building Performance/Carnegie-Mellon-University-Ansys-Hall-996x554-1 (1).jpg";
+import passiveHouse1Src from "../../assets/passive-house-1.png";
+
+const img2 = await optimizedImage(img2Src);
+const heroImage = await optimizedImage(heroImageSrc);
+const carnegieMellonUniversityAnsysHall996x55411 = await optimizedImage(carnegieMellonUniversityAnsysHall996x55411Src);
+const passiveHouse1 = await optimizedImage(passiveHouse1Src);
 const title = "Building Performance & Environmental Simulation";
 ---
 <html lang="en">
@@ -145,7 +155,7 @@ const title = "Building Performance & Environmental Simulation";
         <a class="cat-card reveal" href="/projects/daylight-modeling" aria-pressed="false">
           <div class="cat-card__top">
             <span class="cat-card__index">01</span>
-            <div class="cat-card__media"><span class="cat-card__fill" style="background-image: url('/2. Shaping Daylight through Simulation/Part-2 (Spatial Dayalight Analysis)/2.jpg');"></span></div>
+            <div class="cat-card__media"><span class="cat-card__fill" style={`background-image: url('${img2}');`}></span></div>
           </div>
           <div class="cat-card__text">
             <p class="cat-card__subheading">Daylight Modeling</p>
@@ -156,7 +166,7 @@ const title = "Building Performance & Environmental Simulation";
         <a class="cat-card reveal" href="/projects/energy-modeling" aria-pressed="false">
           <div class="cat-card__top">
             <span class="cat-card__index">02</span>
-            <div class="cat-card__media"><span class="cat-card__fill" style="background-image: url('/3. Environmnetal Performance Analysis/Hero image.png'); background-size: contain; background-repeat: no-repeat; background-color: #ffffff;"></span></div>
+            <div class="cat-card__media"><span class="cat-card__fill" style={`background-image: url('${heroImage}'); background-size: contain; background-repeat: no-repeat; background-color: #ffffff;`}></span></div>
           </div>
           <div class="cat-card__text">
             <p class="cat-card__subheading">Energy Modeling</p>
@@ -167,7 +177,7 @@ const title = "Building Performance & Environmental Simulation";
         <a class="cat-card reveal" href="/projects/building-performance-modeling" aria-pressed="false">
           <div class="cat-card__top">
             <span class="cat-card__index">03</span>
-            <div class="cat-card__media"><span class="cat-card__fill" style="background-image: url('/4. Building Performance/Carnegie-Mellon-University-Ansys-Hall-996x554-1 (1).jpg'); background-position: center 20%;"></span></div>
+            <div class="cat-card__media"><span class="cat-card__fill" style={`background-image: url('${carnegieMellonUniversityAnsysHall996x55411}'); background-position: center 20%;`}></span></div>
           </div>
           <div class="cat-card__text">
             <p class="cat-card__subheading">Application of Energy Modeling</p>
@@ -178,7 +188,7 @@ const title = "Building Performance & Environmental Simulation";
         <a class="cat-card reveal" href="/projects/passive-strategies" aria-pressed="false">
           <div class="cat-card__top">
             <span class="cat-card__index">04</span>
-            <div class="cat-card__media"><span class="cat-card__fill" style="background-image: url('/passive-house-1.png'); background-size: cover; background-position: center 40%;"></span></div>
+            <div class="cat-card__media"><span class="cat-card__fill" style={`background-image: url('${passiveHouse1}'); background-size: cover; background-position: center 40%;`}></span></div>
           </div>
           <div class="cat-card__text">
             <p class="cat-card__subheading">Application of Passive Design Strategies & Energy Modeling</p>

@@ -1,4 +1,32 @@
 ---
+import { optimizedImage } from "../../lib/optimized-image";
+import aerialView1PSWebsiteSrc from "../../assets/7. Waste Management Center/aerial view-1-PS-website.jpg";
+import locationSrc from "../../assets/7. Waste Management Center/Icons/location.png";
+import siteLocationSrc from "../../assets/7. Waste Management Center/Site location.jpg";
+import handSrc from "../../assets/7. Waste Management Center/Icons/hand.png";
+import flowDiagramLatest2Src from "../../assets/7. Waste Management Center/flow diagram-latest-2.png";
+import concept2Src from "../../assets/7. Waste Management Center/Concept-2.png";
+import img5WAXOSrc from "../../assets/7. Waste Management Center/5_W - AXO.jpg";
+import solutionSrc from "../../assets/7. Waste Management Center/Icons/solution.png";
+import skyDomesSrc from "../../assets/7. Waste Management Center/sky domes.png";
+import skyDome1Src from "../../assets/7. Waste Management Center/sky dome-1.png";
+import wasteManagementCentreSectinalPerspective1Src from "../../assets/7. Waste Management Center/waste management centre - sectinal perspective-1.jpg";
+import photoCameraSrc from "../../assets/7. Waste Management Center/Icons/photo-camera.png";
+import interiorViewSrc from "../../assets/7. Waste Management Center/Interior view.png";
+
+const aerialView1PSWebsite = await optimizedImage(aerialView1PSWebsiteSrc);
+const location = await optimizedImage(locationSrc);
+const siteLocation = await optimizedImage(siteLocationSrc);
+const hand = await optimizedImage(handSrc);
+const flowDiagramLatest2 = await optimizedImage(flowDiagramLatest2Src);
+const concept2 = await optimizedImage(concept2Src);
+const img5WAXO = await optimizedImage(img5WAXOSrc);
+const solution = await optimizedImage(solutionSrc);
+const skyDomes = await optimizedImage(skyDomesSrc);
+const skyDome1 = await optimizedImage(skyDome1Src);
+const wasteManagementCentreSectinalPerspective1 = await optimizedImage(wasteManagementCentreSectinalPerspective1Src);
+const photoCamera = await optimizedImage(photoCameraSrc);
+const interiorView = await optimizedImage(interiorViewSrc);
 ---
 <html lang="en">
 <head>
@@ -304,7 +332,7 @@
       </div>
     </div>
     <div class="hero-right">
-      <img src="/7. Waste Management Center/aerial view-1-PS-website.jpg" alt="Waste Management Center, Mumbai — Aerial View" />
+      <img src={aerialView1PSWebsite} alt="Waste Management Center, Mumbai — Aerial View" />
     </div>
   </div>
 
@@ -334,35 +362,35 @@
     </div>
 
     <!-- Site & Concept -->
-    <h2 class="section-heading" style="display: flex; align-items: center; gap: 12px;"><img src="/7.%20Waste%20Management%20Center/Icons/location.png" alt="" style="width: 28px; height: 28px; object-fit: contain;" />Site &amp; Challenges</h2>
+    <h2 class="section-heading" style="display: flex; align-items: center; gap: 12px;"><img src={location} alt="" style="width: 28px; height: 28px; object-fit: contain;" />Site &amp; Challenges</h2>
 
     <div style="display: flex; justify-content: center; margin-bottom: 8px;">
       <div style="max-width: 70%;">
-        <img class="full-img" src="/7. Waste Management Center/Site location.jpg" alt="Site Location — Mulund, Mumbai" />
+        <img class="full-img" src={siteLocation} alt="Site Location — Mulund, Mumbai" />
         <p class="img-caption">Site Location</p>
       </div>
     </div>
 
-    <h2 class="section-heading" style="display: flex; align-items: center; gap: 12px; margin-top: 64px;"><img src="/7.%20Waste%20Management%20Center/Icons/hand.png" alt="" style="width: 28px; height: 28px; object-fit: contain;" />Design Proposal</h2>
+    <h2 class="section-heading" style="display: flex; align-items: center; gap: 12px; margin-top: 64px;"><img src={hand} alt="" style="width: 28px; height: 28px; object-fit: contain;" />Design Proposal</h2>
 
     <div style="margin-bottom: 8px;">
-      <img class="full-img" src="/7. Waste Management Center/flow diagram-latest-2.png" alt="Flow of the Waste Management" />
+      <img class="full-img" src={flowDiagramLatest2} alt="Flow of the Waste Management" />
       <p class="img-caption" style="margin-bottom: 40px;">Flow of the Waste Management</p>
     </div>
 
-    <img class="full-img" src="/7. Waste Management Center/Concept-2.png" alt="Design Process Diagram" style="margin-top: 16px;" />
+    <img class="full-img" src={concept2} alt="Design Process Diagram" style="margin-top: 16px;" />
     <p class="img-caption" style="margin-bottom: 40px;">Design Process Diagram</p>
 
     <!-- Massing & Form -->
 
-    <img class="full-img" src="/7. Waste Management Center/5_W - AXO.jpg" alt="Isometric View" />
+    <img class="full-img" src={img5WAXO} alt="Isometric View" />
     <p class="img-caption">Isometric View</p>
 
     <!-- Solar Radiation Mapping -->
-    <h2 class="section-heading" style="display: flex; align-items: center; gap: 12px;"><img src="/7.%20Waste%20Management%20Center/Icons/solution.png" alt="" style="width: 28px; height: 28px; object-fit: contain;" />Solar Radiation Mapping &amp; Sustainable Strategies</h2>
+    <h2 class="section-heading" style="display: flex; align-items: center; gap: 12px;"><img src={solution} alt="" style="width: 28px; height: 28px; object-fit: contain;" />Solar Radiation Mapping &amp; Sustainable Strategies</h2>
 
     <div style="overflow: hidden; margin-bottom: 4px;">
-      <img style="width:100%;height:auto;display:block;margin-top:-20%;margin-bottom:-20%;" src="/7. Waste Management Center/sky domes.png" alt="Sky Dome — Total, Diffuse, and Direct Radiation" />
+      <img style="width:100%;height:auto;display:block;margin-top:-20%;margin-bottom:-20%;" src={skyDomes} alt="Sky Dome — Total, Diffuse, and Direct Radiation" />
     </div>
     <p class="img-caption">Sky Dome visualizations for solar radiation mapping over summer solstice time period</p>
 
@@ -373,17 +401,17 @@
         <p>The patches on the sky dome with higher solar radiation helped us to find the angle of orientation for the solar panels.</p>
       </div>
       <div>
-        <img style="width:100%;height:auto;display:block;" src="/7. Waste Management Center/sky dome-1.png" alt="Sky Dome — 3D Radiation Analysis" />
+        <img style="width:100%;height:auto;display:block;" src={skyDome1} alt="Sky Dome — 3D Radiation Analysis" />
       </div>
     </div>
 
-    <img class="full-img" src="/7. Waste Management Center/waste management centre - sectinal perspective-1.jpg" alt="Sectional Perspective" />
+    <img class="full-img" src={wasteManagementCentreSectinalPerspective1} alt="Sectional Perspective" />
     <p class="img-caption">Sectional Perspective Showing Sustainable Strategies Used</p>
 
     <!-- Interior Views -->
-    <h2 class="section-heading" style="display: flex; align-items: center; gap: 12px;"><img src="/7.%20Waste%20Management%20Center/Icons/photo-camera.png" alt="" style="width: 28px; height: 28px; object-fit: contain;" />Architectural Views</h2>
+    <h2 class="section-heading" style="display: flex; align-items: center; gap: 12px;"><img src={photoCamera} alt="" style="width: 28px; height: 28px; object-fit: contain;" />Architectural Views</h2>
 
-    <img class="full-img" src="/7. Waste Management Center/Interior view.png" alt="Interior Views" />
+    <img class="full-img" src={interiorView} alt="Interior Views" />
 
     <div class="body-text" style="margin-top: 24px; margin-bottom: 48px;">
       <p>Semi-open spaces such as connecting spaces with openings to frame views, staircases facing central courtyards, and courtyards on the building edges along with rooftop gardens are designed to make spaces interact with nature. Further it helps to blur the boundary between inside and outside in the public area by creating flexible spaces and opportunities to connect with surrounding landscape.</p>

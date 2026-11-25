@@ -1,4 +1,14 @@
 ---
+import { optimizedImage } from "../../lib/optimized-image";
+import latestHeroImageSrc from "../../assets/8. Rebrick Lay/Latest Hero Image.png";
+import logo2Src from "../../assets/8. Rebrick Lay/Logo-2.png";
+import methodologyDiagramSrc from "../../assets/8. Rebrick Lay/Methodology Diagram.png";
+import youtubeVideoSrc from "../../assets/8. Rebrick Lay/Results/Youtube video.png";
+
+const latestHeroImage = await optimizedImage(latestHeroImageSrc);
+const logo2 = await optimizedImage(logo2Src);
+const methodologyDiagram = await optimizedImage(methodologyDiagramSrc);
+const youtubeVideo = await optimizedImage(youtubeVideoSrc);
 ---
 <html lang="en">
 <head>
@@ -310,7 +320,7 @@
       </div>
     </div>
     <div class="hero-right">
-      <img src="/8.%20Rebrick%20Lay/Latest%20Hero%20Image.png" alt="Rebrick Lay — Brick Wall Visualization" />
+      <img src={latestHeroImage} alt="Rebrick Lay — Brick Wall Visualization" />
     </div>
   </div>
 
@@ -350,11 +360,11 @@
     </div>
 
     <div style="display: flex; justify-content: center; margin: 24px 0 0;">
-      <img style="width: 200px; height: auto;" src="/8. Rebrick Lay/Logo-2.png" alt="Rebrick Lay Plugin Logo" />
+      <img style="width: 200px; height: auto;" src={logo2} alt="Rebrick Lay Plugin Logo" />
     </div>
     <p class="img-caption" style="text-align: center; margin-bottom: 16px;">The algorithm for the plugin is divided into 6 parts from input to output.</p>
 
-    <img class="full-img" src="/8. Rebrick Lay/Methodology Diagram.png" alt="Methodology Diagram" />
+    <img class="full-img" src={methodologyDiagram} alt="Methodology Diagram" />
     <p class="img-caption" style="text-align: center;">Plugin workflow — from brick batch input to pattern output</p>
 
     <div class="body-text" style="margin-top: 48px; margin-bottom: 20px;">
@@ -362,7 +372,7 @@
     </div>
 
     <a href="https://youtu.be/-qUj-xfQrp8" target="_blank" rel="noopener noreferrer" style="display: block; position: relative; margin-bottom: 6px;">
-      <img class="full-img" src="/8.%20Rebrick%20Lay/Results/Youtube%20video.PNG" alt="Demonstration of the Grasshopper Plugin" style="margin-bottom: 0; display: block;" />
+      <img class="full-img" src={youtubeVideo} alt="Demonstration of the Grasshopper Plugin" style="margin-bottom: 0; display: block;" />
     </a>
     <p class="img-caption" style="text-align: left; margin-bottom: 4px;">Demonstration of the Grasshopper Plugin</p>
     <p class="img-caption" style="text-align: left; margin-bottom: 0;">YouTube link to the video: <a href="https://youtu.be/-qUj-xfQrp8" style="color: #db634c;">https://youtu.be/-qUj-xfQrp8</a></p>

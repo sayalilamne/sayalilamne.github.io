@@ -1,4 +1,32 @@
 ---
+import { optimizedImage } from "../../lib/optimized-image";
+import chatGPTImageJul42026104351PMSrc from "../../assets/4. Building Performance/Building Ocuupacy Schedules/ChatGPT Image Jul 4, 2026, 10_43_51 PM.png";
+import chartSrc from "../../assets/4. Building Performance/Chart.png";
+import nWElevation2Src from "../../assets/4. Building Performance/NW elevation-2.png";
+import sESrc from "../../assets/4. Building Performance/SE.png";
+import tOPSrc from "../../assets/4. Building Performance/TOP.png";
+import iESVEChart1Src from "../../assets/4. Building Performance/Building Ocuupacy Schedules/IESVE chart-1.png";
+import iESVEChart2Src from "../../assets/4. Building Performance/Building Ocuupacy Schedules/IESVE chart -2.png";
+import picture1Src from "../../assets/4. Building Performance/Building Ocuupacy Schedules/Picture1.jpg";
+import picture2Src from "../../assets/4. Building Performance/Building Ocuupacy Schedules/Picture2.jpg";
+import picture3Src from "../../assets/4. Building Performance/Building Ocuupacy Schedules/Picture3.jpg";
+import picture17Src from "../../assets/4. Building Performance/Picture17.jpg";
+import picture16Src from "../../assets/4. Building Performance/Picture16.png";
+import graphsPieChartsSrc from "../../assets/4. Building Performance/Final Model/Graphs & pie charts.png";
+
+const chatGPTImageJul42026104351PM = await optimizedImage(chatGPTImageJul42026104351PMSrc);
+const chart = await optimizedImage(chartSrc);
+const nWElevation2 = await optimizedImage(nWElevation2Src);
+const sE = await optimizedImage(sESrc);
+const tOP = await optimizedImage(tOPSrc);
+const iESVEChart1 = await optimizedImage(iESVEChart1Src);
+const iESVEChart2 = await optimizedImage(iESVEChart2Src);
+const picture1 = await optimizedImage(picture1Src);
+const picture2 = await optimizedImage(picture2Src);
+const picture3 = await optimizedImage(picture3Src);
+const picture17 = await optimizedImage(picture17Src);
+const picture16 = await optimizedImage(picture16Src);
+const graphsPieCharts = await optimizedImage(graphsPieChartsSrc);
 ---
 <html lang="en">
 <head>
@@ -402,7 +430,7 @@
       </div>
     </div>
     <div class="hero-right">
-      <img src="/4. Building Performance/Building Ocuupacy Schedules/ChatGPT Image Jul 4, 2026, 10_43_51 PM.png"
+      <img src={chatGPTImageJul42026104351PM}
            alt="Ansys Hall, Carnegie Mellon University"
            style="object-fit: cover; object-position: center calc(50% + 100px);" />
     </div>
@@ -439,11 +467,11 @@
     <!-- Chart + NW elevation side by side -->
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; align-items: end;">
       <div style="display: flex; flex-direction: column;">
-        <img class="full-img" src="/4. Building Performance/Chart.png" alt="Baseline model outline" />
+        <img class="full-img" src={chart} alt="Baseline model outline" />
         <p class="bpm-img-caption">The above image represents the outline used to create the baseline model</p>
       </div>
       <div style="display: flex; flex-direction: column;">
-        <img src="/4. Building Performance/NW elevation-2.png" alt="NW elevation" style="width: 65%; height: auto; display: block; margin-left: auto;" />
+        <img src={nWElevation2} alt="NW elevation" style="width: 65%; height: auto; display: block; margin-left: auto;" />
         <p class="bpm-img-caption">NW elevation<br />Several areas of the building are connected to adjacent buildings, making it a complex design to model.</p>
       </div>
     </div>
@@ -454,9 +482,9 @@
     <!-- Solar shading images -->
     <div style="margin-top: 24px; display: flex; flex-direction: column; align-items: center; gap: 16px;">
       <div style="width: 45%; margin: 0 auto; overflow: hidden;">
-        <img src="/4. Building Performance/SE.PNG" alt="Solar shading — SE elevation" style="width: 100%; height: auto; display: block; margin-top: -8%;" />
+        <img src={sE} alt="Solar shading — SE elevation" style="width: 100%; height: auto; display: block; margin-top: -8%;" />
       </div>
-      <img src="/4. Building Performance/TOP.PNG" alt="Solar shading — top view" style="width: 45%; height: auto; display: block;" />
+      <img src={tOP} alt="Solar shading — top view" style="width: 45%; height: auto; display: block;" />
     </div>
     <p class="bpm-img-caption">Solar shading analysis suggests that the roof and southern facade of the building receive maximum solar energy compared rest of the building.</p>
 
@@ -523,17 +551,17 @@
 
       <!-- IESVE charts column -->
       <div style="display: flex; flex-direction: column; gap: 16px; min-width: 204px; max-width: 204px;">
-        <img src="/4. Building Performance/Building Ocuupacy Schedules/IESVE chart-1.png" alt="IESVE chart 1" style="width: 100%; height: auto; display: block;" />
-        <img src="/4. Building Performance/Building Ocuupacy Schedules/IESVE chart -2.png" alt="IESVE chart 2" style="width: 100%; height: auto; display: block;" />
+        <img src={iESVEChart1} alt="IESVE chart 1" style="width: 100%; height: auto; display: block;" />
+        <img src={iESVEChart2} alt="IESVE chart 2" style="width: 100%; height: auto; display: block;" />
       </div>
     </div>
 
     <!-- Occupancy schedules -->
     <div style="width: 80%; margin: 0 auto;">
       <div class="bpm-occ-grid" style="width: 100%; margin: 0;">
-        <img src="/4. Building Performance/Building Ocuupacy Schedules/Picture1.jpg" alt="Occupancy schedule 1" />
-        <img src="/4. Building Performance/Building Ocuupacy Schedules/Picture2.jpg" alt="Occupancy schedule 2" />
-        <img src="/4. Building Performance/Building Ocuupacy Schedules/Picture3.jpg" alt="Occupancy schedule 3" />
+        <img src={picture1} alt="Occupancy schedule 1" />
+        <img src={picture2} alt="Occupancy schedule 2" />
+        <img src={picture3} alt="Occupancy schedule 3" />
       </div>
       <p class="bpm-img-caption">The default building office occupancy schedule was used with slight modifications.</p>
     </div>
@@ -567,12 +595,12 @@
     <p class="bpm-body">Parametric analysis helped to reduce EUI of the building with emphasis on building envelope thermal properties, solar shading, occupancy features, and building geometric properties.</p>
 
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: end; margin-top: 8px;">
-      <img class="full-img" src="/4. Building Performance/Picture17.jpg" alt="Parametric analysis diagram" />
-      <img class="full-img" src="/4. Building Performance/Picture16.png" alt="Key variables decreasing across iterations" />
+      <img class="full-img" src={picture17} alt="Parametric analysis diagram" />
+      <img class="full-img" src={picture16} alt="Key variables decreasing across iterations" />
     </div>
     <p class="bpm-img-caption">All the key variables decreased during the iterations</p>
 
-    <img src="/4. Building Performance/Final Model/Graphs & pie charts.png" alt="Comparison of energy consumption — baseline vs final model" style="margin-top: 16px; width: 75%; display: block; margin-left: auto; margin-right: auto; clip-path: inset(0 0 8% 0);" />
+    <img src={graphsPieCharts} alt="Comparison of energy consumption — baseline vs final model" style="margin-top: 16px; width: 75%; display: block; margin-left: auto; margin-right: auto; clip-path: inset(0 0 8% 0);" />
     <p class="bpm-img-caption" style="margin-top: -80px;">Comparison of Energy Consumption by End Use, Fuel Type, and Peak Usage</p>
 
     <p class="bpm-sub-label">Conclusion &amp; Recommendations</p>

@@ -1,4 +1,36 @@
 ---
+import { optimizedImage } from "../../lib/optimized-image";
+import img2Src from "../../assets/2. Shaping Daylight through Simulation/Part-2 (Spatial Dayalight Analysis)/2.jpg";
+import perSrc from "../../assets/2. Shaping Daylight through Simulation/Part-1 (Desiging Spaces)/per.png";
+import iso3Src from "../../assets/2. Shaping Daylight through Simulation/Part-1 (Desiging Spaces)/iso-3.png";
+import img21Src from "../../assets/2. Shaping Daylight through Simulation/Part-1 (Desiging Spaces)/2_1.png";
+import img32Src from "../../assets/2. Shaping Daylight through Simulation/Part-1 (Desiging Spaces)/3_2.png";
+import inforgraphSrc from "../../assets/2. Shaping Daylight through Simulation/Part-2 (Spatial Dayalight Analysis)/Inforgraph.png";
+import baselineIsoSrc from "../../assets/2. Shaping Daylight through Simulation/Part-3 (Glare Analysis)/Baseline-iso.jpg";
+import baselinePerez6270830Direct488Diffuse218Src from "../../assets/2. Shaping Daylight through Simulation/Part-3 (Glare Analysis)/Baseline Perez 6.27.08.30 Direct_488 Diffuse_218.png";
+import isoSrc from "../../assets/2. Shaping Daylight through Simulation/Part-3 (Glare Analysis)/Iso.jpg";
+import finalPerez7191130Direct329Diffuse412Src from "../../assets/2. Shaping Daylight through Simulation/Part-3 (Glare Analysis)/Final Perez 7.19.11.30 Direct_329 Diffuse_412.png";
+import furnitureSrc from "../../assets/2. Shaping Daylight through Simulation/Part-3 (Glare Analysis)/Furniture.jpg";
+import iso1Src from "../../assets/2. Shaping Daylight through Simulation/Part-3 (Glare Analysis)/Iso_1.jpg";
+import img3CafeteriaPerez6270830Direct488Diffuse218Src from "../../assets/2. Shaping Daylight through Simulation/Part-3 (Glare Analysis)/3 Cafeteria Perez 6.27.08.30 Direct_488 Diffuse_218.png";
+import furniture1Src from "../../assets/2. Shaping Daylight through Simulation/Part-3 (Glare Analysis)/furniture_1.jpg";
+import img42Src from "../../assets/2. Shaping Daylight through Simulation/Part-3 (Glare Analysis)/4_2.png";
+
+const img2 = await optimizedImage(img2Src);
+const per = await optimizedImage(perSrc);
+const iso3 = await optimizedImage(iso3Src);
+const img21 = await optimizedImage(img21Src);
+const img32 = await optimizedImage(img32Src);
+const inforgraph = await optimizedImage(inforgraphSrc);
+const baselineIso = await optimizedImage(baselineIsoSrc);
+const baselinePerez6270830Direct488Diffuse218 = await optimizedImage(baselinePerez6270830Direct488Diffuse218Src);
+const iso = await optimizedImage(isoSrc);
+const finalPerez7191130Direct329Diffuse412 = await optimizedImage(finalPerez7191130Direct329Diffuse412Src);
+const furniture = await optimizedImage(furnitureSrc);
+const iso1 = await optimizedImage(iso1Src);
+const img3CafeteriaPerez6270830Direct488Diffuse218 = await optimizedImage(img3CafeteriaPerez6270830Direct488Diffuse218Src);
+const furniture1 = await optimizedImage(furniture1Src);
+const img42 = await optimizedImage(img42Src);
 ---
 <html lang="en">
 <head>
@@ -457,7 +489,7 @@
       </div>
     </div>
     <div class="hero-right">
-      <img src="/2. Shaping Daylight through Simulation/Part-2 (Spatial Dayalight Analysis)/2.jpg"
+      <img src={img2}
            alt="Spatial daylight analysis overview"
            style="object-fit: cover; object-position: center;" />
     </div>
@@ -519,11 +551,11 @@
       <div class="space-col">
         <p class="space-label">'Quiet' Library</p>
         <div class="img-item">
-          <img src="/2. Shaping Daylight through Simulation/Part-1 (Desiging Spaces)/per.png"
+          <img src={per}
                alt="Quiet Library — exterior view" />
         </div>
         <div class="img-item" style="margin-top:24px;">
-          <img src="/2. Shaping Daylight through Simulation/Part-1 (Desiging Spaces)/iso-3.png"
+          <img src={iso3}
                alt="Quiet Library — interior cutaway" />
         </div>
         <p class="space-caption">The two barrel-vaulted roofs comprise the central skylight and a central reflector brings diffused light &amp; the glazing on the East &amp; West facades with operable windows helps natural light &amp; ventilation</p>
@@ -533,11 +565,11 @@
       <div class="space-col">
         <p class="space-label">'Dynamic' Cafeteria</p>
         <div class="img-item">
-          <img src="/2. Shaping Daylight through Simulation/Part-1 (Desiging Spaces)/2_1.png"
+          <img src={img21}
                alt="Dynamic Cafeteria — exterior view" />
         </div>
         <div class="img-item" style="margin-top:24px;">
-          <img src="/2. Shaping Daylight through Simulation/Part-1 (Desiging Spaces)/3_2.png"
+          <img src={img32}
                alt="Dynamic Cafeteria — interior view" />
         </div>
         <p class="space-caption">The dynamic nature of the cafes is conceptually transformed into the facade of the building creating constantly evolving patterns with the cycle of day &amp; night.</p>
@@ -556,7 +588,7 @@
 
     <!-- Infographic: full simulation results matrix for both spaces -->
     <div class="figure-box" style="border:none; padding:0;">
-      <img src="/2. Shaping Daylight through Simulation/Part-2 (Spatial Dayalight Analysis)/Inforgraph.png"
+      <img src={inforgraph}
            alt="Simulation results for different design iterations — sDA and ASE comparison for Quiet Library and Dynamic Cafeteria" />
     </div>
     <p class="img-caption">Simulation Results for Different Design Iterations — sDA<sub>300/50%</sub> &amp; ASE<sub>1000,250</sub> comparison across Baseline, Light Shelf, Vertical Louvers, and Optimized Case for both spaces</p>
@@ -591,11 +623,11 @@
         <!-- Row 1 -->
         <div class="glare-pair-row">
           <div class="glare-iso">
-            <img src="/2. Shaping Daylight through Simulation/Part-3 (Glare Analysis)/Baseline-iso.jpg"
+            <img src={baselineIso}
                  alt="Library baseline glare — isometric" />
           </div>
           <div class="glare-hdr">
-            <img src="/2. Shaping Daylight through Simulation/Part-3 (Glare Analysis)/Baseline Perez 6.27.08.30 Direct_488 Diffuse_218.png"
+            <img src={baselinePerez6270830Direct488Diffuse218}
                  alt="Library baseline — HDR fisheye" />
           </div>
         </div>
@@ -603,18 +635,18 @@
         <!-- Row 2 -->
         <div class="glare-pair-row">
           <div class="glare-iso">
-            <img src="/2. Shaping Daylight through Simulation/Part-3 (Glare Analysis)/Iso.jpg"
+            <img src={iso}
                  alt="Library iteration glare — isometric" />
           </div>
           <div class="glare-hdr">
-            <img src="/2. Shaping Daylight through Simulation/Part-3 (Glare Analysis)/Final Perez 7.19.11.30 Direct_329 Diffuse_412.png"
+            <img src={finalPerez7191130Direct329Diffuse412}
                  alt="Library iteration — HDR fisheye" />
           </div>
         </div>
 
         <!-- Row 3: optimized -->
         <div class="glare-optimized-img">
-          <img src="/2. Shaping Daylight through Simulation/Part-3 (Glare Analysis)/Furniture.jpg"
+          <img src={furniture}
                alt="Library optimized — isometric" />
         </div>
 
@@ -650,11 +682,11 @@
         <!-- Row 1 -->
         <div class="glare-pair-row">
           <div class="glare-iso">
-            <img src="/2. Shaping Daylight through Simulation/Part-3 (Glare Analysis)/Iso_1.jpg"
+            <img src={iso1}
                  alt="Cafeteria baseline glare — isometric" />
           </div>
           <div class="glare-hdr">
-            <img src="/2. Shaping Daylight through Simulation/Part-3 (Glare Analysis)/3 Cafeteria Perez 6.27.08.30 Direct_488 Diffuse_218.png"
+            <img src={img3CafeteriaPerez6270830Direct488Diffuse218}
                  alt="Cafeteria baseline — HDR fisheye" />
           </div>
         </div>
@@ -662,18 +694,18 @@
         <!-- Row 2 -->
         <div class="glare-pair-row">
           <div class="glare-iso">
-            <img src="/2. Shaping Daylight through Simulation/Part-3 (Glare Analysis)/furniture_1.jpg"
+            <img src={furniture1}
                  alt="Cafeteria iteration glare — isometric" />
           </div>
           <div class="glare-hdr">
-            <img src="/2. Shaping Daylight through Simulation/Part-3 (Glare Analysis)/4_2.png"
+            <img src={img42}
                  alt="Cafeteria iteration — HDR fisheye" />
           </div>
         </div>
 
         <!-- Row 3: optimized -->
         <div class="glare-optimized-img">
-          <img src="/2. Shaping Daylight through Simulation/Part-3 (Glare Analysis)/Iso.jpg"
+          <img src={iso}
                alt="Cafeteria optimized — isometric" />
         </div>
 

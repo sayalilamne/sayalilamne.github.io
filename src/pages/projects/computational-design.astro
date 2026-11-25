@@ -1,4 +1,12 @@
 ---
+import { optimizedImage } from "../../lib/optimized-image";
+import aerialView1PSWebsiteSrc from "../../assets/7. Waste Management Center/aerial view-1-PS-website.jpg";
+import img44Src from "../../assets/8. Rebrick Lay/Results/4_4.png";
+import img1MuseumBackViewWebsiteSrc from "../../assets/9. Graduate Thesis/1. museum back view -website.png";
+
+const aerialView1PSWebsite = await optimizedImage(aerialView1PSWebsiteSrc);
+const img44 = await optimizedImage(img44Src);
+const img1MuseumBackViewWebsite = await optimizedImage(img1MuseumBackViewWebsiteSrc);
 const title = "Computational & Regenerative Design";
 ---
 <html lang="en">
@@ -145,7 +153,7 @@ const title = "Computational & Regenerative Design";
       <a class="cat-card reveal" href="/projects/waste-management-center" aria-pressed="false">
         <div class="cat-card__top">
           <span class="cat-card__index">01</span>
-          <div class="cat-card__media"><span class="cat-card__fill" style="background-image: url('/7.%20Waste%20Management%20Center/aerial%20view-1-PS-website.jpg'); background-position: center 30%;"></span></div>
+          <div class="cat-card__media"><span class="cat-card__fill" style={`background-image: url('${aerialView1PSWebsite}'); background-position: center 30%;`}></span></div>
         </div>
         <div class="cat-card__text">
           <p class="cat-card__subheading">Application of Sustainable Design Strategies</p>
@@ -156,7 +164,7 @@ const title = "Computational & Regenerative Design";
       <a class="cat-card reveal" href="/projects/rebrick-lay" aria-pressed="false">
         <div class="cat-card__top">
           <span class="cat-card__index">02</span>
-          <div class="cat-card__media" style="background-color: #ffffff;"><span class="cat-card__fill" style="background-image: url('/8.%20Rebrick%20Lay/Results/4_4.png'); background-color: transparent; background-size: cover; background-position: center;"></span></div>
+          <div class="cat-card__media" style="background-color: #ffffff;"><span class="cat-card__fill" style={`background-image: url('${img44}'); background-color: transparent; background-size: cover; background-position: center;`}></span></div>
         </div>
         <div class="cat-card__text">
           <p class="cat-card__subheading">Application of Computational Design for Sustainability</p>
@@ -167,7 +175,7 @@ const title = "Computational & Regenerative Design";
       <a class="cat-card reveal" href="/projects/graduate-thesis" aria-pressed="false">
         <div class="cat-card__top">
           <span class="cat-card__index">03</span>
-          <div class="cat-card__media"><span class="cat-card__fill" style="background-image: url('/9.%20Graduate%20Thesis/1.%20museum%20back%20view%20-website.png'); background-size: cover; background-position: center;"></span></div>
+          <div class="cat-card__media"><span class="cat-card__fill" style={`background-image: url('${img1MuseumBackViewWebsite}'); background-size: cover; background-position: center;`}></span></div>
         </div>
         <div class="cat-card__text">
           <p class="cat-card__subheading">Graduate Thesis - Application of Sustainable Design Strategies</p>

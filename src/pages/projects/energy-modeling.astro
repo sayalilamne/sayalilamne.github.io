@@ -1,4 +1,30 @@
 ---
+import { optimizedImage } from "../../lib/optimized-image";
+import heroImageSrc from "../../assets/3. Environmnetal Performance Analysis/Hero image.png";
+import twoChartsSrc from "../../assets/3. Environmnetal Performance Analysis/Two Charts.png";
+import picture11Src from "../../assets/3. Environmnetal Performance Analysis/B. Thermal Radiation Studies/Picture1_1.png";
+import img4bSpatialThermalComfortANalysisSrc from "../../assets/3. Environmnetal Performance Analysis/B. Thermal Radiation Studies/4b-Spatial Thermal Comfort ANalysis.png";
+import spatialComfort12Src from "../../assets/3. Environmnetal Performance Analysis/B. Thermal Radiation Studies/Spatial comfort-12.png";
+import spatialComfort21Src from "../../assets/3. Environmnetal Performance Analysis/B. Thermal Radiation Studies/spatial comfort -21.png";
+import hourlyHeatLossSrc from "../../assets/3. Environmnetal Performance Analysis/B. Thermal Radiation Studies/Hourly heat loss.png";
+import hourlyHeatGainSrc from "../../assets/3. Environmnetal Performance Analysis/B. Thermal Radiation Studies/hourly heat gain.png";
+import openOfficeSrc from "../../assets/3. Environmnetal Performance Analysis/B. Thermal Radiation Studies/Open office.png";
+import conferenceRoomSrc from "../../assets/3. Environmnetal Performance Analysis/B. Thermal Radiation Studies/conference room.png";
+import img4fWHoleBuildingEnergyConsumptionSrc from "../../assets/3. Environmnetal Performance Analysis/SED-2 Effects of Building Orientation/4f-WHole Building Energy Consumption.png";
+import graphSrc from "../../assets/3. Environmnetal Performance Analysis/B. Thermal Radiation Studies/Graph.png";
+
+const heroImage = await optimizedImage(heroImageSrc);
+const twoCharts = await optimizedImage(twoChartsSrc);
+const picture11 = await optimizedImage(picture11Src);
+const img4bSpatialThermalComfortANalysis = await optimizedImage(img4bSpatialThermalComfortANalysisSrc);
+const spatialComfort12 = await optimizedImage(spatialComfort12Src);
+const spatialComfort21 = await optimizedImage(spatialComfort21Src);
+const hourlyHeatLoss = await optimizedImage(hourlyHeatLossSrc);
+const hourlyHeatGain = await optimizedImage(hourlyHeatGainSrc);
+const openOffice = await optimizedImage(openOfficeSrc);
+const conferenceRoom = await optimizedImage(conferenceRoomSrc);
+const img4fWHoleBuildingEnergyConsumption = await optimizedImage(img4fWHoleBuildingEnergyConsumptionSrc);
+const graph = await optimizedImage(graphSrc);
 ---
 <html lang="en">
 <head>
@@ -456,7 +482,7 @@
       </div>
     </div>
     <div class="hero-right">
-      <img src="/3. Environmnetal Performance Analysis/Hero image.png"
+      <img src={heroImage}
            alt="Environmental Performance Simulation — hero"
            style="object-fit: cover; object-position: center;" />
     </div>
@@ -502,7 +528,7 @@
 
     <!-- Bar charts side by side -->
     <div style="margin-top:32px;">
-      <img class="full-img" src="/3. Environmnetal Performance Analysis/Two Charts.png"
+      <img class="full-img" src={twoCharts}
            alt="Comparison of Total SED on different surfaces and orientations" />
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:0 48px; margin-top:6px;">
         <p class="img-caption" style="text-align:center; font-style:italic;">Comparison of Total SED on different surfaces</p>
@@ -536,7 +562,7 @@
       </p>
 
       <div class="img-item" style="margin: 16px auto; width: 60%;">
-        <img src="/3. Environmnetal Performance Analysis/B. Thermal Radiation Studies/Picture1_1.png" alt="Thermal radiation study overview" />
+        <img src={picture11} alt="Thermal radiation study overview" />
       </div>
 
       <p class="thermal-sub-label" style="margin-top:24px;">Spatial Thermal Comfort Analysis</p>
@@ -549,17 +575,17 @@
 
       <!-- Grasshopper spatial comfort setup -->
       <div class="img-item" style="margin: 20px auto; width: 64%;">
-        <img src="/3. Environmnetal Performance Analysis/B. Thermal Radiation Studies/4b-Spatial Thermal Comfort ANalysis.png" alt="Run Spatial Comfort — Grasshopper setup" />
+        <img src={img4bSpatialThermalComfortANalysis} alt="Run Spatial Comfort — Grasshopper setup" />
       </div>
 
       <!-- Coldest/Hottest day spatial comfort -->
       <div class="grid-2" style="margin-bottom:8px; width: 64%; margin-left: auto; margin-right: auto;">
         <div class="img-item">
-          <img src="/3. Environmnetal Performance Analysis/B. Thermal Radiation Studies/Spatial comfort-12.png" alt="Coldest day spatial comfort" />
+          <img src={spatialComfort12} alt="Coldest day spatial comfort" />
           <span class="img-item-caption" style="font-style:italic;">1. Coldest day (Jan 08)</span>
         </div>
         <div class="img-item">
-          <img src="/3. Environmnetal Performance Analysis/B. Thermal Radiation Studies/spatial comfort -21.png" alt="Hottest day spatial comfort" />
+          <img src={spatialComfort21} alt="Hottest day spatial comfort" />
           <span class="img-item-caption" style="font-style:italic;">2. Hottest day (April 29)</span>
         </div>
       </div>
@@ -595,11 +621,11 @@
       <!-- Heat Loss & Gain side by side -->
       <div class="grid-2" style="margin-top:24px; margin-bottom:8px; align-items: start;">
         <div class="img-item">
-          <img src="/3. Environmnetal Performance Analysis/B. Thermal Radiation Studies/Hourly heat loss.png" alt="Open Office Heat Loss — January 21" style="width:100%; height:260px; object-fit:contain; object-position:left;" />
+          <img src={hourlyHeatLoss} alt="Open Office Heat Loss — January 21" style="width:100%; height:260px; object-fit:contain; object-position:left;" />
           <span class="img-item-caption" style="font-style:italic;">Heat Loss for the Open Office on January 21</span>
         </div>
         <div class="img-item">
-          <img src="/3. Environmnetal Performance Analysis/B. Thermal Radiation Studies/hourly heat gain.png" alt="Open Office Heat Gain — July 21" style="width:100%; height:260px; object-fit:contain; object-position:left;" />
+          <img src={hourlyHeatGain} alt="Open Office Heat Gain — July 21" style="width:100%; height:260px; object-fit:contain; object-position:left;" />
           <span class="img-item-caption" style="font-style:italic;">Heat Gain for the Open Office on July 21</span>
         </div>
       </div>
@@ -613,11 +639,11 @@
 
       <div class="grid-2" style="margin-bottom:8px; margin-top:16px; width: 75%; margin-left: auto; margin-right: auto;">
         <div class="img-item">
-          <img src="/3. Environmnetal Performance Analysis/B. Thermal Radiation Studies/Open office.png" alt="Open Office Heating & Cooling Energy Consumption" />
+          <img src={openOffice} alt="Open Office Heating & Cooling Energy Consumption" />
           <span class="img-item-caption" style="font-style:italic;">Open Office</span>
         </div>
         <div class="img-item">
-          <img src="/3. Environmnetal Performance Analysis/B. Thermal Radiation Studies/conference room.png" alt="Conference Heating & Cooling Energy Consumption" />
+          <img src={conferenceRoom} alt="Conference Heating & Cooling Energy Consumption" />
           <span class="img-item-caption" style="font-style:italic;">Closed Conference Room</span>
         </div>
       </div>
@@ -632,7 +658,7 @@
       </p>
 
       <div class="img-item" style="margin: 16px auto; width: 29%;">
-        <img src="/3. Environmnetal Performance Analysis/SED-2 Effects of Building Orientation/4f-WHole Building Energy Consumption.png" alt="Whole Building Energy Consumption" />
+        <img src={img4fWHoleBuildingEnergyConsumption} alt="Whole Building Energy Consumption" />
       </div>
 
       <div style="width:90%; margin-left:auto; margin-right:auto;">
@@ -705,7 +731,7 @@
 
       <!-- HVAC Performances bar chart -->
       <div class="img-item" style="margin-bottom:6px; width: 60%; margin-left: auto; margin-right: auto;">
-        <img src="/3. Environmnetal Performance Analysis/B. Thermal Radiation Studies/Graph.png" alt="Performances of HVAC Systems" />
+        <img src={graph} alt="Performances of HVAC Systems" />
       </div>
       <p class="img-caption" style="font-style:italic; margin-bottom:20px;">Comparison of overall building performance for proposed iterations in HVAC systems with the baseline</p>
 

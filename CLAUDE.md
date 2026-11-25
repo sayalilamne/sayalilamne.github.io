@@ -28,7 +28,21 @@ The brand terracotta is `#DB634C` (hover `#C2503A`); the secondary gray for body
 
 A small **inline `<script is:inline>` at the end of `<body>`** drives two behaviors with no framework: (1) an `IntersectionObserver` that adds `.is-visible` to every `.reveal` element as it scrolls into view (translateY + fade, staggered via `transitionDelay`), and (2) single-select card behavior — clicking/Enter/Space on a `.cat-card` toggles `.is-active` (and `aria-pressed`), clearing it from the previously selected card. There is no React/Framer Motion despite any request phrasing; keep new interactivity in this vanilla script.
 
-Static assets (the hero GIFs `facade-*.gif`, `portrait.jpg`, favicons) live in [public/](public/) and are referenced by absolute path (e.g. `src="/portrait.jpg"`). The `compiled-content/` directory holds source design assets and is git-ignored / not served.
+**Images** (PNG/JPG/WebP) live in [src/assets/](src/assets/), mirroring the project folder names, and go through Astro's image pipeline so each build ships resized (max 2560px wide) WebP copies instead of the multi-megabyte originals. To use one in a page, import it in the frontmatter and pass it through the helper in [src/lib/optimized-image.ts](src/lib/optimized-image.ts):
+
+```astro
+---
+import { optimizedImage } from '../../lib/optimized-image';
+import heroSrc from '../../assets/7. Waste Management Center/aerial view-1-PS-website.jpg';
+const hero = await optimizedImage(heroSrc);
+---
+<img src={hero} alt="…" />                                  <!-- or, for backgrounds: -->
+<span style={`background-image: url('${hero}')`}></span>
+```
+
+Keep plain `<img>` rather than Astro's `<Image>` (which adds `width`/`height` attributes that would shift the hand-tuned layouts), and don't read properties of the imported image (e.g. `heroSrc.width`) in page code — Astro then ships the full-size original too. Files in `src/assets/` that no page imports are simply not deployed. The deploy workflow caches Astro's processed images (`node_modules/.astro`) so only new/changed images are reprocessed.
+
+[public/](public/) now holds only files served as-is: the animated GIFs (`facade-*.gif`, `Brick-wall.gif`, `Site-forming.gif` — Astro would flatten them to a still frame) and the favicons, referenced by absolute path (e.g. `src="/facade-3.gif"`). The `compiled-content/` directory holds source design assets and is git-ignored / not served.
 
 ### Layout notes for index.astro
 

@@ -1,4 +1,44 @@
 ---
+import { optimizedImage } from "../../lib/optimized-image";
+import img1Src from "../../assets/5. Passive Strategies (Arun & Maryam's House)/1.png";
+import plan3Src from "../../assets/5. Passive Strategies (Arun & Maryam's House)/Plan_3.png";
+import sec1Src from "../../assets/5. Passive Strategies (Arun & Maryam's House)/sec-1.png";
+import sec2Src from "../../assets/5. Passive Strategies (Arun & Maryam's House)/sec-2.png";
+import roof1Src from "../../assets/5. Passive Strategies (Arun & Maryam's House)/roof-1.png";
+import picture72Src from "../../assets/5. Passive Strategies (Arun & Maryam's House)/Picture7_2.png";
+import picture9Src from "../../assets/5. Passive Strategies (Arun & Maryam's House)/Picture9.png";
+import screenshot20260530123758Src from "../../assets/5. Passive Strategies (Arun & Maryam's House)/Screenshot 2026-05-30 123758.png";
+import screenshot20260530123806Src from "../../assets/5. Passive Strategies (Arun & Maryam's House)/Screenshot 2026-05-30 123806.png";
+import dynaflexultraApp2182116x6Src from "../../assets/5. Passive Strategies (Arun & Maryam's House)/dynaflexultra_app2_18211_6x6.jpg";
+import img416zBdMtk1LSrc from "../../assets/5. Passive Strategies (Arun & Maryam's House)/416zBdMtk1L.jpg";
+import bulbsSrc from "../../assets/5. Passive Strategies (Arun & Maryam's House)/Bulbs.jpg";
+import img180ssUs8xxThumb1621471460402117Src from "../../assets/5. Passive Strategies (Arun & Maryam's House)/180ss_us_8xx_thumb_1__62147.1460402117.jpg";
+import img513R9IkiPHSACSL1500Src from "../../assets/5. Passive Strategies (Arun & Maryam's House)/513R9IkiPHS._AC_SL1500_.jpg";
+import picture16Src from "../../assets/5. Passive Strategies (Arun & Maryam's House)/Picture16.png";
+import whiteMaytagTopLoadWashersMvw7230hwE1600Src from "../../assets/5. Passive Strategies (Arun & Maryam's House)/white-maytag-top-load-washers-mvw7230hw-e1_600.webp";
+import picture8Src from "../../assets/5. Passive Strategies (Arun & Maryam's House)/Picture8.png";
+import img81Umm1wVASACSL1500Src from "../../assets/5. Passive Strategies (Arun & Maryam's House)/81Umm1w+VAS._AC_SL1500_.jpg";
+import germanySolarSrc from "../../assets/5. Passive Strategies (Arun & Maryam's House)/germany-solar.jpg";
+
+const img1 = await optimizedImage(img1Src);
+const plan3 = await optimizedImage(plan3Src);
+const sec1 = await optimizedImage(sec1Src);
+const sec2 = await optimizedImage(sec2Src);
+const roof1 = await optimizedImage(roof1Src);
+const picture72 = await optimizedImage(picture72Src);
+const picture9 = await optimizedImage(picture9Src);
+const screenshot20260530123758 = await optimizedImage(screenshot20260530123758Src);
+const screenshot20260530123806 = await optimizedImage(screenshot20260530123806Src);
+const dynaflexultraApp2182116x6 = await optimizedImage(dynaflexultraApp2182116x6Src);
+const img416zBdMtk1L = await optimizedImage(img416zBdMtk1LSrc);
+const bulbs = await optimizedImage(bulbsSrc);
+const img180ssUs8xxThumb1621471460402117 = await optimizedImage(img180ssUs8xxThumb1621471460402117Src);
+const img513R9IkiPHSACSL1500 = await optimizedImage(img513R9IkiPHSACSL1500Src);
+const picture16 = await optimizedImage(picture16Src);
+const whiteMaytagTopLoadWashersMvw7230hwE1600 = await optimizedImage(whiteMaytagTopLoadWashersMvw7230hwE1600Src);
+const picture8 = await optimizedImage(picture8Src);
+const img81Umm1wVASACSL1500 = await optimizedImage(img81Umm1wVASACSL1500Src);
+const germanySolar = await optimizedImage(germanySolarSrc);
 ---
 <html lang="en">
 <head>
@@ -431,7 +471,7 @@
       </div>
     </div>
     <div class="hero-right">
-      <img src="/5. Passive Strategies (Arun & Maryam's House)/1.png"
+      <img src={img1}
            alt="Passive Strategies — Arun &amp; Maryam's House"
            style="object-fit: cover; object-position: center;" />
     </div>
@@ -478,12 +518,12 @@
     <h2 class="section-heading">Existing Building Construction Details</h2>
     <div class="ps-plan-grid" style="margin-top: 16px;">
       <div class="ps-plan-left">
-        <img class="full-img" src="/5. Passive Strategies (Arun & Maryam's House)/Plan_3.png" alt="Floor plan — mechanically heated zones" />
+        <img class="full-img" src={plan3} alt="Floor plan — mechanically heated zones" />
       </div>
       <div class="ps-plan-right">
-        <img class="full-img" src="/5. Passive Strategies (Arun & Maryam's House)/sec-1.png" alt="Section AA'" />
+        <img class="full-img" src={sec1} alt="Section AA'" />
         <p class="ps-sub-caption">Section AA'</p>
-        <img class="full-img" src="/5. Passive Strategies (Arun & Maryam's House)/sec-2.png" alt="Section BB'" style="margin-top: 16px;" />
+        <img class="full-img" src={sec2} alt="Section BB'" style="margin-top: 16px;" />
         <p class="ps-sub-caption">Section BB'</p>
       </div>
     </div>
@@ -492,7 +532,7 @@
     <!-- Detail R-1: Roof -->
     <div class="ps-detail-row" style="margin-top: 48px;">
       <div class="ps-detail-left">
-        <img class="full-img" src="/5. Passive Strategies (Arun & Maryam's House)/roof-1.png" alt="Detail R-1 — Roof to wall junction" />
+        <img class="full-img" src={roof1} alt="Detail R-1 — Roof to wall junction" />
         <p class="ps-sub-caption">Detail R-1 (Roof to wall Junction)</p>
       </div>
       <div class="ps-detail-right">
@@ -526,7 +566,7 @@
     <!-- Detail W-1: Wall -->
     <div class="ps-detail-row" style="margin-top: 40px;">
       <div class="ps-detail-left">
-        <img class="full-img" src="/5. Passive Strategies (Arun & Maryam's House)/Picture7_2.png" alt="Detail W-1 — External wall assembly" />
+        <img class="full-img" src={picture72} alt="Detail W-1 — External wall assembly" />
         <p class="ps-sub-caption">Detail W-1 (External wall assembly)</p>
       </div>
       <div class="ps-detail-right">
@@ -560,7 +600,7 @@
     <!-- Detail G-1: Window -->
     <div class="ps-detail-row" style="margin-top: 40px;">
       <div class="ps-detail-left">
-        <img class="full-img" src="/5. Passive Strategies (Arun & Maryam's House)/Picture9.png" alt="Detail G-1 — Window assembly" />
+        <img class="full-img" src={picture9} alt="Detail G-1 — Window assembly" />
         <p class="ps-sub-caption">Detail G-1 (Window assembly)</p>
       </div>
       <div class="ps-detail-right">
@@ -698,11 +738,11 @@
     <!-- Two pie charts side by side -->
     <div class="ps-pie-grid" style="margin-top: 40px;">
       <div class="ps-pie-item">
-        <img class="full-img" src="/5. Passive Strategies (Arun & Maryam's House)/Screenshot 2026-05-30 123758.png" alt="Breakdown of Heat Loss Sources" />
+        <img class="full-img" src={screenshot20260530123758} alt="Breakdown of Heat Loss Sources" />
         <p class="img-caption">Breakdown of Heat Loss Sources</p>
       </div>
       <div class="ps-pie-item">
-        <img class="full-img" src="/5. Passive Strategies (Arun & Maryam's House)/Screenshot 2026-05-30 123806.png" alt="Breakdown of Energy Consumption Sources" />
+        <img class="full-img" src={screenshot20260530123806} alt="Breakdown of Energy Consumption Sources" />
         <p class="img-caption">Breakdown of Energy Consumption Sources</p>
       </div>
     </div>
@@ -735,7 +775,7 @@
             <td>Caulking</td>
             <td>Infiltration Reduction</td>
             <td>Dynaflex Ultra 10.1 Oz Clear Advanced Exterior Sealant (DAP)</td>
-            <td class="ps-retro-img"><img src="/5. Passive Strategies (Arun & Maryam's House)/dynaflexultra_app2_18211_6x6.jpg" alt="Dynaflex Ultra" /></td>
+            <td class="ps-retro-img"><img src={dynaflexultraApp2182116x6} alt="Dynaflex Ultra" /></td>
             <td>Cost/Unit: $6.98,<br />No. of Units: 6,10<br />Total Cost: 111.58/-</td>
             <td rowspan="2">Previous Infiltration UA: 1,370.34 Btu/hr°F<br />New Infiltration UA: 1,096.28 Btu/hr°F<br />Previous Annual Energy Cost: $3,024/-<br />New Annual Energy Cost: $2,420/-<br />Annual Money Saved: $604.80/-<br />Payback: 2 months</td>
           </tr>
@@ -744,7 +784,7 @@
             <td>Weatherstripping</td>
             <td>Infiltration Reduction</td>
             <td>MOPMS Draft Stopper Sweep, Door Weatherproofing Stripping</td>
-            <td class="ps-retro-img"><img src="/5. Passive Strategies (Arun & Maryam's House)/416zBdMtk1L.jpg" alt="Weatherstripping" /></td>
+            <td class="ps-retro-img"><img src={img416zBdMtk1L} alt="Weatherstripping" /></td>
             <td></td>
           </tr>
           <!-- Row 2: Light Bulbs -->
@@ -753,7 +793,7 @@
             <td>Light Bulbs</td>
             <td>Energy Efficiency</td>
             <td>LED Bulbs</td>
-            <td class="ps-retro-img"><img src="/5. Passive Strategies (Arun & Maryam's House)/Bulbs.jpg" alt="LED Bulbs" /></td>
+            <td class="ps-retro-img"><img src={bulbs} alt="LED Bulbs" /></td>
             <td>Cost/Unit: $5.23/-<br />No. of Units: 2<br />Total Cost: $10.46/-</td>
             <td>Previous Annual Energy: 1024 kWh (Lighting)<br />New Annual Energy: 1,008.4 kWh<br />Previous Annual Energy Cost: $3,024/-<br />New Annual Energy Cost: $2,978/-<br />Annual Money Saved: $46.00/-<br />Payback: 2 months</td>
           </tr>
@@ -763,7 +803,7 @@
             <td>Power Strip</td>
             <td>Energy Efficiency</td>
             <td>Trickle Star 7 Outlet Advanced Power Strip</td>
-            <td class="ps-retro-img"><img src="/5. Passive Strategies (Arun & Maryam's House)/180ss_us_8xx_thumb_1__62147.1460402117.jpg" alt="Power Strip" /></td>
+            <td class="ps-retro-img"><img src={img180ssUs8xxThumb1621471460402117} alt="Power Strip" /></td>
             <td>Cost/Unit: $25.99/-<br />No. of Units: 2<br />Total Cost: $52.00/-</td>
             <td>Previous Annual Energy: 4600 kWh (Appliance)<br />New Annual Energy: 2,392 kWh<br />Annual Energy Saved: 2,208 kWh<br />Previous Annual Energy Cost: $3,024/-<br />New Annual Energy Cost: $2,472/-<br />Annual Money Saved: (2,208) x (0.25)= $552/-<br />Payback: 9 months</td>
           </tr>
@@ -773,7 +813,7 @@
             <td>Thermostat</td>
             <td>Energy Efficiency</td>
             <td>Honeywell Home RTH8560D Touchscreen Thermostat</td>
-            <td class="ps-retro-img"><img src="/5. Passive Strategies (Arun & Maryam's House)/513R9IkiPHS._AC_SL1500_.jpg" alt="Thermostat" /></td>
+            <td class="ps-retro-img"><img src={img513R9IkiPHSACSL1500} alt="Thermostat" /></td>
             <td>Cost/Unit: $84.71<br />No. of Units: 1<br />Total Cost: $184.71</td>
             <td>Previous Annual Energy Cost: $3,024/-<br />New Annual Energy Cost: $2,897/-<br />Annual Money Saved: $127.00/-<br />Payback: 1.5 year</td>
           </tr>
@@ -783,7 +823,7 @@
             <td>Refrigerator</td>
             <td>Energy Efficiency</td>
             <td>Smart wi-fi Enabled French Door Counter-Depth Refrigerator</td>
-            <td class="ps-retro-img"><img src="/5. Passive Strategies (Arun & Maryam's House)/Picture16.png" alt="Refrigerator" /></td>
+            <td class="ps-retro-img"><img src={picture16} alt="Refrigerator" /></td>
             <td>Cost/Unit: $2,699.00/-<br />No. of Units: 1<br />Total Cost: $2,699.00/-</td>
             <td>Previous Annual Energy: 4600 kWh (Appliance)<br />New Annual Energy: 3,935 kWh<br />Previous Annual Energy Cost: $3,024/-<br />New Annual Energy Cost: $2,828/-<br />Annual Money Saved: $196.00/-<br />Payback: 1.4 years</td>
           </tr>
@@ -793,7 +833,7 @@
             <td>Washer</td>
             <td>Energy + Water Reduction</td>
             <td>5.2 cu. ft. Smart Capable White Top Load Washing Machine with Extra Power Button</td>
-            <td class="ps-retro-img"><img src="/5. Passive Strategies (Arun & Maryam's House)/white-maytag-top-load-washers-mvw7230hw-e1_600.webp" alt="Washer" /></td>
+            <td class="ps-retro-img"><img src={whiteMaytagTopLoadWashersMvw7230hwE1600} alt="Washer" /></td>
             <td>Cost/Unit: $1,049.00/-<br />No. of Units: 1<br />Total Cost: $1,049.00/-</td>
             <td>Previous Monthly Use: 160 Gallons (Appliance)<br />New Monthly Use: 95 Gallons<br />Previous Annual Energy Cost: $3,024/-<br />New Annual Energy Cost: $2,800/-<br />Annual Money Saved: $7.00/-<br />Payback: 1.5 years</td>
           </tr>
@@ -803,7 +843,7 @@
             <td>Dryer</td>
             <td>Energy + Water Reduction</td>
             <td>Samsung Top Load Electric Dryer with Sensor Dry DVE50R5200W</td>
-            <td class="ps-retro-img"><img src="/5. Passive Strategies (Arun & Maryam's House)/Picture8.png" alt="Dryer" /></td>
+            <td class="ps-retro-img"><img src={picture8} alt="Dryer" /></td>
             <td>Cost/Unit: $777.00/-<br />No. of Units: 1<br />Total Cost: $777.00/-</td>
             <td>Previous Annual Energy: 4600 kWh (Appliance)<br />New Annual Energy: 3,956 kWh<br />Previous Annual Energy Cost: $3,024/-<br />New Annual Energy Cost: $3,000/-<br />Annual Money Saved: $14.00/-<br />Payback: 5 years</td>
           </tr>
@@ -813,7 +853,7 @@
             <td>Shower head</td>
             <td>Water Reduction</td>
             <td>High Sierra's All Metal 1.5 GPM High Efficiency Low Flow Shower head</td>
-            <td class="ps-retro-img"><img src="/5. Passive Strategies (Arun & Maryam's House)/81Umm1w+VAS._AC_SL1500_.jpg" alt="Shower head" /></td>
+            <td class="ps-retro-img"><img src={img81Umm1wVASACSL1500} alt="Shower head" /></td>
             <td>Cost/Unit: $49.95/-<br />No. of Units: 2<br />Total Cost: $99.99/-</td>
             <td>Previous Monthly Use: 2400 Gallons<br />New Monthly Use: 1440 Gallons<br />Previous Annual Energy Cost: $3,024/-<br />New Annual Energy Cost: $2,896/-<br />Annual Money Saved: $128.00/-<br />Payback: 1.1 years</td>
           </tr>
@@ -823,7 +863,7 @@
             <td>Solar PV</td>
             <td>On-site Energy Generation</td>
             <td>SunPower 390-420W Residential A-Series Panels</td>
-            <td class="ps-retro-img"><img src="/5. Passive Strategies (Arun & Maryam's House)/germany-solar.jpg" alt="Solar PV" /></td>
+            <td class="ps-retro-img"><img src={germanySolar} alt="Solar PV" /></td>
             <td>Cost/Unit: $384.70/-<br />Area covered: 120 sq. ft.<br />No. of Panels: 12<br />Total Cost: $3,847/-</td>
             <td>Previous Annual Energy: 5,624 kWh (Total)<br />New Annual Energy: 2,067 kWh<br />Annual Energy Produced: 3,557 kWh<br />Previous Annual Energy Cost: $3,024/-<br />New Annual Energy Cost: $2,161/-<br />Annual Money Saved: $863.00/-<br />Payback: 4 years</td>
           </tr>

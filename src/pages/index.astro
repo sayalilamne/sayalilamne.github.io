@@ -1,4 +1,8 @@
 ---
+import { optimizedImage } from "../lib/optimized-image";
+import portraitSrc from "../assets/portrait.jpg";
+
+const portrait = await optimizedImage(portraitSrc);
 import '../styles/global.css';
 ---
 
@@ -356,7 +360,7 @@ import '../styles/global.css';
 						<!-- Photo column: light backing fills to the top edge, portrait bottom-aligned, edge-to-edge -->
 						<div class="flex items-end justify-center" style="background-color: #f2f2f2;">
 							<img
-								src="/portrait.jpg"
+								src={portrait}
 								alt="Sayali Lamne"
 								class="block self-end object-cover object-bottom grayscale"
 							style="width: 440px; height: 600px;"
