@@ -1,0 +1,22 @@
+---
+interface Metric {
+  value: string;
+  label: string;
+  detail: string;
+}
+interface Props {
+  metrics: Metric[];
+}
+const { metrics } = Astro.props;
+---
+<dl class="metrics">
+  {metrics.map((m) => (
+    <div class="metric">
+      <dt>
+        <span class="metric__value">{m.value}</span>
+        <span class="metric__label">{m.label}</span>
+      </dt>
+      <dd class="metric__detail">{m.detail}</dd>
+    </div>
+  ))}
+</dl>

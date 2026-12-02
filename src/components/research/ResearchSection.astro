@@ -1,0 +1,14 @@
+---
+// Section heading with thin rule, followed by its rows (slot).
+interface Props {
+  title: string;
+  id: string;
+}
+const { title, id } = Astro.props;
+---
+<section class="r-section reveal" aria-labelledby={`${id}-heading`}>
+  <h2 class="r-section__heading" id={`${id}-heading`}>{title}</h2>
+  <div class="r-section__list" data-acc-list>
+    <slot />
+  </div>
+</section>

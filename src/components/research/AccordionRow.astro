@@ -1,0 +1,62 @@
+---
+// One expandable publication / resource row: title | image | metadata.
+// Collapsed: title + metadata only. Opening the title reveals the overview,
+// contribution, "Read Publication" link and the cover image (which is only
+// fetched at that point). Behaviour lives in the page's inline script.
+import type { Entry } from '../../data/research';
+import ImageSlot from './ImageSlot.astro';
+
+interface Props {
+  entry: Entry;
+  id: string;
+}
+
+const { entry, id } = Astro.props;
+const panelId = `${id}-panel`;
+const titleId = `${id}-title`;
+---
+<article class="acc-row" data-acc-row>
+  <h3 class="acc-row__head">
+    <button
+      class="acc-row__title"
+      id={titleId}
+      type="button"
+      aria-expanded="false"
+      aria-controls={panelId}
+      data-acc-toggle
+    >
+      {entry.title}
+    </button>
+  </h3>
+
+  <div class="acc-row__body collapse" id={panelId} role="region" aria-labelledby={titleId} inert>
+    <div class="collapse__inner">
+      <div class="acc-row__text">
+        {entry.overview.map((p) => <p class="acc-row__overview">{p}</p>)}
+        {entry.contributionLabel && <p class="acc-row__contrib acc-row__contrib--label">{entry.contributionLabel}</p>}
+        {entry.bullets && entry.bullets.length > 0 && (
+          <ul class="acc-row__bullets">
+            {entry.bullets.map(([lead, rest]) => <li><strong>{lead}</strong>{rest}</li>)}
+          </ul>
+        )}
+        {entry.contribution && <p class="acc-row__contrib">Contribution: {entry.contribution}</p>}
+        {entry.link && (
+          <a class="read-btn" href={entry.link} target="_blank" rel="noopener noreferrer">
+            Read Publication <span aria-hidden="true">↗</span>
+          </a>
+        )}
+      </div>
+    </div>
+  </div>
+
+  <div class="acc-row__media collapse" inert>
+    <div class="collapse__inner">
+      <ImageSlot image={entry.image} ratio="3 / 4" deferred />
+    </div>
+  </div>
+
+  <div class="acc-row__meta">
+    <p class="meta__org">{entry.org}</p>
+    <p class="meta__type">{entry.type}</p>
+  </div>
+</article>

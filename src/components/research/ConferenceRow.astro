@@ -1,0 +1,21 @@
+---
+// Conference presentation row: description | photograph | venue + location.
+import type { Presentation } from '../../data/research';
+import ImageSlot from './ImageSlot.astro';
+
+interface Props {
+  item: Presentation;
+}
+const { item } = Astro.props;
+---
+<article class="conf-row">
+  <p class="conf-row__desc">{item.description}</p>
+  <div class="conf-row__media">
+    <ImageSlot image={item.image} ratio="4 / 5" />
+    {item.caption && <p class="conf-row__caption">{item.caption}</p>}
+  </div>
+  <div class="acc-row__meta">
+    <p class="meta__org">{item.org}</p>
+    <p class="meta__type">{item.location}</p>
+  </div>
+</article>

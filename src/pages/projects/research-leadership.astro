@@ -1,31 +1,122 @@
 ---
-const title = "Research & Thought Leadership";
+import '../../styles/research.css';
+import { hero, publications, resources, presentations } from '../../data/research';
+import ImageSlot from '../../components/research/ImageSlot.astro';
+import MetricsPanel from '../../components/research/MetricsPanel.astro';
+import ResearchSection from '../../components/research/ResearchSection.astro';
+import AccordionRow from '../../components/research/AccordionRow.astro';
+import ConferenceRow from '../../components/research/ConferenceRow.astro';
 ---
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{title} — Sayali Lamne</title>
+  <title>Research &amp; Thought Leadership — Sayali Lamne</title>
+  <meta name="description" content="Research papers, technical frameworks, industry guidance and conference presentations on building decarbonization, energy resilience and policy." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600&display=swap" rel="stylesheet" />
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Raleway', sans-serif; background: #fff; color: #111; }
-    .back { display: inline-block; margin: 40px 5%; font-size: 14px; color: #db634c; text-decoration: none; letter-spacing: 0.05em; }
-    .back:hover { text-decoration: underline; }
-    .hero { padding: 80px 5% 120px; }
-    .index { font-size: 13px; font-weight: 500; color: #db634c; font-family: system-ui, sans-serif; margin-bottom: 24px; }
-    h1 { font-size: clamp(36px, 6vw, 72px); font-weight: 600; line-height: 1.1; letter-spacing: -0.5px; max-width: 800px; }
-    .placeholder { margin-top: 80px; padding: 60px; background: #f5f5f5; text-align: center; color: #aaa; font-size: 16px; font-weight: 300; border-radius: 2px; }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,700&family=Oswald:wght@300&display=swap" rel="stylesheet" />
 </head>
 <body>
-  <a class="back" href="/#projects">← Back to Projects</a>
-  <div class="hero">
-    <p class="index">06</p>
-    <h1>{title}</h1>
-    <div class="placeholder">Content coming soon</div>
-  </div>
+  <nav class="nav">
+    <a class="nav-logo" href="/">SL</a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/#projects">Projects</a>
+      <a href="/projects/research-leadership" aria-current="page">Research</a>
+      <a href="#">About me</a>
+      <a href="mailto:sayali03lamne@gmail.com">Contacts</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="hero reveal">
+      <h1 class="hero__title">{hero.title.map((line) => <span>{line} </span>)}</h1>
+      <div class="hero__visual">
+        <ImageSlot image={hero.image} ratio="4 / 5" />
+        <MetricsPanel metrics={hero.metrics} />
+      </div>
+    </header>
+
+    <ResearchSection title="Selected Research & Publications" id="publications">
+      {publications.map((entry, i) => <AccordionRow entry={entry} id={`pub-${i + 1}`} />)}
+    </ResearchSection>
+
+    <ResearchSection title="Technical Resources & Industry Guidance" id="resources">
+      {resources.map((entry, i) => <AccordionRow entry={entry} id={`res-${i + 1}`} />)}
+    </ResearchSection>
+
+    <ResearchSection title="Conference Presentations" id="presentations">
+      {presentations.map((item) => <ConferenceRow item={item} />)}
+    </ResearchSection>
+  </main>
+
+  <script is:inline>
+    (function () {
+      // Scroll reveal: fade + rise as each major section enters the viewport.
+      var items = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+        items.forEach(function (el) { io.observe(el); });
+      } else {
+        items.forEach(function (el) { el.classList.add('is-visible'); });
+      }
+
+      // Accordion: one row open at a time across the page.
+      var rows = Array.prototype.slice.call(document.querySelectorAll('[data-acc-row]'));
+      var lists = document.querySelectorAll('[data-acc-list]');
+
+      function setOpen(row, open) {
+        row.classList.toggle('is-open', open);
+        row.querySelector('[data-acc-toggle]').setAttribute('aria-expanded', String(open));
+        row.querySelectorAll('.collapse').forEach(function (c) {
+          if (open) c.removeAttribute('inert'); else c.setAttribute('inert', '');
+        });
+        if (open) {
+          // Load the cover image only when its row is opened.
+          row.querySelectorAll('img[data-src]').forEach(function (img) {
+            img.src = img.getAttribute('data-src');
+            img.removeAttribute('data-src');
+          });
+        }
+      }
+
+      rows.forEach(function (row) {
+        row.querySelector('[data-acc-toggle]').addEventListener('click', function () {
+          var willOpen = !row.classList.contains('is-open');
+          rows.forEach(function (r) { if (r !== row) setOpen(r, false); });
+          setOpen(row, willOpen);
+          lists.forEach(function (l) {
+            l.classList.toggle('has-open', !!l.querySelector('.acc-row.is-open'));
+          });
+        });
+      });
+
+      // Dev only: drop an image on an empty frame to preview it in place.
+      // Nothing is saved; add the file to src/assets/research/ to keep it.
+      document.querySelectorAll('.slot[data-dev]').forEach(function (slot) {
+        slot.addEventListener('dragover', function (e) { e.preventDefault(); slot.classList.add('is-dragover'); });
+        slot.addEventListener('dragleave', function () { slot.classList.remove('is-dragover'); });
+        slot.addEventListener('drop', function (e) {
+          e.preventDefault();
+          slot.classList.remove('is-dragover');
+          var file = e.dataTransfer.files[0];
+          if (!file || file.type.indexOf('image/') !== 0) return;
+          var img = slot.querySelector('img') || document.createElement('img');
+          img.src = URL.createObjectURL(file);
+          img.alt = '';
+          img.style.objectFit = slot.classList.contains('slot--cover') ? 'cover' : 'contain';
+          slot.appendChild(img);
+          slot.classList.remove('slot--empty');
+          console.info('Preview only. Save this file as src/assets/research/' + slot.dataset.slot + '.' + (file.name.split('.').pop() || 'jpg'));
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

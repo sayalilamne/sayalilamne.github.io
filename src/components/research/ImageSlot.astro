@@ -1,0 +1,38 @@
+---
+// Fixed-size image frame. Fills from src/assets/research/<image.id>.<ext>;
+// until that file exists it shows a neutral empty frame. In `npm run dev`
+// the empty frame also names the file to add and accepts a dropped image
+// as a local preview (nothing is uploaded or saved).
+import type { ImageRef } from '../../data/research';
+import { researchImage } from '../../lib/research-images';
+
+interface Props {
+  image: ImageRef;
+  /** CSS aspect-ratio, e.g. '4 / 5'. */
+  ratio?: string;
+  /** Don't fetch the image until its accordion row opens. */
+  deferred?: boolean;
+  class?: string;
+}
+
+const { image, ratio = '4 / 5', deferred = false, class: className = '' } = Astro.props;
+const url = await researchImage(image.id);
+const dev = import.meta.env.DEV;
+const imgStyle = `object-fit: ${image.fit}; object-position: ${image.focus ?? '50% 50%'};`;
+---
+<figure
+  class:list={['slot', `slot--${image.fit}`, { 'slot--empty': !url }, className]}
+  style={`aspect-ratio: ${ratio};`}
+  data-slot={image.id}
+  data-dev={dev && !url ? '' : undefined}
+>
+  {url ? (
+    deferred
+      ? <img data-src={url} alt={image.alt} style={imgStyle} decoding="async" />
+      : <img src={url} alt={image.alt} style={imgStyle} loading="lazy" decoding="async" />
+  ) : (
+    <div class="slot__empty" aria-hidden="true">
+      {dev && <span class="slot__hint">{image.id}<br /><small>drop file into src/assets/research/</small></span>}
+    </div>
+  )}
+</figure>
