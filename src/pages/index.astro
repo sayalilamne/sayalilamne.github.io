@@ -3,612 +3,357 @@ import { optimizedImage } from "../lib/optimized-image";
 import portraitSrc from "../assets/portrait.jpg";
 
 const portrait = await optimizedImage(portraitSrc);
-import '../styles/global.css';
 ---
-
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Sayali Lamne</title>
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link
-			href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400&display=swap"
-			rel="stylesheet"
-		/>
-		<style is:global>
-			html {
-				scroll-behavior: smooth;
-			}
-			body {
-				font-family: 'Raleway', system-ui, -apple-system, sans-serif;
-			}
-			@media (prefers-reduced-motion: reduce) {
-				html {
-					scroll-behavior: auto;
-				}
-			}
-		</style>
-		<style>
-			/* Intro card typography — sized to match the reference slide */
-			.intro-quote {
-				font-family: Arial, Helvetica, sans-serif;
-				font-size: 50px;
-				line-height: 0;
-				color: #cfcfcf;
-			}
-			.intro-greeting {
-				font-family: 'Abadi Extra Light', 'Abadi', 'Segoe UI Light', sans-serif;
-				font-weight: 200;
-				font-size: 30px;
-				color: #808080;
-			}
-			.intro-name {
-				font-family: Impact, 'Haettenschweiler', 'Arial Narrow Bold', sans-serif;
-				font-weight: normal;
-				font-size: 46px;
-				color: #000000;
-				margin-top: 6px;
-				margin-bottom: 22px;
-			}
-			.intro-credentials {
-				font-family: 'Arial Nova Light', Arial, sans-serif;
-				font-weight: 300;
-				font-size: 19px;
-				letter-spacing: 0.5px;
-				color: #808080;
-				margin-bottom: 28px;
-			}
-			.intro-bio {
-				font-family: 'Aptos Narrow', 'Arial Narrow', Arial, sans-serif;
-				font-size: 17px;
-				line-height: 1.7;
-				color: #5f5f5f;
-				max-width: 660px;
-			}
-			.intro-bio + .intro-bio {
-				margin-top: 22px;
-			}
-			@media (max-width: 768px) {
-				.intro-greeting {
-					font-size: 24px;
-				}
-				.intro-name {
-					font-size: 36px;
-				}
-				.intro-credentials {
-					font-size: 16px;
-				}
-				.intro-bio {
-					font-size: 15px;
-				}
-			}
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<title>Sayali Lamne</title>
+<meta name="description" content="Sayali Lamne, sustainability and energy strategist. Scroll-revealed Sankey diagram of electricity, water, cooling and heat flows in a 100 MW data center.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600&family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<!-- Landing motion graphic: vertical data-center Sankey (source: Front Page/data-center-sankey-vertical-v3.html) -->
+<style is:global>
+:root{--bg:#fcfcf9;--ink:#24211f;--mute:#6f6a66;--line:rgba(36,33,31,.1);--coral:#E8735A;--blue:#6FAEE3;--ice:#B5D8F3;--rose:#D4576C;--amber:#EFA24C;--peach:#EDB56B;--lav:#A691D8}
+:root{color-scheme:light;--glass:rgba(255,255,255,.72);--glassb:rgba(255,255,255,.7);--cardbg:rgba(255,255,255,.73);--photo:#e4e4e0}
+:root[data-mode=dark]{color-scheme:dark;--bg:#0b0a10;--ink:#eeeaf4;--mute:#a39cb0;--glass:rgba(34,30,44,.62);--glassb:rgba(255,255,255,.14);--cardbg:rgba(26,22,34,.74);--photo:#2a2631}
+body,nav{transition:background .7s ease,color .7s ease}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:hidden}
+@keyframes drop{from{opacity:0;translate:0 -12px}}
+@keyframes rise{from{opacity:0;translate:0 22px}}
+@keyframes cue{0%,100%{transform:scaleY(.4);transform-origin:top}50%{transform:scaleY(1)}}
+nav{position:fixed;inset:0 0 auto 0;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,56px);z-index:6;font-family:Raleway,sans-serif;font-weight:300;background:linear-gradient(var(--bg) 70%,transparent);animation:drop 1s cubic-bezier(.2,.7,.2,1) .15s backwards}
+nav b{font-weight:300;font-size:20px;letter-spacing:.02em}
+nav .logo{font:700 18px/1 Raleway,sans-serif;letter-spacing:.05em;color:var(--ink);opacity:1;text-decoration:none}nav .logo:hover{color:var(--coral)}
+nav div{display:flex;gap:clamp(14px,3.5vw,56px);font-size:16px;letter-spacing:.025em}
+nav a{color:var(--ink);opacity:.85;text-decoration:none;transition:color .2s}nav a:hover{color:var(--coral)}
+.intro{position:fixed;left:clamp(16px,4vw,64px);bottom:clamp(20px,5vh,48px);width:min(372px,31vw);z-index:4;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Inter,sans-serif;-webkit-font-smoothing:antialiased;transform-origin:50% 100%;will-change:transform,opacity;animation:rise 1.2s cubic-bezier(.2,.7,.2,1) .4s backwards}
+.photo{display:block;width:min(222px,64%,calc((100vh - 400px)*.75));aspect-ratio:3/4;background:var(--photo);border-radius:6px;object-fit:cover;object-position:50% 12%;filter:grayscale(1)}
+.intro h1{font:600 clamp(19px,1.6vw,23px)/1.15 -apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Inter,sans-serif;letter-spacing:-.015em;margin:18px 0 6px}
+.intro .tag{font-size:15px;font-weight:600;letter-spacing:-.005em;margin:0 0 10px}
+.intro em{display:block;font-size:14px;line-height:1.4;font-weight:600;letter-spacing:-.005em;margin:0 0 10px}
+.intro .bio{font-size:13px;line-height:1.55;font-weight:300;color:var(--mute);margin:0 0 16px}
+.glass-btn{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;border:1px solid var(--glassb);background:var(--glass);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);box-shadow:0 4px 20px rgba(30,30,40,.08),inset 0 1px 0 rgba(255,255,255,.5);color:var(--ink);font:italic 500 13px/1.2 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,sans-serif;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;transition:color .25s,border-color .25s,background .25s,box-shadow .25s,transform .25s}
+.glass-btn svg{width:13px;height:13px;transition:transform .25s}
+.glass-btn:hover,.glass-btn:focus-visible{color:var(--coral);border-color:color-mix(in srgb,var(--coral) 45%,transparent);background:color-mix(in srgb,var(--coral) 10%,var(--glass));box-shadow:0 6px 26px color-mix(in srgb,var(--coral) 28%,transparent),inset 0 1px 0 rgba(255,255,255,.5);transform:translateY(-1px);outline:none}
+.glass-btn:hover svg,.glass-btn:focus-visible svg{transform:translateX(3px)}
+.notes .note{margin:16px 0 0;color:var(--ink);font-size:12px}
+.notes .note b{font-weight:600}
+.notes .glass-btn{margin-top:10px;font-size:12px;padding:8px 15px}
+.cue{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:8px;font:300 13px Raleway,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--mute);pointer-events:none}
+.cue__arrows{display:flex;flex-direction:column;align-items:center;line-height:.55;animation:scrollFloat 1.9s ease-in-out infinite}
+.cue__arrows svg{width:16px;height:16px}
+@keyframes scrollFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+#parts{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+.stage{position:absolute;top:92px;right:calc(clamp(16px,4vw,56px) - 1.45vw);width:min(49vw,760px)}
+.stage svg{display:block;width:100%;height:auto;overflow:visible}
+.lk{mix-blend-mode:multiply;transition:opacity .45s ease}
+.lk .fill{fill-opacity:.56;transition:fill-opacity .45s ease;cursor:pointer}
+.lk .sheen{transform:translateX(-12%);transform-box:fill-box;fill:#fff;fill-opacity:.17;pointer-events:none;mix-blend-mode:normal;filter:blur(7px)}
+.lk .edge{fill:none;stroke:#fff;stroke-opacity:.6;stroke-width:1;pointer-events:none;mix-blend-mode:normal}
+.lk .rim{fill:none;stroke-opacity:0;stroke-width:1.2;pointer-events:none;transition:stroke-opacity .45s}
+svg.focus .lk{opacity:.13}
+svg.focus .lk.on{opacity:1}svg.focus .lk.on .fill{fill-opacity:.68}svg.focus .lk.on .rim{stroke-opacity:.75}
+.glow,.light{pointer-events:none}
+.glow{display:none;filter:blur(14px) saturate(1.5);mix-blend-mode:plus-lighter;opacity:.75}
+.light{mix-blend-mode:soft-light;opacity:.9}
+:root[data-mode=dark] .lk{mix-blend-mode:plus-lighter}
+:root[data-mode=dark] .lk .fill{fill-opacity:.5}
+:root[data-mode=dark] .lk .edge{stroke-opacity:.35}
+:root[data-mode=dark] .lk .sheen{fill-opacity:.1}
+:root[data-mode=dark] .glow{display:block}
+:root[data-mode=dark] .light{mix-blend-mode:plus-lighter;opacity:.6}
+:root[data-mode=dark] svg.focus .lk{opacity:.1}
+svg.focus .glow,svg.focus .light{opacity:.12}
+.mode{position:fixed;right:clamp(16px,3vw,40px);bottom:20px;z-index:7;font:500 13px Inter,sans-serif;border:1px solid var(--glassb);background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);padding:9px 16px;min-height:40px;border-radius:999px;cursor:pointer;box-shadow:0 4px 24px rgba(40,30,20,.1)}
+.mode:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.nd{opacity:0;transition:opacity .9s ease}.nd.in{opacity:.9}
+svg.focus .nd.in{opacity:.25}svg.focus .nd.in.on{opacity:1}
+.halo{opacity:0;transition:opacity 1.6s ease}.halo.in{opacity:.55}
+.band{font:600 10.5px Inter,sans-serif;letter-spacing:.16em;fill:var(--mute);opacity:0;transition:opacity 1s}.band.in{opacity:.8}
+.chips{position:absolute;inset:0;pointer-events:none}
+.chip{position:absolute;pointer-events:auto;appearance:none;border:1px solid var(--glassb);background:var(--glass);backdrop-filter:blur(10px) saturate(1.4);-webkit-backdrop-filter:blur(10px) saturate(1.4);border-radius:9px;padding:4px 9px 5px;font:500 10.5px/1.25 Inter,sans-serif;color:var(--ink);text-align:center;white-space:nowrap;box-shadow:0 2px 14px rgba(60,40,30,.07);cursor:pointer;opacity:0;transform:translate(var(--tx),calc(var(--ty) + 8px)) scale(.97);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.chip span{display:block;font-weight:400;color:var(--mute);font-size:10px}
+.chip.in{opacity:1;transform:translate(var(--tx),var(--ty))}
+.chips.focus .chip.in{opacity:.3}.chips.focus .chip.in.on{opacity:1}
+.chip:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.card{position:fixed;z-index:8;width:268px;padding:15px 17px;border-radius:14px;background:var(--cardbg);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid var(--glassb);outline:1px solid rgba(36,33,31,.05);box-shadow:0 12px 40px rgba(50,35,25,.12);font-size:12.5px;line-height:1.5;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;pointer-events:none}
+.card.show{opacity:1;transform:none}
+.card .k{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:6px}
+.card .k i{width:8px;height:8px;border-radius:50%}
+.card h3{font:600 17px/1.2 Raleway,sans-serif;margin:6px 0 2px}
+.card .v{font-weight:600;font-size:14px;margin:4px 0 8px}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:8px 0 0;font-size:11.5px}
+.card dt{color:var(--mute)}.card dd{margin:0}
+.notes{position:absolute;left:clamp(16px,4vw,64px);width:min(420px,calc(39vw - 70px));z-index:3;opacity:0;pointer-events:none;font-size:11.5px;line-height:1.5;color:var(--mute)}
+.notes.in{pointer-events:auto}
+.notes h2{font:300 clamp(19px,1.7vw,25px)/1.15 Raleway,sans-serif;color:var(--ink);margin:0 0 4px}
+.notes .sub{margin:0 0 12px}
+.notes h3{font:600 10px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin:11px 0 3px}
+.notes p{margin:0}
+.notes ul{margin:0;padding-left:15px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:16px;height:6px;border-radius:3px;opacity:.75}
+@media(max-width:760px){
+ nav div{gap:12px;font-size:14px}
+ .intro{position:relative;left:auto;bottom:auto;width:auto;padding:96px 20px 0;display:grid;grid-template-columns:84px 1fr;column-gap:14px}
+ .intro{grid-template-columns:105px 1fr}.intro>*{grid-column:2}.intro .photo{grid-column:1;grid-row:1/6;width:105px}.intro h1{margin-top:0;font-size:19px}.intro .glass-btn{justify-self:start}
+ .stage{left:3vw;right:auto;width:94vw;top:auto}
+ .chip{font-size:7.5px;padding:2px 4px;border-radius:5px;backdrop-filter:none;-webkit-backdrop-filter:none}.chip span{display:none}
+ .notes{position:relative;left:auto;top:auto!important;width:auto;padding:8px 20px 90px;opacity:1!important;transform:none!important;pointer-events:auto}
+ .cue{display:none}.mode{bottom:14px}
+}
+@media(prefers-reduced-motion:reduce){nav,.intro{animation:none}.cue__arrows{animation:none}.chip,.nd,.lk,.halo,.glass-btn,.glass-btn svg{transition:none}}
+</style>
+</head>
+<body>
+<nav><a class="logo" href="/" aria-label="Sayali Lamne, home">SL</a><div><a href="/" aria-current="page">Home</a><a href="/projects">Projects</a><a href="/projects/research-leadership">Research</a><a href="#">About me</a><a href="mailto:sayali03lamne@gmail.com">Contacts</a></div></nav>
+<canvas id="parts" aria-hidden="true"></canvas>
+<div class="intro">
+ <img class="photo" id="photo" src={portrait} alt="Sayali Lamne" />
+ <h1>Sayali Lamne, CEM, LEED AP BD+C</h1>
+ <p class="tag">Energy Infrastructure. Technology. Strategy.</p>
+ <em>Building the future of intelligent, resilient, and economically sustainable energy systems</em>
+ <p class="bio">I work at the intersection of the built environment, energy systems, technology, and business strategy — exploring how engineering, data, financial modeling, and emerging technologies can accelerate the global energy transition.</p>
+ <a class="glass-btn" href="/projects">Explore my work<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+<div class="stage" id="stage">
+ <svg id="svg" role="img" aria-label="Vertical Sankey diagram of electricity, water, cooling and heat flows in a 100 MW data center"></svg>
+ <div class="chips" id="chips"></div>
+</div>
+<div class="track" id="track" aria-hidden="true"></div>
+<aside class="notes" id="notes">
+ <h2>Data center energy &amp; resource Sankey</h2>
+ <p class="sub">100 MW AI training facility · San Jose, CA · workbook-derived scenario</p>
+ <div class="legend"><span><i style="background:var(--coral)"></i>Electricity</span><span><i style="background:var(--blue)"></i>Water / cooling</span><span><i style="background:var(--rose)"></i>Server heat</span><span><i style="background:var(--peach)"></i>Electrical losses</span><span><i style="background:var(--amber)"></i>Recovered heat</span></div>
+ <h3>System boundary</h3>
+ <p>From the utility interconnection, on-site solar and battery to the chips, and on to where the water and heat finally leave the campus.</p>
+ <h3>Scenario</h3>
+ <p>100 MW of IT load, PUE 1.146, direct-to-chip liquid cooling with closed-loop evaporative heat rejection. Supply mix 55% grid, 30% solar, 15% battery. Standby generator at 0 MW dispatched.</p>
+ <h3>Units and thickness</h3>
+ <p>Ribbon width is proportional to flow. Each track has its own scale: MW for electricity, gallons per year for water, MW-th for cooling and heat. Widths compare only within a track. The smallest losses are drawn at a minimum hairline so they stay visible.</p>
+ <p class="note"><b>Note:</b> This is an illustrative example of energy &amp; resource flow for a data center. For more information on the project, check out:</p>
+ <a class="glass-btn" href="/projects/data-center-energy">Data Center Energy &amp; Resource Dashboard<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</aside>
+<button class="mode" id="mode" aria-pressed="false">Dark mode</button>
+<div class="cue" id="cue" aria-hidden="true"><span>Scroll Down</span><span class="cue__arrows"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" /></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" /></svg></span></div>
+<div class="card" id="card" role="status"></div>
+<script is:inline>
+{
+// =====================================================================================
+// 1. DATA  — nodes and links from the workbook-derived Sankey. Values are the model's.
+//    track: E electricity (MW) · A air-side auxiliary (MW) · W water (M gal/yr) · C liquid cooling (MW-th) · H heat (MW-th) · L losses (MW) · R recovered heat (MW-th)
+// =====================================================================================
+const C={coral:'#E8735A',verm:'#DD5F4A',blue:'#6FAEE3',ice:'#B5D8F3',rose:'#D4576C',amber:'#EFA24C',peach:'#EDB56B',lav:'#A691D8'};
+const TRACK={E:{name:'Electricity',unit:'MW',px:1.5,c:C.coral},A:{name:'Air-side cooling (auxiliary load)',unit:'MW',px:1.5,c:C.ice},W:{name:'Water',unit:'M gal/yr',px:120/153.29,c:C.blue},
+ C:{name:'Liquid cooling loop',unit:'MW-th',px:.5,c:C.ice},H:{name:'Server heat',unit:'MW-th',px:1.5,c:C.rose},L:{name:'Electrical losses',unit:'MW',px:1.5,c:C.peach},R:{name:'Recovered heat',unit:'MW-th',px:1.5,c:C.amber}};
+// id: [x, y, label, value line, colour, chip placement (c centre · l left · r right · b below · b2 below, second row), description]
+const N={
+ grid:[215,70,'Utility grid','63.02 MW',C.coral,'t','Utility power over high-voltage transmission. 55% of supply.'],
+ solar:[395,70,'On-site solar','34.37 MW',C.coral,'t','Daytime generation on campus. 30% of supply.'],
+ ess:[535,70,'ESS discharge','17.19 MW',C.amber,'t','Battery energy shifted into evening hours. 15% of supply.'],
+ mv:[360,300,'Main MV bus','114.58 MW',C.coral,'c','All sources combine here. Total facility draw is metered at this point.'],
+ xfmr:[376,480,'Transformer','',C.coral,'c','Steps medium voltage down to 480 V. 0.5% leaves as heat.'],
+ lvsw:[346,660,'LV switchgear','',C.coral,'c','Low-voltage distribution. 0.2% leaves as heat.'],
+ ats:[368,840,'ATS','',C.coral,'c','Automatic transfer switch. It only switches sources; the IT / non-IT split happens after it.'],
+ itb:[305,1060,'IT branch','103.28 MW',C.verm,'c','The critical path toward the servers.'],
+ nonit:[560,1060,'Non-IT loads','10.50 MW',C.lav,'c','Building and cooling auxiliaries: the PUE overhead.'],
+ ups:[322,1240,'UPS → panels','',C.verm,'c','Double-conversion UPS and distribution panels. About 2.2% leaves as heat.'],
+ rpdu:[296,1420,'rPDU → IT','100 MW',C.lav,'c','Rack power distribution. 1% leaves as heat and 100 MW reaches the IT equipment.'],
+ xfl:[170,650,'Transformer loss','0.573 MW',C.peach,'l','Heat from transformer losses.'],
+ lvl:[150,830,'LV loss','0.228 MW',C.peach,'l','Heat from switchgear losses.'],
+ upl:[130,1410,'UPS loss','2.272 MW',C.peach,'l','Heat from UPS double conversion.'],
+ rpl:[110,1590,'rPDU loss','1.010 MW',C.peach,'l','Heat from rack power distribution.'],
+ water:[745,520,'Water source','153.29M gal/yr',C.blue,'t','Municipal makeup water for the heat-rejection system.'],
+ pump:[758,700,'On-site pump','',C.blue,'c','Delivers makeup water to the mechanical plant.'],
+ hvac:[736,880,'HVAC + evaporative cooling','',C.blue,'c','Closed-loop evaporative heat rejection.'],
+ chiller:[754,1060,'Chiller','',C.blue,'c','Trims supply temperature when free cooling is not enough.'],
+ fwl:[745,1240,'Facility water loop','',C.blue,'c','Carries heat out of the building and feeds the liquid-cooling loop.'],
+ evap:[815,1500,'Evaporation','122.63M gal/yr',C.ice,'b','Water that leaves as vapor. This is the consumption counted in WUE.'],
+ blow:[680,1500,'Blowdown','30.66M gal/yr',C.blue,'b','Mineral-laden water bled from the loop.'],
+ crah:[540,1240,'CRAH / air-side','auxiliary 10.50 MW',C.ice,'l','Air handlers serving the rooms that still need air cooling.'],
+ room:[500,1420,'Room / white space','6.30 MW',C.ice,'l','Illustrative share of the air-side auxiliary load.'],
+ hall:[572,1420,'Server hall','4.20 MW',C.ice,'r','Illustrative share of the air-side auxiliary load.'],
+ erooms:[436,1600,'Electrical · office · battery','rooms 6.30 MW total',C.ice,'b','Electrical rooms, offices and battery rooms.'],
+ netstor:[612,1600,'Networking + storage','4.20 MW total',C.ice,'b','Air-cooled IT that is not on cold plates.'],
+ wx:[672,1650,'Heat exchanger','',C.ice,'r','Couples the facility water loop to the chip-cooling loop.'],
+ cdu:[575,1750,'CDU','',C.ice,'r','Coolant distribution unit: pumps coolant to every rack.'],
+ plates:[470,1850,'Cold plates','97 MW-th',C.lav,'r','Sit on every processor and capture heat at the die.'],
+ chip:[312,1640,'IT chip heat','97.00 MW-th',C.rose,'c','97% of IT power becomes heat at the chips.'],
+ hx:[296,1850,'Heat exchanger','',C.rose,'c','Hands chip heat to rejection or to recovery.'],
+ rej:[435,2070,'Rejected via chiller','72.75 MW-th',C.rose,'b','Heat that leaves through the chiller and evaporative plume.'],
+ cand:[222,2070,'Server heat candidate','24.25 MW-th',C.amber,'c','The share of chip heat warm enough to reuse.'],
+ eloss:[92,2070,'Electrical losses','4.083 MW',C.peach,'b','Transformer, switchgear, UPS and rPDU losses, collected.'],
+ recov:[200,2290,'Recoverable heat','28.33 MW-th',C.amber,'c','Server heat candidate plus electrical losses.'],
+ tn:[70,2530,'Thermal network','8.50 MW-th',C.amber,'b','District heating for neighboring buildings.'],
+ chw:[165,2530,'Campus hot water','7.08 MW-th',C.amber,'b2','Preheats hot water for the campus.'],
+ ac:[255,2530,'Absorption chiller','5.67 MW-th',C.amber,'b','Heat-driven cooling.'],
+ ts:[340,2530,'Thermal storage','4.25 MW-th',C.amber,'b2','Banks heat for later demand.'],
+ ip:[420,2530,'Industrial process','2.83 MW-th',C.amber,'b','Low-grade process heat.']};
+// [from, to, value, track, explanation]
+const L=[
+ ['grid','mv',63.02,'E','Grid power joins the main bus.'],['solar','mv',34.37,'E','Solar joins the main bus through its inverter.'],['ess','mv',17.19,'E','Battery discharge joins the main bus.'],
+ ['mv','xfmr',114.58,'E','Total facility power.'],['xfmr','lvsw',114.01,'E','Power after transformer losses.'],['xfmr','xfl',.573,'L','0.5% lost in the transformer.'],
+ ['lvsw','ats',113.78,'E','Power after switchgear losses.'],['lvsw','lvl',.228,'L','0.2% lost in LV switchgear.'],
+ ['ats','itb',103.28,'E','The IT branch.'],['ats','nonit',10.50,'E','Building and cooling auxiliaries.'],
+ ['itb','ups',103.28,'E','IT power enters the UPS.'],['ups','rpdu',101.01,'E','Power after UPS losses.'],['ups','upl',2.272,'L','Lost in UPS double conversion.'],
+ ['rpdu','chip',100,'E','Electricity delivered to the chips, where it becomes heat.'],['rpdu','rpl',1.010,'L','1% lost in rack distribution.'],
+ ['nonit','crah',10.50,'A','Auxiliary power for air-side cooling.'],['crah','room',6.30,'A','Illustrative allocation.'],['crah','hall',4.20,'A','Illustrative allocation.'],
+ ['room','erooms',6.30,'A','Illustrative allocation.'],['hall','netstor',4.20,'A','Illustrative allocation.'],
+ ['water','pump',153.29,'W','Makeup water drawn from the source.'],['pump','hvac',153.29,'W','Water to the mechanical plant.'],['hvac','chiller',153.29,'W','Water through heat rejection.'],['chiller','fwl',153.29,'W','Water in the facility loop.'],
+ ['fwl','evap',122.63,'W','80% of the water is evaporated.'],['fwl','blow',30.66,'W','20% is bled off as blowdown.'],
+ ['fwl','wx',97,'C','Cooling duty delivered to the chip loop.'],['wx','cdu',97,'C','Coolant to the distribution units.'],['cdu','plates',97,'C','Coolant to the cold plates.'],
+ ['chip','hx',97,'H','Chip heat captured by the liquid loop.'],['hx','rej',72.75,'H','Heat rejected via the chiller.'],['hx','cand',24.25,'H','Heat warm enough to recover.'],
+ ['xfl','eloss',.573,'L','Loss heat collected.'],['lvl','eloss',.228,'L','Loss heat collected.'],['upl','eloss',2.272,'L','Loss heat collected.'],['rpl','eloss',1.010,'L','Loss heat collected.'],
+ ['cand','recov',24.25,'R','Server heat sent to recovery.'],['eloss','recov',4.083,'R','Electrical losses sent to recovery.'],
+ ['recov','tn',8.50,'R','To the thermal network.'],['recov','chw',7.08,'R','To campus hot water.'],['recov','ac',5.67,'R','To the absorption chiller.'],['recov','ts',4.25,'R','To thermal storage.'],['recov','ip',2.83,'R','To industrial process heat.']];
+const BANDS=[[20,4,'ELECTRICITY DISTRIBUTION'],[640,452,'WATER + COOLING NETWORKS'],[20,1985,'HEAT REJECTION + RECOVERY']];
+const VBW=900,VBH=2680,NH=6,MINW=2;
 
-			/* ---- Scroll cue at the bottom of the hero ---- */
-			.scroll-cue {
-				margin-top: 40px;
-				display: flex;
-				flex-direction: column;
-				align-items: center;
-				gap: 8px;
-				color: #b3b3b3;
-				transition: color 0.3s ease;
-			}
-			.scroll-cue:hover {
-				color: #8a8a8a;
-			}
-			.scroll-cue__label {
-				font-family: 'Raleway', sans-serif;
-				font-size: 13px;
-				font-weight: 300;
-				letter-spacing: 2px;
-				text-transform: uppercase;
-			}
-			.scroll-cue__arrows {
-				display: flex;
-				flex-direction: column;
-				align-items: center;
-				line-height: 0.55;
-				animation: scrollFloat 1.9s ease-in-out infinite;
-			}
-			.scroll-cue__arrows svg {
-				width: 16px;
-				height: 16px;
-			}
-			@keyframes scrollFloat {
-				0%,
-				100% {
-					transform: translateY(0);
-				}
-				50% {
-					transform: translateY(6px);
-				}
-			}
+// =====================================================================================
+// 2. LAYOUT — proportional widths, slots stacked left to right at each node
+// =====================================================================================
+const nodes={};for(const id in N){const[x,y,label,val,c,lab,d]=N[id];nodes[id]={id,x,y,label,val,c,lab,d,in:[],out:[]}}
+const links=L.map(([a,b,v,t,d],i)=>{const l={i,a:nodes[a],b:nodes[b],v,t,d,w:Math.max(MINW,v*TRACK[t].px)};nodes[a].out.push(l);nodes[b].in.push(l);return l});
+for(const n of Object.values(nodes)){
+ n.out.sort((p,q)=>p.b.x-q.b.x);n.in.sort((p,q)=>p.a.x-q.a.x);
+ const wo=n.out.reduce((s,l)=>s+l.w,0),wi=n.in.reduce((s,l)=>s+l.w,0);n.w=Math.max(wo,wi,MINW);
+ let x=n.x-wo/2;for(const l of n.out){l.x0=x+l.w/2;x+=l.w}
+ x=n.x-wi/2;for(const l of n.in){l.x1=x+l.w/2;x+=l.w}}
+for(const l of links){l.y0=l.a.y+NH;l.y1=l.b.y}
+function ribbon(l,f){const w=l.w*f/2,ym=(l.y0+l.y1)/2,a=l.x0,b=l.x1;
+ return{d:`M${a-w},${l.y0}C${a-w},${ym} ${b-w},${ym} ${b-w},${l.y1}L${b+w},${l.y1}C${b+w},${ym} ${a+w},${ym} ${a+w},${l.y0}Z`,e:`M${a-w},${l.y0}C${a-w},${ym} ${b-w},${ym} ${b-w},${l.y1}`}}
+// lineage for hover: everything upstream and downstream of a link or node
+function lineage(seedLinks){const on=new Set(seedLinks);for(const dir of ['out','in']){const q=[...seedLinks];while(q.length){const l=q.shift(),n=dir==='out'?l.b:l.a;for(const m of n[dir])if(!on.has(m)){on.add(m);q.push(m)}}}return on}
 
-			/* ---- Projects showcase section ---- */
-			/* ---- Projects showcase section ---- */
-			.projects-section {
-				min-height: 100vh;
-				background-color: #ffffff;
-				width: 100%;
-				padding: 110px 4% 120px;
-			}
-			/* Two-column layout: head on the left, grid on the right — centered */
-			.projects-inner {
-				display: grid;
-				grid-template-columns: 3fr 7fr;
-				gap: 0 48px;
-				align-items: start;
-				max-width: 100%;
-				margin-left: auto;
-				margin-right: auto;
-			}
-			.projects-head {
-				position: sticky;
-				top: 80px;
-				padding-top: 8px;
-			}
-			.projects-title {
-				font-family: 'Raleway', sans-serif;
-				font-weight: 600;
-				font-size: 60px;
-				letter-spacing: -0.5px;
-				color: #111111;
-				text-align: left;
-				margin: 0;
-			}
-			.projects-subtitle {
-				font-family: 'Raleway', sans-serif;
-				font-weight: 300;
-				font-size: 19px;
-				line-height: 1.6;
-				color: #808080;
-				text-align: left;
-				max-width: 640px;
-				margin: 20px 0 0;
-			}
-			.projects-grid {
-				display: grid;
-				grid-template-columns: repeat(3, 1fr);
-				gap: 48px 28px;
-				margin-top: 0;
-			}
-			.cat-card {
-				display: flex;
-				flex-direction: column;
-				background: transparent;
-				border: none;
-				text-align: left;
-				cursor: pointer;
-			}
-			/* Wrapper: leaves 28px on the left for the absolutely-positioned number */
-			.cat-card__top {
-				position: relative;
-				padding-left: 28px;
-			}
-			/* Number: anchored to the bottom-left corner of the image, outside it */
-			.cat-card__index {
-				position: absolute;
-				bottom: 0;
-				left: 0;
-				font-family: system-ui, sans-serif;
-				font-weight: 500;
-				font-size: 13px;
-				line-height: 1;
-				color: #db634c;
-			}
-			/* Image area fills the right portion of the wrapper */
-			.cat-card__media {
-				position: relative;
-				width: 100%;
-				aspect-ratio: 4 / 3;
-				background-color: #f2f2f2;
-				overflow: hidden;
-			}
-			.cat-card__fill {
-				position: absolute;
-				inset: 0;
-				width: 100%;
-				height: 100%;
-				background-color: #f2f2f2;
-				background-size: cover;
-				background-position: center;
-				transform: scale(1);
-				transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-			}
-			/* Text area: full width, left edge aligns with the number */
-			.cat-card__text {
-				padding-top: 14px;
-			}
-			.cat-card__title {
-				font-family: 'Raleway', sans-serif;
-				font-weight: 600;
-				font-size: 18px;
-				line-height: 1.3;
-				color: #111111;
-				margin: 0;
-			}
-			.cat-card__desc {
-				font-family: 'Raleway', sans-serif;
-				font-weight: 300;
-				font-size: 16px;
-				line-height: 1.6;
-				color: #808080;
-				margin: 8px 0 0;
-			}
-			/* Hover / active: zoom image, highlight text */
-			.cat-card {
-				text-decoration: none;
-				transition: none;
-			}
-			.cat-card__title,
-			.cat-card__desc {
-				transition: color 0.3s ease, font-size 0.3s ease;
-			}
-			.cat-card:hover .cat-card__fill,
-			.cat-card.is-active .cat-card__fill {
-				transform: scale(1.1);
-			}
-			.cat-card:hover .cat-card__title,
-			.cat-card.is-active .cat-card__title {
-				color: #db634c;
-				font-size: 20px;
-			}
-			.cat-card:hover .cat-card__desc,
-			.cat-card.is-active .cat-card__desc {
-				color: #444444;
-				font-size: 17px;
-			}
+// =====================================================================================
+// 3. RENDER — SVG ribbons with along-flow gradients, slim node bars, glass chips
+// =====================================================================================
+const NS='http://www.w3.org/2000/svg',svg=document.getElementById('svg'),chipsEl=document.getElementById('chips'),stage=document.getElementById('stage');
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e};
+svg.setAttribute('viewBox',`0 0 ${VBW} ${VBH}`);
+const defs=el('defs',{});
+// feathered reveal edge: ribbons fade in at their leading tip instead of being hard-cut
+const fade=el('linearGradient',{id:'fadeEdge',x1:0,y1:0,x2:0,y2:1},defs);el('stop',{offset:0,'stop-color':'#fff'},fade);el('stop',{offset:1,'stop-color':'#fff','stop-opacity':0},fade);const FEATHER=46;
+for(const[x,y,t]of BANDS){const b=el('text',{x,y,class:'band'});b.textContent=t;b._y=y}
+const bands=[...svg.querySelectorAll('.band')];
+for(const l of links){
+ const g=el('linearGradient',{id:'g'+l.i,gradientUnits:'userSpaceOnUse',x1:0,y1:l.y0,x2:0,y2:l.y1},defs),ca=l.a.c,cb=l.b.c,tc=TRACK[l.t].c;
+ el('stop',{offset:0,'stop-color':ca},g);if(ca===cb)el('stop',{offset:.5,'stop-color':ca},g);el('stop',{offset:1,'stop-color':cb},g);
+ {const m=el('mask',{id:'c'+l.i,maskUnits:'userSpaceOnUse',x:-200,y:-200,width:VBW+400,height:VBH+400},defs);
+  l.clip=el('rect',{x:-200,y:l.y0-1,width:VBW+400,height:0,fill:'#fff'},m);l.tip=el('rect',{x:-200,y:l.y0-1,width:VBW+400,height:0,fill:'url(#fadeEdge)'},m)}
+ l.g=el('g',{class:'lk',id:'lk'+l.i,mask:`url(#c${l.i})`});const r=ribbon(l,1);
+ l.fill=el('path',{class:'fill',d:r.d,fill:`url(#g${l.i})`},l.g);l.rim=el('path',{class:'rim',d:r.d,stroke:tc},l.g);
+ if(l.w>12)l.sheen=el('path',{class:'sheen',d:ribbon(l,.45).d},l.g);
+ if(l.w>7)l.edge=el('path',{class:'edge',d:r.e},l.g);
+ l.fill.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')showLink(l,e)});l.fill.addEventListener('pointermove',e=>{if(e.pointerType!=='touch'&&!pinned)place(e.clientX,e.clientY)});
+ l.fill.addEventListener('pointerleave',()=>{if(!pinned)clear()});l.fill.addEventListener('click',e=>{e.stopPropagation();pinned=null;showLink(l,e);pinned=l})}
+// lighting: a soft glow under the ribbons (dark mode) and slow bands of light that travel down the revealed flows
+const bg_=el('linearGradient',{id:'bandGrad',x1:0,y1:0,x2:0,y2:1},defs);for(const[o,c]of[[0,'#000'],[.5,'#fff'],[1,'#000']])el('stop',{offset:o,'stop-color':c},bg_);
+const mask=el('mask',{id:'band',maskUnits:'userSpaceOnUse',x:-200,y:-100,width:VBW+400,height:VBH+200},defs),BANDH=520,BANDGAP=1250;
+const bandRects=[0,1,2].map(()=>el('rect',{x:-200,y:-BANDH,width:VBW+400,height:BANDH,fill:'url(#bandGrad)'},mask));
+const glowL=el('g',{class:'glow'}),lightL=el('g',{class:'light',mask:'url(#band)'});svg.insertBefore(glowL,svg.querySelector('.lk'));
+for(const l of links){el('use',{href:'#lk'+l.i},glowL);el('use',{href:'#lk'+l.i},lightL)}
+const haloG=el('radialGradient',{id:'halo'},defs);el('stop',{offset:0,'stop-color':C.amber,'stop-opacity':.55},haloG);el('stop',{offset:1,'stop-color':C.amber,'stop-opacity':0},haloG);
+for(const n of Object.values(nodes)){
+ if(!n.out.length&&n.c===C.amber)n.halo=el('circle',{class:'halo',cx:n.x,cy:n.y+4,r:34,fill:'url(#halo)'});
+ n.bar=el('rect',{class:'nd',x:n.x-n.w/2-1.5,y:n.y,width:n.w+3,height:NH,rx:3,fill:n.c});
+ const b=document.createElement('button');b.className='chip';b.innerHTML=n.label+(n.val?`<span>${n.val}</span>`:'');chipsEl.appendChild(b);n.chip=b;
+ b.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')showNode(n)});b.addEventListener('pointerleave',()=>{if(!pinned)clear()});
+ b.addEventListener('focus',()=>showNode(n));b.addEventListener('blur',()=>{if(!pinned)clear()});
+ b.addEventListener('click',e=>{e.stopPropagation();pinned=null;showNode(n);pinned=n})}
+let SC=1;
+function placeChips(){SC=stage.clientWidth/VBW;stage.style.height=VBH*SC+'px';const small=innerWidth<=760;
+ for(const n of Object.values(nodes)){const s=n.chip.style,g=8;let x=n.x*SC,y=(n.y+NH/2)*SC,tx='-50%',ty='-50%';
+  if(n.lab==='l'){x=(n.x-n.w/2)*SC-g;tx='-100%'}else if(n.lab==='r'){x=(n.x+n.w/2)*SC+g;tx='0%'}
+  else if(n.lab==='t'){y=n.y*SC-g;ty='-100%'}else if(n.lab==='b'){y=(n.y+NH)*SC+g;ty='0%'}else if(n.lab==='b2'){y=(n.y+NH)*SC+g+(small?18:44);ty='0%'}
+  s.left=x+'px';s.top=y+'px';s.setProperty('--tx',tx);s.setProperty('--ty',ty)}}
 
-			/* Scroll-reveal: heading + cards rise together, Apple-style ease-out */
-			.reveal {
-				opacity: 0;
-				transform: translateY(60px);
-				transition:
-					opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-					transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-			}
-			.reveal.is-visible {
-				opacity: 1;
-				transform: none;
-			}
+// =====================================================================================
+// 4. SCROLL TIMELINE — a reveal front moves down the diagram with the page; slow easing
+// =====================================================================================
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const track=document.getElementById('track'),intro=document.querySelector('.intro'),notes=document.getElementById('notes'),cue=document.getElementById('cue');
+const easeO=t=>1-Math.pow(1-t,3),easeIO=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+let front=RM?VBH+100:-40,ready=RM,notesY=2000;const ENDY=2640;
+function layout(){placeChips();const small=innerWidth<=760;
+ if(small){stage.style.top=(intro.offsetTop+intro.offsetHeight+30)+'px';track.style.height=(VBH*SC+60)+'px'}
+ else{stage.style.top='';const end=92+ENDY*SC;track.style.height=(end+48)+'px';notes.style.top=Math.max(92,end-notes.offsetHeight)+'px';notesY=(Math.max(92,end-notes.offsetHeight)-92)/SC}}
+function update(){
+ for(const l of links){const t=Math.min(1,Math.max(0,(front-l.y0)/(l.y1-l.y0)));if(t===l.t0)continue;l.t0=t;
+  const hh=Math.max(0,(l.y1-l.y0)*t+(t>0?2:0));l.clip.setAttribute('height',hh);l.tip.setAttribute('y',l.y0-1+hh);l.tip.setAttribute('height',t>0&&t<1?FEATHER*Math.min(1,t*5):0);
+  const f=.4+.6*easeO(Math.min(1,t*1.6)),r=ribbon(l,f);l.fill.setAttribute('d',r.d);l.rim.setAttribute('d',r.d);if(l.edge)l.edge.setAttribute('d',r.e);if(l.sheen)l.sheen.setAttribute('d',ribbon(l,f*.45).d)}
+ for(const n of Object.values(nodes)){const on=front>=n.y-4;if(on!==n.on0){n.on0=on;n.bar.classList.toggle('in',on);n.chip.classList.toggle('in',on);n.chip.tabIndex=on?0:-1;if(n.halo)n.halo.classList.toggle('in',on)}}
+ for(const b of bands)b.classList.toggle('in',front>=b._y+60)}
+let reached=-40,lastT=performance.now();
+function frame(now){
+ const r=stage.getBoundingClientRect(),small=innerWidth<=760,dt=Math.min(.1,Math.max(0,((now||performance.now())-lastT)/1000));lastT=now||performance.now();
+ const view=(innerHeight*(small?.82:.94)-r.top)/SC,lead=small?view:Math.min(view,330+scrollY*1.45/SC);
+ let target=RM?VBH+100:(ready?lead:-40)+(scrollY>=document.documentElement.scrollHeight-innerHeight-4?600:0);
+ // once a part of the graphic has been drawn it stays drawn when scrolling back up
+ if(ready)reached=Math.max(reached,target);target=Math.max(target,reached);
+ // frame-rate independent glide; slower, softer approach for a cinematic build
+ front+=(target-front)*(1-Math.exp(-dt*2.6));update();
+ if(!small){
+  // hero stays pinned until the description block arrives, then glides up and away
+  const nTop=notes.getBoundingClientRect().top,h=intro.offsetHeight,base=innerHeight-parseFloat(getComputedStyle(intro).bottom);
+  const push=Math.max(0,base+56-nTop),p=Math.min(1,push/(h*.75)),e=p*p*(3-2*p);
+  intro.style.transform=p>0?`translate3d(0,${(-push*1.35).toFixed(1)}px,0) scale(${(1-.05*e).toFixed(4)})`:'';
+  intro.style.opacity=(1-e).toFixed(3);intro.style.filter=p>0?`blur(${(e*3).toFixed(2)}px)`:'';intro.style.pointerEvents=p>.6?'none':'';
+  const tv=Math.min(1,Math.max(0,(front-notesY-120)/260));notes.style.opacity=tv.toFixed(3);notes.style.transform=`translateY(${(1-tv)*16}px)`;notes.classList.toggle('in',tv>.5)}
+ if(!RM){const T=performance.now()/1000;bandRects.forEach((r,k)=>{const y=((T*70+k*BANDGAP)%(BANDGAP*3))-BANDH;r.setAttribute('y',y.toFixed(1))})}
+ cue.style.opacity=Math.max(0,1-scrollY/100);
+ requestAnimationFrame(frame)}
 
-			/* 3-up → 2-up → 1-up as the viewport narrows */
-			@media (max-width: 1100px) {
-				.projects-inner {
-					grid-template-columns: 220px 1fr;
-					gap: 0 40px;
-				}
-			}
-			@media (max-width: 860px) {
-				.projects-inner {
-					grid-template-columns: 1fr;
-				}
-				.projects-head {
-					position: static;
-					margin-bottom: 40px;
-				}
-			}
-			@media (max-width: 880px) {
-				.projects-grid {
-					grid-template-columns: repeat(2, 1fr);
-					gap: 44px 36px;
-				}
-			}
-			@media (max-width: 768px) {
-				.projects-section {
-					padding: 80px 24px 80px;
-				}
-				.projects-title {
-					font-size: 42px;
-				}
-				.projects-grid {
-					margin-top: 0;
-				}
-			}
-			@media (max-width: 560px) {
-				.projects-grid {
-					grid-template-columns: 1fr;
-					gap: 40px;
-				}
-			}
-			@media (prefers-reduced-motion: reduce) {
-				.reveal {
-					opacity: 1;
-					transform: none;
-					transition: none;
-				}
-				.cat-card,
-				.scroll-cue__arrows {
-					transition: none;
-					animation: none;
-				}
-			}
-		</style>
-	</head>
-	<body class="min-h-screen bg-white text-gray-800">
-		<main class="relative">
-			<!-- Hero cover with animated facade GIF background -->
-			<section
-				class="relative h-[50vh] w-full overflow-hidden"
-			>
-				<img
-					src="/facade-3.gif"
-					alt=""
-					aria-hidden="true"
-					class="absolute inset-0 h-full w-full object-cover object-top opacity-[0.375]"
-				/>
-				<nav
-					class="relative z-10 flex justify-end gap-8 px-6 py-7 text-sm font-light tracking-wide md:gap-14 md:px-14 md:text-base"
-				>
-					<a href="#" class="text-gray-700 hover:text-[#DB634C]">Home</a>
-					<a href="#projects" class="text-gray-700 hover:text-[#DB634C]">Projects</a>
-					<a href="/projects/research-leadership" class="text-gray-700 hover:text-[#DB634C]">Research</a>
-					<a href="#" class="text-gray-700 hover:text-[#DB634C]">About me</a>
-					<a href="mailto:sayali03lamne@gmail.com" class="text-gray-700 hover:text-[#DB634C]">Contacts</a>
-				</nav>
-			</section>
+// =====================================================================================
+// 5. OPENING — a few particles leave from behind the portrait, gather at the top of the Sankey, then stop for good
+// =====================================================================================
+const pc=document.getElementById('parts'),px=pc.getContext('2d');
+function opening(){if(RM||scrollY>40){pc.remove();ready=true;return}
+ const d=Math.min(2,devicePixelRatio||1);pc.width=innerWidth*d;pc.height=innerHeight*d;px.scale(d,d);
+ const ph=document.getElementById('photo').getBoundingClientRect(),src=['grid','solar','ess','grid','solar','grid'],cols=[C.coral,C.coral,C.amber,C.lav,C.rose,C.coral];
+ const P=[...Array(46)].map((_,i)=>({sx:ph.left+ph.width*(.3+Math.random()*.4),sy:ph.top+ph.height*(.2+Math.random()*.5),n:nodes[src[i%6]],c:cols[i%6],d:.9+Math.random()*1.3,dur:2.3+Math.random()*1.1,k:Math.random()*7,r:1+Math.random()*1.4,o:(Math.random()-.5)*46}));
+ const t0=performance.now();
+ (function tick(now){const T=(now-t0)/1000,r=stage.getBoundingClientRect();px.clearRect(0,0,innerWidth,innerHeight);let live=0;
+  for(const p of P){const u=(T-p.d)/p.dur;if(u<0){live++;continue}const hold=Math.min(1,Math.max(0,(T-4.3)/1.1));if(hold>=1)continue;live++;
+   const e=easeIO(Math.min(1,u)),tx=r.left+(p.n.x+p.o)*SC,ty=Math.min(innerHeight*.9,r.top+(p.n.y-10)*SC)+Math.sin(p.k)*8;
+   const bend=Math.sin(Math.PI*e),x=p.sx+(tx-p.sx)*e+Math.cos(p.k)*40*bend,y=p.sy+(ty-p.sy)*e-innerHeight*.12*bend,orb=u>1?Math.sin(T*1.4+p.k)*3:0;
+   px.globalAlpha=Math.min(1,u*3)*(1-hold)*.85;px.fillStyle=p.c;px.beginPath();px.arc(x+orb,y+orb*.6,p.r,0,7);px.fill();px.globalAlpha*=.18;px.beginPath();px.arc(x+orb,y+orb*.6,p.r*4.5,0,7);px.fill()}
+  if(T>3.6)ready=true;
+  if(live&&scrollY<innerHeight*.6)requestAnimationFrame(tick);else{pc.remove();ready=true}})(t0)}
 
-			<!-- Intro (pulled up so the card's center sits on the GIF's bottom edge) -->
-			<section class="relative z-10 -mt-32 pb-16 sm:-mt-44 lg:-mt-56">
-				<div class="mx-auto px-4" style="max-width: 1100px;">
-					<!-- White card: photo left (40%), centered text right (60%); no border, no shadow -->
-					<div class="grid grid-cols-1 items-stretch bg-white md:grid-cols-[2fr_3fr]">
-						<!-- Photo column: light backing fills to the top edge, portrait bottom-aligned, edge-to-edge -->
-						<div class="flex items-end justify-center" style="background-color: #f2f2f2;">
-							<img
-								src={portrait}
-								alt="Sayali Lamne"
-								class="block self-end object-cover object-bottom grayscale"
-							style="width: 440px; height: 600px;"
-							/>
-						</div>
+// =====================================================================================
+// 6. INTERACTION — hover, focus or tap highlights one flow end to end and opens a glass card
+// =====================================================================================
+const card=document.getElementById('card');let pinned=null;
+const fmt=(v,t)=>t==='W'?v.toFixed(2)+'M gal/yr':(v<10?String(+v.toFixed(3)):v.toFixed(2))+' '+TRACK[t].unit;
+function highlight(on){svg.classList.add('focus');chipsEl.classList.add('focus');const ns=new Set();for(const l of links){const o=on.has(l);l.g.classList.toggle('on',o);if(o){ns.add(l.a);ns.add(l.b)}}
+ for(const n of Object.values(nodes)){n.bar.classList.toggle('on',ns.has(n));n.chip.classList.toggle('on',ns.has(n))}}
+function place(x,y){let cx=x+22,cy=y-40;if(cx+280>innerWidth)cx=x-290;cx=Math.max(10,cx);cy=Math.min(Math.max(80,cy),innerHeight-card.offsetHeight-16);card.style.left=cx+'px';card.style.top=cy+'px'}
+function showLink(l,e){if(pinned)return;highlight(lineage([l]));const T=TRACK[l.t];
+ card.innerHTML=`<div class="k"><i style="background:${T.c}"></i>${T.name}</div><h3>${l.a.label} → ${l.b.label}</h3><div class="v">${fmt(l.v,l.t)}</div><div>${l.d}</div><dl><dt>Upstream</dt><dd>${l.a.label}</dd><dt>Downstream</dt><dd>${l.b.label}</dd></dl>`;
+ card.classList.add('show');place(e.clientX,e.clientY)}
+function showNode(n){if(pinned)return;const ls=[...n.in,...n.out];highlight(lineage(ls));const t=(n.out[0]||n.in[0]).t,T=TRACK[n.in[0]?n.in[0].t:t];
+ card.innerHTML=`<div class="k"><i style="background:${n.c}"></i>${T.name}</div><h3>${n.label}</h3>${n.val?`<div class="v">${n.val}</div>`:''}<div>${n.d}</div><dl><dt>Upstream</dt><dd>${n.in.map(l=>l.a.label).join(', ')||'Source'}</dd><dt>Downstream</dt><dd>${n.out.map(l=>l.b.label).join(', ')||'Leaves the system'}</dd></dl>`;
+ card.classList.add('show');const r=n.chip.getBoundingClientRect();place(r.right,r.top+r.height/2)}
+function clear(){svg.classList.remove('focus');chipsEl.classList.remove('focus');card.classList.remove('show')}
+document.addEventListener('click',()=>{pinned=null;clear()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){pinned=null;clear()}});
+addEventListener('scroll',()=>{if(!pinned)clear()},{passive:true});
 
-						<!-- Text column: centered block, pulled left so the paragraphs overlap onto the photo -->
-						<div
-							class="relative z-10 flex flex-col items-center justify-center text-center md:-ml-15"
-							style="padding: 44px 52px 44px 16px;"
-						>
-							<p class="intro-greeting">
-								<span
-									class="intro-quote"
-									aria-hidden="true"
-									style="font-size: 50px; vertical-align: -0.35em; margin-right: 4px;"
-									>&ldquo;</span
-								>Hi there
-							</p>
-							<h1 class="intro-name">I'm Sayali Lamne</h1>
-							<p class="intro-credentials">
-								LEED AP | CEM | Program Leadership | Climate Technology
-							</p>
-							<p class="intro-bio">
-								I'm a Sustainability and Energy Strategist with 8 years of experience leading
-								programs across data centers, autonomous vehicles, electric mobility,
-								grid-interactive buildings, and energy systems. With a background in
-								architecture and certifications as a LEED AP and Certified Energy Manager
-								(CEM), I combine technical rigor, systems thinking, and cross-functional
-								leadership to transform complex challenges into scalable solutions.
-							</p>
-							<p class="intro-bio">
-								My work focuses on decarbonization, electrification, resilience, and
-								operational excellence, helping organizations translate ambitious
-								sustainability goals into measurable outcomes through data-driven
-								decision-making and strategic execution.<span
-									class="intro-quote"
-									aria-hidden="true"
-									style="font-size: 50px; vertical-align: -0.5em; margin-left: 6px;"
-									>&rdquo;</span
-								>
-							</p>
-						</div>
-					</div>
-
-					<!-- Action buttons (filled terracotta), right-aligned -->
-					<div class="flex flex-wrap justify-end gap-4" style="margin-top: calc(var(--spacing) * 2);">
-						<a
-							href="https://drive.google.com/file/d/12k26JEVy5VCxMNSsf6hkEf0ICvMYvSAe/view?usp=sharing"
-							target="_blank"
-							rel="noopener noreferrer"
-							class="inline-flex items-center bg-[#DB634C] px-7 text-sm font-medium tracking-wide text-white transition-colors hover:bg-[#C2503A]"
-							style="height: 40px;"
-						>
-							Resume
-						</a>
-						<a
-							href="https://heyzine.com/flip-book/a7caad5571.html"
-							target="_blank"
-							rel="noopener noreferrer"
-							class="inline-flex items-center bg-[#DB634C] px-7 text-sm font-medium tracking-wide text-white transition-colors hover:bg-[#C2503A]"
-							style="height: 40px;"
-						>
-							Portfolio
-						</a>
-						<a
-							href="#projects"
-							class="inline-flex items-center bg-[#DB634C] px-7 text-sm font-medium tracking-wide text-white transition-colors hover:bg-[#C2503A]"
-							style="height: 40px;"
-						>
-							Projects
-						</a>
-						<a
-							href="https://www.linkedin.com/in/arslamne"
-							target="_blank"
-							rel="noopener noreferrer"
-							class="inline-flex items-center bg-[#DB634C] px-7 text-sm font-medium tracking-wide text-white transition-colors hover:bg-[#C2503A]"
-							style="height: 40px;"
-						>
-							LinkedIn
-						</a>
-						<a
-							href="https://sayalilamne.github.io/energy-market-analysis/"
-							target="_blank"
-							rel="noopener noreferrer"
-							class="inline-flex items-center bg-[#DB634C] px-7 text-sm font-medium tracking-wide text-white transition-colors hover:bg-[#C2503A]"
-							style="height: 40px;"
-						>
-							GitHub
-						</a>
-					</div>
-
-					<!-- Scroll cue: centered, gently floating, nudges users into the Projects section -->
-					<a href="#projects" class="scroll-cue mx-auto mt-12 w-max" aria-label="Scroll down to projects">
-						<span class="scroll-cue__label">Scroll Down</span>
-						<span class="scroll-cue__arrows" aria-hidden="true">
-							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-								<path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
-							</svg>
-							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-								<path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
-							</svg>
-						</span>
-					</a>
-				</div>
-			</section>
-
-			<!-- Projects showcase: revealed as the hero scrolls away above it -->
-			<section id="projects" class="projects-section">
-				<div class="projects-inner">
-					<div class="projects-head">
-						<h2 class="projects-title reveal">Projects</h2>
-						<p class="projects-subtitle reveal">
-							A selection of work spanning sustainability strategy, climate technology, energy
-							systems, infrastructure, research, and design innovation.
-						</p>
-					</div>
-
-					<div class="projects-grid">
-						<a class="cat-card reveal" href="/projects/resilient-energy-systems">
-							<div class="cat-card__top">
-								<span class="cat-card__index">01</span>
-								<div class="cat-card__media"><span class="cat-card__fill"></span></div>
-							</div>
-							<div class="cat-card__text">
-								<h3 class="cat-card__title">Energy, Infrastructure &amp; Sustainable Systems</h3>
-								<p class="cat-card__desc">
-									Professional experience in electrification, grid-interactive buildings, climate
-									action planning, codes and policy, GHG inventories, and sustainability strategy.
-								</p>
-							</div>
-						</a>
-						<a class="cat-card reveal" href="/projects/data-center-energy">
-							<div class="cat-card__top">
-								<span class="cat-card__index">02</span>
-								<div class="cat-card__media"><span class="cat-card__fill"></span></div>
-							</div>
-							<div class="cat-card__text">
-								<h3 class="cat-card__title">Data Center Energy &amp; Decarbonization</h3>
-								<p class="cat-card__desc">
-									Research and analytical tools supporting energy procurement, renewable integration,
-									PPA evaluation, and data center decarbonization.
-								</p>
-							</div>
-						</a>
-						<a class="cat-card reveal" href="/projects/energy-infrastructure">
-							<div class="cat-card__top">
-								<span class="cat-card__index">03</span>
-								<div class="cat-card__media"><span class="cat-card__fill"></span></div>
-							</div>
-							<div class="cat-card__text">
-								<h3 class="cat-card__title">Resilient Energy Systems &amp; Grid Innovation</h3>
-								<p class="cat-card__desc">
-									Microgrids, distributed energy resources, energy storage systems, and building-grid
-									integration.
-								</p>
-							</div>
-						</a>
-						<a class="cat-card reveal" href="/projects/building-performance">
-							<div class="cat-card__top">
-								<span class="cat-card__index">04</span>
-								<div class="cat-card__media"><span class="cat-card__fill"></span></div>
-							</div>
-							<div class="cat-card__text">
-								<h3 class="cat-card__title">Building Performance &amp; Environmental Simulation</h3>
-								<p class="cat-card__desc">
-									Energy modeling, daylight analysis, passive design strategies, and environmental
-									performance optimization.
-								</p>
-							</div>
-						</a>
-						<a class="cat-card reveal" href="/projects/computational-design">
-							<div class="cat-card__top">
-								<span class="cat-card__index">05</span>
-								<div class="cat-card__media"><span class="cat-card__fill"></span></div>
-							</div>
-							<div class="cat-card__text">
-								<h3 class="cat-card__title">Computational &amp; Regenerative Design</h3>
-								<p class="cat-card__desc">
-									Computational design methods, embodied carbon reduction, circular economy frameworks,
-									regenerative design, and sustainability-focused design innovation.
-								</p>
-							</div>
-						</a>
-						<a class="cat-card reveal" href="/projects/research-leadership">
-							<div class="cat-card__top">
-								<span class="cat-card__index">06</span>
-								<div class="cat-card__media"><span class="cat-card__fill"></span></div>
-							</div>
-							<div class="cat-card__text">
-								<h3 class="cat-card__title">Research &amp; Thought Leadership</h3>
-								<p class="cat-card__desc">
-									Publications, technical guidance documents, design guidelines, resilience frameworks,
-									conference presentations, policy research, and industry insights.
-								</p>
-							</div>
-						</a>
-					</div>
-				</div>
-			</section>
-		</main>
-
-		<script is:inline>
-			(function () {
-				const items = document.querySelectorAll('.reveal');
-				if (!('IntersectionObserver' in window)) {
-					items.forEach((el) => el.classList.add('is-visible'));
-					return;
-				}
-				const io = new IntersectionObserver(
-					(entries) => {
-						entries.forEach((entry) => {
-							if (entry.isIntersecting) {
-								entry.target.classList.add('is-visible');
-								io.unobserve(entry.target);
-							}
-						});
-					},
-					{ threshold: 0.15, rootMargin: '0px 0px -10% 0px' }
-				);
-				items.forEach((el, i) => {
-					el.style.transitionDelay = Math.min(i * 80, 320) + 'ms';
-					io.observe(el);
-				});
-
-				// Category cards: single-select active state (click or keyboard)
-				const cards = document.querySelectorAll('.cat-card');
-				function selectCard(card) {
-					const wasActive = card.classList.contains('is-active');
-					cards.forEach((c) => {
-						c.classList.remove('is-active');
-						c.setAttribute('aria-pressed', 'false');
-					});
-					if (!wasActive) {
-						card.classList.add('is-active');
-						card.setAttribute('aria-pressed', 'true');
-					}
-				}
-				cards.forEach((card) => {
-					card.addEventListener('click', () => selectCard(card));
-					card.addEventListener('keydown', (e) => {
-						if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
-							e.preventDefault();
-							selectCard(card);
-						}
-					});
-				});
-			})();
-		</script>
-	</body>
+const modeBtn=document.getElementById('mode');
+function setMode(d){document.documentElement.dataset.mode=d?'dark':'light';modeBtn.textContent=d?'Light mode':'Dark mode';modeBtn.setAttribute('aria-pressed',d)}
+modeBtn.addEventListener('click',e=>{e.stopPropagation();const d=document.documentElement.dataset.mode!=='dark';setMode(d);history.replaceState(null,'',d?'#dark':'#light')});
+setMode(location.hash==='#dark'||(location.hash!=='#light'&&matchMedia('(prefers-color-scheme: dark)').matches));
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(layout,120)});
+layout();update();requestAnimationFrame(frame);
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(opening,900));
+}
+</script>
+</body>
 </html>

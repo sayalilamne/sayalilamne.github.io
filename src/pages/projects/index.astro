@@ -1,0 +1,427 @@
+---
+import '../../styles/global.css';
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Projects — Sayali Lamne</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap"
+			rel="stylesheet"
+		/>
+		<style is:global>
+			body {
+				font-family: 'Raleway', system-ui, -apple-system, sans-serif;
+			}
+		</style>
+		<style>
+			/* ---- Top nav (matches the project pages) ---- */
+			.nav {
+				position: fixed;
+				top: 0;
+				left: 0;
+				right: 0;
+				z-index: 100;
+				height: 80px;
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				padding: 0 clamp(20px, 7vw, 130px) 0 clamp(20px, 4vw, 70px);
+				background: rgba(255, 255, 255, 0.98);
+				backdrop-filter: blur(8px);
+				box-shadow: 0 1px 12px rgba(0, 0, 0, 0.06);
+			}
+			.nav-logo {
+				font-size: 18px;
+				font-weight: 700;
+				letter-spacing: 0.05em;
+				color: #111;
+				text-decoration: none;
+			}
+			.nav-links {
+				display: flex;
+				gap: clamp(12px, 2vw, 24px);
+			}
+			.nav-links a {
+				font-size: clamp(13px, 1.4vw, 18px);
+				font-weight: 300;
+				letter-spacing: 0.04em;
+				color: #111;
+				text-decoration: none;
+				white-space: nowrap;
+				transition: color 0.2s;
+			}
+			.nav-links a:hover,
+			.nav-links a[aria-current='page'] {
+				color: #db634c;
+			}
+
+			/* ---- Projects showcase section ---- */
+			.projects-section {
+				min-height: 100vh;
+				background-color: #ffffff;
+				width: 100%;
+				padding: 110px 4% 120px;
+			}
+			/* Two-column layout: head on the left, grid on the right — centered */
+			.projects-inner {
+				display: grid;
+				grid-template-columns: 3fr 7fr;
+				gap: 0 48px;
+				align-items: start;
+				max-width: 100%;
+				margin-left: auto;
+				margin-right: auto;
+			}
+			.projects-head {
+				position: sticky;
+				top: 80px;
+				padding-top: 8px;
+			}
+			.projects-title {
+				font-family: 'Raleway', sans-serif;
+				font-weight: 600;
+				font-size: 60px;
+				letter-spacing: -0.5px;
+				color: #111111;
+				text-align: left;
+				margin: 0;
+			}
+			.projects-subtitle {
+				font-family: 'Raleway', sans-serif;
+				font-weight: 300;
+				font-size: 19px;
+				line-height: 1.6;
+				color: #808080;
+				text-align: left;
+				max-width: 640px;
+				margin: 20px 0 0;
+			}
+			.projects-grid {
+				display: grid;
+				grid-template-columns: repeat(3, 1fr);
+				gap: 48px 28px;
+				margin-top: 0;
+			}
+			.cat-card {
+				display: flex;
+				flex-direction: column;
+				background: transparent;
+				border: none;
+				text-align: left;
+				cursor: pointer;
+			}
+			/* Wrapper: leaves 28px on the left for the absolutely-positioned number */
+			.cat-card__top {
+				position: relative;
+				padding-left: 28px;
+			}
+			/* Number: anchored to the bottom-left corner of the image, outside it */
+			.cat-card__index {
+				position: absolute;
+				bottom: 0;
+				left: 0;
+				font-family: system-ui, sans-serif;
+				font-weight: 500;
+				font-size: 13px;
+				line-height: 1;
+				color: #db634c;
+			}
+			/* Image area fills the right portion of the wrapper */
+			.cat-card__media {
+				position: relative;
+				width: 100%;
+				aspect-ratio: 4 / 3;
+				background-color: #f2f2f2;
+				overflow: hidden;
+			}
+			.cat-card__fill {
+				position: absolute;
+				inset: 0;
+				width: 100%;
+				height: 100%;
+				background-color: #f2f2f2;
+				background-size: cover;
+				background-position: center;
+				transform: scale(1);
+				transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+			}
+			/* Text area: full width, left edge aligns with the number */
+			.cat-card__text {
+				padding-top: 14px;
+			}
+			.cat-card__title {
+				font-family: 'Raleway', sans-serif;
+				font-weight: 600;
+				font-size: 18px;
+				line-height: 1.3;
+				color: #111111;
+				margin: 0;
+			}
+			.cat-card__desc {
+				font-family: 'Raleway', sans-serif;
+				font-weight: 300;
+				font-size: 16px;
+				line-height: 1.6;
+				color: #808080;
+				margin: 8px 0 0;
+			}
+			/* Hover / active: zoom image, highlight text */
+			.cat-card {
+				text-decoration: none;
+				transition: none;
+			}
+			.cat-card__title,
+			.cat-card__desc {
+				transition: color 0.3s ease, font-size 0.3s ease;
+			}
+			.cat-card:hover .cat-card__fill,
+			.cat-card.is-active .cat-card__fill {
+				transform: scale(1.1);
+			}
+			.cat-card:hover .cat-card__title,
+			.cat-card.is-active .cat-card__title {
+				color: #db634c;
+				font-size: 20px;
+			}
+			.cat-card:hover .cat-card__desc,
+			.cat-card.is-active .cat-card__desc {
+				color: #444444;
+				font-size: 17px;
+			}
+
+			/* Scroll-reveal: heading + cards rise together, Apple-style ease-out */
+			.reveal {
+				opacity: 0;
+				transform: translateY(60px);
+				transition:
+					opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+					transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+			}
+			.reveal.is-visible {
+				opacity: 1;
+				transform: none;
+			}
+
+			/* 3-up → 2-up → 1-up as the viewport narrows */
+			@media (max-width: 1100px) {
+				.projects-inner {
+					grid-template-columns: 220px 1fr;
+					gap: 0 40px;
+				}
+			}
+			@media (max-width: 860px) {
+				.projects-inner {
+					grid-template-columns: 1fr;
+				}
+				.projects-head {
+					position: static;
+					margin-bottom: 40px;
+				}
+			}
+			@media (max-width: 880px) {
+				.projects-grid {
+					grid-template-columns: repeat(2, 1fr);
+					gap: 44px 36px;
+				}
+			}
+			@media (max-width: 768px) {
+				.projects-section {
+					padding: 80px 24px 80px;
+				}
+				.projects-title {
+					font-size: 42px;
+				}
+				.projects-grid {
+					margin-top: 0;
+				}
+			}
+			@media (max-width: 560px) {
+				.projects-grid {
+					grid-template-columns: 1fr;
+					gap: 40px;
+				}
+			}
+
+			/* Below the fixed 80px nav */
+			.projects-section {
+				padding-top: 150px;
+			}
+			@media (max-width: 768px) {
+				.projects-section {
+					padding-top: 120px;
+				}
+			}
+			@media (prefers-reduced-motion: reduce) {
+				.reveal {
+					opacity: 1;
+					transform: none;
+					transition: none;
+				}
+				.cat-card {
+					transition: none;
+				}
+			}
+		</style>
+	</head>
+	<body class="min-h-screen bg-white text-gray-800">
+		<nav class="nav">
+			<a class="nav-logo" href="/">SL</a>
+			<div class="nav-links">
+				<a href="/">Home</a>
+				<a href="/projects" aria-current="page">Projects</a>
+				<a href="/projects/research-leadership">Research</a>
+				<a href="#">About me</a>
+				<a href="mailto:sayali03lamne@gmail.com">Contacts</a>
+			</div>
+		</nav>
+
+		<main>
+		<section id="projects" class="projects-section">
+			<div class="projects-inner">
+				<div class="projects-head">
+					<h2 class="projects-title reveal">Projects</h2>
+					<p class="projects-subtitle reveal">
+						A selection of work spanning sustainability strategy, climate technology, energy
+						systems, infrastructure, research, and design innovation.
+					</p>
+				</div>
+
+				<div class="projects-grid">
+					<a class="cat-card reveal" href="/projects/resilient-energy-systems">
+						<div class="cat-card__top">
+							<span class="cat-card__index">01</span>
+							<div class="cat-card__media"><span class="cat-card__fill"></span></div>
+						</div>
+						<div class="cat-card__text">
+							<h3 class="cat-card__title">Energy, Infrastructure &amp; Sustainable Systems</h3>
+							<p class="cat-card__desc">
+								Professional experience in electrification, grid-interactive buildings, climate
+								action planning, codes and policy, GHG inventories, and sustainability strategy.
+							</p>
+						</div>
+					</a>
+					<a class="cat-card reveal" href="/projects/data-center-energy">
+						<div class="cat-card__top">
+							<span class="cat-card__index">02</span>
+							<div class="cat-card__media"><span class="cat-card__fill"></span></div>
+						</div>
+						<div class="cat-card__text">
+							<h3 class="cat-card__title">Data Center Energy &amp; Decarbonization</h3>
+							<p class="cat-card__desc">
+								Research and analytical tools supporting energy procurement, renewable integration,
+								PPA evaluation, and data center decarbonization.
+							</p>
+						</div>
+					</a>
+					<a class="cat-card reveal" href="/projects/energy-infrastructure">
+						<div class="cat-card__top">
+							<span class="cat-card__index">03</span>
+							<div class="cat-card__media"><span class="cat-card__fill"></span></div>
+						</div>
+						<div class="cat-card__text">
+							<h3 class="cat-card__title">Resilient Energy Systems &amp; Grid Innovation</h3>
+							<p class="cat-card__desc">
+								Microgrids, distributed energy resources, energy storage systems, and building-grid
+								integration.
+							</p>
+						</div>
+					</a>
+					<a class="cat-card reveal" href="/projects/building-performance">
+						<div class="cat-card__top">
+							<span class="cat-card__index">04</span>
+							<div class="cat-card__media"><span class="cat-card__fill"></span></div>
+						</div>
+						<div class="cat-card__text">
+							<h3 class="cat-card__title">Building Performance &amp; Environmental Simulation</h3>
+							<p class="cat-card__desc">
+								Energy modeling, daylight analysis, passive design strategies, and environmental
+								performance optimization.
+							</p>
+						</div>
+					</a>
+					<a class="cat-card reveal" href="/projects/computational-design">
+						<div class="cat-card__top">
+							<span class="cat-card__index">05</span>
+							<div class="cat-card__media"><span class="cat-card__fill"></span></div>
+						</div>
+						<div class="cat-card__text">
+							<h3 class="cat-card__title">Computational &amp; Regenerative Design</h3>
+							<p class="cat-card__desc">
+								Computational design methods, embodied carbon reduction, circular economy frameworks,
+								regenerative design, and sustainability-focused design innovation.
+							</p>
+						</div>
+					</a>
+					<a class="cat-card reveal" href="/projects/research-leadership">
+						<div class="cat-card__top">
+							<span class="cat-card__index">06</span>
+							<div class="cat-card__media"><span class="cat-card__fill"></span></div>
+						</div>
+						<div class="cat-card__text">
+							<h3 class="cat-card__title">Research &amp; Thought Leadership</h3>
+							<p class="cat-card__desc">
+								Publications, technical guidance documents, design guidelines, resilience frameworks,
+								conference presentations, policy research, and industry insights.
+							</p>
+						</div>
+					</a>
+				</div>
+			</div>
+		</section>
+		</main>
+
+		<script is:inline>
+			(function () {
+				const items = document.querySelectorAll('.reveal');
+				if (!('IntersectionObserver' in window)) {
+					items.forEach((el) => el.classList.add('is-visible'));
+					return;
+				}
+				const io = new IntersectionObserver(
+					(entries) => {
+						entries.forEach((entry) => {
+							if (entry.isIntersecting) {
+								entry.target.classList.add('is-visible');
+								io.unobserve(entry.target);
+							}
+						});
+					},
+					{ threshold: 0.15, rootMargin: '0px 0px -10% 0px' }
+				);
+				items.forEach((el, i) => {
+					el.style.transitionDelay = Math.min(i * 80, 320) + 'ms';
+					io.observe(el);
+				});
+
+				// Category cards: single-select active state (click or keyboard)
+				const cards = document.querySelectorAll('.cat-card');
+				function selectCard(card) {
+					const wasActive = card.classList.contains('is-active');
+					cards.forEach((c) => {
+						c.classList.remove('is-active');
+						c.setAttribute('aria-pressed', 'false');
+					});
+					if (!wasActive) {
+						card.classList.add('is-active');
+						card.setAttribute('aria-pressed', 'true');
+					}
+				}
+				cards.forEach((card) => {
+					card.addEventListener('click', () => selectCard(card));
+					card.addEventListener('keydown', (e) => {
+						if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+							e.preventDefault();
+							selectCard(card);
+						}
+					});
+				});
+			})();
+		</script>
+	</body>
+</html>
