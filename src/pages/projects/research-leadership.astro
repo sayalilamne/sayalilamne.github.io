@@ -16,21 +16,13 @@ import ConferenceRow from '../../components/research/ConferenceRow.astro';
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,700&family=Oswald:wght@300&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 </head>
 <body>
-  <nav class="nav">
-    <a class="nav-logo" href="/">SL</a>
-    <div class="nav-links">
-      <a href="/">Home</a>
-      <a href="/projects">Projects</a>
-      <a href="/projects/research-leadership" aria-current="page">Research</a>
-      <a href="/about">About me</a>
-      <a href="mailto:sayali03lamne@gmail.com">Contacts</a>
-    </div>
-  </nav>
+  <a class="back" href="/projects">← Back to Projects</a>
 
   <main class="wrap">
+
     <header class="hero reveal">
       <h1 class="hero__title">{hero.title.map((line) => <span>{line} </span>)}</h1>
       <div class="hero__visual">
@@ -94,6 +86,16 @@ import ConferenceRow from '../../components/research/ConferenceRow.astro';
           lists.forEach(function (l) {
             l.classList.toggle('has-open', !!l.querySelector('.acc-row.is-open'));
           });
+        });
+        // Clicking anywhere on the row toggles it too, except links, and
+        // except the open description/image (so reading or selecting text
+        // there doesn't close it).
+        row.addEventListener('click', function (e) {
+          var t = e.target;
+          if (t.closest('[data-acc-toggle], a')) return;
+          if (row.classList.contains('is-open') && t.closest('.acc-row__body, .acc-row__media')) return;
+          if (String(window.getSelection())) return;
+          row.querySelector('[data-acc-toggle]').click();
         });
       });
 

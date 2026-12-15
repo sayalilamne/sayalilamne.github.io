@@ -42,7 +42,7 @@ const titleId = `${id}-title`;
         {entry.contribution && <p class="acc-row__contrib">Contribution: {entry.contribution}</p>}
         {entry.link && (
           <a class="read-btn" href={entry.link} target="_blank" rel="noopener noreferrer">
-            Read Publication <span aria-hidden="true">↗</span>
+            {entry.linkLabel ?? 'Read Publication'} <span aria-hidden="true">↗</span>
           </a>
         )}
       </div>

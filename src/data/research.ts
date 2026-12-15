@@ -32,6 +32,8 @@ export interface Entry {
   type: string;
   /** Exact URL from the PDF. Leave undefined rather than guessing. */
   link?: string;
+  /** Button text for `link`; defaults to "Read Publication". */
+  linkLabel?: string;
   image: ImageRef;
 }
 
@@ -44,12 +46,12 @@ export interface Presentation {
 }
 
 export const hero = {
-  title: ['Research &', 'Thought Leadership'],
+  title: ['Research &', 'Thought', 'Leadership'],
   image: {
     id: 'hero-conference',
     alt: 'Sayali Lamne presenting research at the ASHRAE conference',
     fit: 'cover',
-    focus: '50% 50%',
+    focus: '40% 70%',
   } satisfies ImageRef,
   metrics: [
     { value: '2', label: 'Conference Presentations', detail: 'Research presented at ASHRAE and BECC.' },
@@ -69,7 +71,7 @@ export const publications: Entry[] = [
     org: 'ASHRAE | Summer Conference | 2026',
     type: 'Research Paper',
     link: 'https://filesnewbuilding.s3.amazonaws.com/wp-content/uploads/2026/10/ID-41611-Revised-Submitted.pdf',
-    image: { id: 'pub-v2b-ashrae-2026', alt: 'First page of the V2B integration research paper', fit: 'contain' },
+    image: { id: 'pub-v2b-ashrae-2026', alt: 'First page of the V2B integration research paper', fit: 'cover', focus: '50% 0%' },
   },
   {
     title: 'Data Center Energy Performance Evaluation Framework (DC-EPEF)',
@@ -80,7 +82,7 @@ export const publications: Entry[] = [
     org: 'New Buildings Institute (NBI) | 2026',
     type: 'Guideline / Technical Framework',
     link: 'https://newbuildings.org/resource/data-center-energy-performance-evaluation-framework-dc-epef/',
-    image: { id: 'pub-dc-epef-nbi-2026', alt: 'Cover of the DC-EPEF framework', fit: 'contain' },
+    image: { id: 'pub-dc-epef-nbi-2026', alt: 'Cover of the DC-EPEF framework', fit: 'cover', focus: '50% 0%' },
   },
   {
     title: 'Emerging Resilience Frameworks: Leveraging the Benefits of Resilience Measures for Codes and Utility Programs',
@@ -91,7 +93,7 @@ export const publications: Entry[] = [
     org: 'ASHRAE | Winter Conference 2026',
     type: 'Research Paper',
     link: 'https://filesnewbuilding.s3.amazonaws.com/wp-content/uploads/2026/04/Resilience-Frameworks-FINAL-REVISED-2025-12-26.pdf',
-    image: { id: 'pub-resilience-frameworks-ashrae-2026', alt: 'First page of the Emerging Resilience Frameworks paper', fit: 'contain' },
+    image: { id: 'pub-resilience-frameworks-ashrae-2026', alt: 'First page of the Emerging Resilience Frameworks paper', fit: 'cover', focus: '50% 0%' },
   },
   {
     title: 'Optimized Load-Management Controls for Building Demand & Emissions Reductions',
@@ -102,7 +104,7 @@ export const publications: Entry[] = [
     org: 'ACEEE | Summer Study 2026',
     type: 'Research Paper',
     link: 'https://www.aceee.org/proceedings/optimizing-building-load-management-for-operational-emissions-reductions/',
-    image: { id: 'pub-load-management-aceee-2026', alt: 'First page of the load-management controls paper', fit: 'contain' },
+    image: { id: 'pub-load-management-aceee-2026', alt: 'First page of the load-management controls paper', fit: 'cover', focus: '50% 0%' },
   },
   {
     title: 'Accelerating Decarbonization in the United States: Technology, Policy, and Societal Dimensions',
@@ -113,7 +115,7 @@ export const publications: Entry[] = [
     org: 'National Academies of Sciences, Engineering, and Medicine | 2024',
     type: 'Consensus Study Report',
     link: 'https://www.nationalacademies.org/projects/DEPS-BEES-19-01/about',
-    image: { id: 'pub-decarbonization-nasem-2024', alt: 'Cover of the National Academies consensus study report', fit: 'contain' },
+    image: { id: 'pub-decarbonization-nasem-2024', alt: 'Cover of the National Academies consensus study report', fit: 'cover', focus: '50% 0%' },
   },
 ];
 
@@ -134,7 +136,9 @@ export const resources: Entry[] = [
     ],
     org: 'CALGreen Resources | 2023–2026',
     type: 'Factsheets & Technical Guides',
-    image: { id: 'res-zne-factsheets', alt: 'ZNE factsheet cover', fit: 'contain' },
+    link: 'https://calgreeninfo.com/',
+    linkLabel: 'Checkout Utility-led Program',
+    image: { id: 'res-zne-factsheets', alt: 'California Energy Codes & Standards logo', fit: 'contain' },
   },
   {
     title: 'Heat Pump Water Heaters for Residential Customers - Advanced Water Heating Initiative (AWHI)',
@@ -142,7 +146,7 @@ export const resources: Entry[] = [
     org: 'CALGreen Resources | 2024',
     type: 'Factsheets',
     link: 'https://static1.squarespace.com/static/605d0aa46f4b6f47e0ab88af/t/68d47b52641db81235c56e9f/1758755666440/HeatPumpWaterHeater_FS_2025.pdf',
-    image: { id: 'res-hpwh-awhi', alt: 'Heat pump water heater factsheet cover', fit: 'contain' },
+    image: { id: 'res-hpwh-awhi', alt: 'Heat pump water heater factsheet cover', fit: 'cover', focus: '50% 0%' },
   },
   {
     title: 'Fundamentals of Managed Charging',
@@ -150,7 +154,7 @@ export const resources: Entry[] = [
     org: 'CALGreen Resources | 2024–2026',
     type: 'Factsheets',
     link: 'http://calgreeninfo.com/content/resources/?item_id=49#resourceDisplay',
-    image: { id: 'res-managed-charging-fundamentals', alt: 'Fundamentals of Managed Charging factsheet cover', fit: 'contain' },
+    image: { id: 'res-managed-charging-fundamentals', alt: 'Fundamentals of Managed Charging factsheet cover', fit: 'cover', focus: '50% 0%' },
   },
   {
     title: 'Benefits of Managed Charging',
@@ -158,7 +162,7 @@ export const resources: Entry[] = [
     org: 'CALGreen Resources | 2024–2026',
     type: 'Factsheets',
     link: 'https://calgreeninfo.com/download/48/resource_file/fieldList/ALMS+Benefits.pdf',
-    image: { id: 'res-managed-charging-benefits', alt: 'Benefits of Managed Charging factsheet cover', fit: 'contain' },
+    image: { id: 'res-managed-charging-benefits', alt: 'Benefits of Managed Charging factsheet cover', fit: 'cover', focus: '50% 0%' },
   },
   {
     title: 'Light-Duty Electric Vehicle Charging Infrastructure Requirements',
@@ -166,7 +170,7 @@ export const resources: Entry[] = [
     org: 'CALGreen Resources | 2024–2026',
     type: 'Factsheets',
     link: 'https://calgreeninfo.com/download/47/resource_file/fieldList/2022+CALGreen+EV+Light+Duty.pdf',
-    image: { id: 'res-ld-ev-charging', alt: 'Light-duty EV charging infrastructure factsheet cover', fit: 'contain' },
+    image: { id: 'res-ld-ev-charging', alt: 'Light-duty EV charging infrastructure factsheet cover', fit: 'cover', focus: '50% 0%' },
   },
   {
     title: 'Medium- and Heavy-Duty Electric Vehicle Charging Infrastructure Requirements',
@@ -174,7 +178,7 @@ export const resources: Entry[] = [
     org: 'CALGreen Resources | 2024–2026',
     type: 'Factsheets',
     link: 'https://calgreeninfo.com/download/46/resource_file/fieldList/2022+CALGreen-Intervening+EV+Med-Heavy+Duty.pdf',
-    image: { id: 'res-mhd-ev-charging', alt: 'Medium- and heavy-duty EV charging infrastructure factsheet cover', fit: 'contain' },
+    image: { id: 'res-mhd-ev-charging', alt: 'Medium- and heavy-duty EV charging infrastructure factsheet cover', fit: 'cover', focus: '50% 0%' },
   },
   {
     title: 'EVSE, Energy Storage & Solar PV Permitting and Inspection Guidelines',
@@ -183,7 +187,7 @@ export const resources: Entry[] = [
     org: 'CALGreen Resources | 2023–2026',
     type: 'Factsheets & Guides',
     link: 'https://newbuildings.org/resource/electric-vehicle-supply-equipment-energy-storage-and-solar-permitting-and-inspection-guidelines/',
-    image: { id: 'res-evse-storage-pv-permitting', alt: 'EVSE, energy storage and solar PV permitting guide cover', fit: 'contain' },
+    image: { id: 'res-evse-storage-pv-permitting', alt: 'EVSE, energy storage and solar PV permitting guide cover', fit: 'cover', focus: '50% 0%' },
   },
   {
     title: 'High-Efficiency Electrification Technology Training From New Buildings Institute (NBI) - Sustainable Energy Action Committee',
@@ -192,7 +196,7 @@ export const resources: Entry[] = [
     org: 'New Buildings Institute | 2025',
     type: 'Technical Resources',
     link: 'https://sustainableenergyaction.org/resources/high-efficiency-electrification-technology-training-from-new-buildings-institute-nbi/',
-    image: { id: 'res-nbi-electrification-training', alt: 'High-efficiency electrification training cover', fit: 'contain' },
+    image: { id: 'res-nbi-electrification-training', alt: 'High-efficiency electrification training cover', fit: 'cover', focus: '50% 0%' },
   },
 ];
 
@@ -201,12 +205,12 @@ export const presentations: Presentation[] = [
     description: 'Presented lead-authored research on V2B integration and supportive policy frameworks at the ASHRAE Summer Conference, Austin, Texas, 2026.',
     org: 'ASHRAE Summer Conference 2026',
     location: 'Austin, TX',
-    image: { id: 'conf-ashrae-summer-2026', alt: 'Presenting at the ASHRAE Summer Conference 2026 in Austin, Texas', fit: 'cover' },
+    image: { id: 'conf-ashrae-summer-2026', alt: 'Presenting at the ASHRAE Summer Conference 2026 in Austin, Texas', fit: 'cover', focus: '8% 50%' },
   },
   {
     description: 'Presented an overview of the Connecticut Climate Resilient Energy Code (CT-CRE Code) framework at the Behavior, Energy & Climate Change Conference, Sacramento, California, 2025.',
     org: 'BECC Conference 2025',
     location: 'Sacramento, CA',
-    image: { id: 'conf-becc-2025', alt: 'Presenting at the BECC Conference 2025 in Sacramento, California', fit: 'cover' },
+    image: { id: 'conf-becc-2025', alt: 'Presenting at the BECC Conference 2025 in Sacramento, California', fit: 'cover', focus: '96% 50%' },
   },
 ];
