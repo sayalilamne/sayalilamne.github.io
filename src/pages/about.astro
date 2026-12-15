@@ -1,0 +1,255 @@
+---
+import { optimizedImage } from "../lib/optimized-image";
+import portraitSrc from "../assets/portrait.jpg";
+
+const portrait = await optimizedImage(portraitSrc);
+
+// Each paragraph is a list of lines; lines inside one paragraph are joined with a line break.
+const paragraphs = [
+  ["I am an energy and sustainability professional passionate about transforming how we design, finance, and operate the systems that power our world."],
+  ["With a multidisciplinary background spanning architecture, sustainable design, energy policy, and technology, I bring a systems-oriented perspective to complex energy and infrastructure challenges. I am particularly interested in connecting engineering, data, and business strategy to develop solutions that are not only technically sound but also economically viable and scalable."],
+  ["My professional journey has taken me across different dimensions of the energy transition. I began in the built environment, exploring high-performance building design, energy efficiency, and sustainable architecture. This foundation evolved into work on building decarbonization, energy codes and policy, and grid resilience, including emerging technologies such as energy storage, grid-interactive buildings, and vehicle-to-everything (V2X) integration."],
+  ["My experience also extends to transportation and digital infrastructure, including electric and autonomous vehicles, supply chain sustainability, fleet carbon reporting, and data center energy performance. These experiences have broadened my perspective on how technology, data, and infrastructure intersect to accelerate the transition toward cleaner, more efficient energy systems."],
+  ["Alongside my professional experience, I have been expanding my focus into energy markets, renewable energy economics, power purchase agreements (PPAs), and infrastructure finance. I am particularly interested in bridging the gap between energy infrastructure, emerging technologies, and business strategy — understanding how innovation translates into commercial opportunities and scalable solutions."],
+];
+---
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <title>About me — Sayali Lamne</title>
+  <meta name="description" content="About Sayali Lamne: energy and sustainability professional working at the intersection of energy, technology, and the built environment." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,300;0,400;0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      font-family: 'Raleway', sans-serif;
+      background: #ffffff;
+      color: #111111;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Menu bar: same as the project pages */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: 80px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 130px 0 70px;
+      background: rgba(255,255,255,0.98);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 1px 12px rgba(0,0,0,0.08);
+    }
+    .nav-logo { font-size: 18px; font-weight: 700; letter-spacing: 0.05em; color: #111; text-decoration: none; }
+    .nav-links { display: flex; gap: 24px; }
+    .nav-links a { font-size: 18px; font-weight: 300; letter-spacing: 0.04em; color: #111; text-decoration: none; white-space: nowrap; transition: color .2s; }
+    .nav-links a:hover, .nav-links a[aria-current='page'] { color: #db634c; }
+
+    /* About section: editorial spread anchored to the bottom-left, its left edge on the SL logo,
+       leaving open space above and to the right */
+    .about {
+      min-height: 100vh; min-height: 100svh;
+      padding: 100px 12vw clamp(32px, 7vh, 100px) 70px;
+      display: grid;
+      grid-template-columns: minmax(0, 32fr) minmax(0, 68fr);
+      column-gap: clamp(20px, 1.6vw, 30px);
+      align-content: end;
+      align-items: stretch;
+    }
+
+    /* left column: photo + contact links, together exactly as tall as the text column */
+    .about__side { display: flex; flex-direction: column; min-height: 100%; container-type: inline-size; }
+    .about__photo {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 200px;
+      margin: 0;
+      background: #d9d9d9;
+      overflow: hidden;
+    }
+    .about__photo img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+
+    .contact { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+    .contact li {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px;
+      font-size: 14px; font-weight: 300; line-height: 1.4; color: #111;
+      transform-origin: 0 50%;
+      transition: transform .35s cubic-bezier(.2,.7,.2,1);
+    }
+    .contact__label {
+      display: inline-block; padding: 3px 8px; border-radius: 4px;
+      background: #f0f0f0; color: #333; font-size: clamp(10px, 0.8vw, 12px); font-weight: 600; letter-spacing: .02em;
+      transition: background .3s, color .3s;
+    }
+    .contact a { white-space: nowrap; color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; transition: color .3s; }
+    .contact a svg { width: 10px; height: 10px; margin-left: 3px; vertical-align: 1px; transition: transform .3s; }
+    .contact li:hover, .contact li:focus-within { transform: scale(1.06); }
+    .contact li:hover a, .contact li:focus-within a { color: #db634c; }
+    .contact li:hover .contact__label, .contact li:focus-within .contact__label { background: #db634c; color: #fff; }
+    .contact li:hover a svg { transform: translate(2px, -2px); }
+    /* when the column is too narrow for label + link on one line, every label sits above its link (both rows alike) */
+    @container (max-width: 370px) {
+      .contact li { flex-direction: column; align-items: flex-start; gap: 3px; }
+    }
+    .contact a:focus-visible { outline: 2px solid #db634c; outline-offset: 2px; }
+
+    .about__text { position: relative; }
+
+    /* oversized quotation marks framing the text */
+    .quote {
+      position: absolute; z-index: 2;
+      font: 700 clamp(64px, min(6vw, 11vh), 112px)/1 'Raleway', sans-serif;
+      color: #a6a6a6;
+      pointer-events: none; user-select: none;
+    }
+    .quote--open { left: -0.5em; top: -0.16em; }
+    .quote--close { right: -0.62em; top: -0.12em; }
+
+    /* sizes scale with the window's width and height so the spread fits without scrolling */
+    .about__title {
+      font-size: clamp(32px, min(3.6vw, 6.4vh), 60px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.5px;
+      margin: 0 0 clamp(8px, 1.4vh, 14px);
+    }
+    /* "Hello" uses the menu bar's type: Raleway Light, airy letter-spacing; kept grey so the name stays the focus */
+    .about__title .hello { display: block; font-family: 'Raleway', sans-serif; font-weight: 300; letter-spacing: 0.04em; color: #8a8a8a; font-size: .85em; margin-bottom: .08em; }
+    .about__title .name { display: block; }
+    .about__tagline {
+      font-size: clamp(15px, min(1.35vw, 2.4vh), 21px);
+      font-weight: 600;
+      line-height: 1.3;
+      color: #333;
+      margin: 0 0 clamp(12px, 2.2vh, 22px);
+    }
+    .about__body p {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.45;
+      color: #111;
+      margin: 0 0 0.8em;
+      text-align: justify;
+    }
+    .about__body p:last-child { margin-bottom: 0; }
+    .about__goal {
+      position: relative;
+      font-size: clamp(15px, min(1.35vw, 2.4vh), 21px);
+      font-weight: 600;
+      font-style: italic;
+      line-height: 1.35;
+      color: #333;
+      margin: clamp(12px, 2.2vh, 22px) 0 0;
+    }
+
+    /* Cinematic opening: things fade up out of a soft blur, one after another */
+    .cine {
+      opacity: 0;
+      transform: translateY(28px);
+      filter: blur(8px);
+      transition: opacity 1.6s cubic-bezier(.16,1,.3,1), transform 1.6s cubic-bezier(.16,1,.3,1), filter 1.6s cubic-bezier(.16,1,.3,1);
+      transition-delay: var(--d, 0s);
+    }
+    .cine.is-in { opacity: 1; transform: none; filter: blur(0); }
+    .about__photo.cine { transform: none; filter: none; clip-path: inset(100% 0 0 0); transition: opacity 1.2s ease, clip-path 1.9s cubic-bezier(.77,0,.18,1); transition-delay: var(--d, 0s); }
+    .about__photo.cine img { transform: scale(1.12); transition: transform 2.8s cubic-bezier(.16,1,.3,1); transition-delay: var(--d, 0s); }
+    .about__photo.cine.is-in { clip-path: inset(0 0 0 0); }
+    .about__photo.cine.is-in img { transform: scale(1); }
+    .nav.cine { transform: translateY(-12px); filter: none; }
+    .nav.cine.is-in { transform: none; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    @media (max-width: 1024px) {
+      .nav { padding: 0 32px; }
+      .about { padding: 112px 72px 48px 32px; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+    }
+    @media (max-width: 720px) {
+      .nav { height: 64px; padding: 0 16px; gap: 14px; }
+      .nav-links { gap: 10px; }
+      .nav-links a { font-size: 12.5px; letter-spacing: 0.02em; }
+      .about { min-height: 0; padding: 96px 20px 64px; grid-template-columns: 1fr; row-gap: 28px; }
+      .about__photo { flex: none; min-height: 0; width: min(260px, 70%); aspect-ratio: 482 / 670; }
+      .quote { font-size: 56px; }
+      .quote--open { position: static; display: block; height: .42em; margin-bottom: 4px; }
+      .quote--close { position: static; display: block; text-align: right; height: .5em; margin-top: 4px; }
+      .about__title { font-size: 32px; }
+      .about__tagline, .about__goal { font-size: 17px; }
+      .about__body p { font-size: 15px; line-height: 1.5; text-align: left; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cine, .about__photo.cine, .about__photo.cine img { opacity: 1; transform: none; filter: none; clip-path: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav cine" style="--d:.1s">
+    <a class="nav-logo" href="/">SL</a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/projects">Projects</a>
+      <a href="/projects/research-leadership">Research</a>
+      <a href="/about" aria-current="page">About me</a>
+      <a href="mailto:sayali03lamne@gmail.com">Contacts</a>
+    </div>
+  </nav>
+
+  <main class="about">
+    <div class="about__side">
+      <figure class="about__photo cine" style="--d:.35s">
+        <img src={portrait} alt="Portrait of Sayali Lamne" />
+      </figure>
+      <ul class="contact">
+        <li class="cine" style="--d:2.9s">
+          <span class="contact__label">LinkedIn:</span>
+          <a href="https://www.linkedin.com/in/sayalilamne" target="_blank" rel="noopener noreferrer">https://www.linkedin.com/in/sayalilamne<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+        </li>
+        <li class="cine" style="--d:3.05s">
+          <span class="contact__label">Contact:</span>
+          <span><a href="mailto:sayali03lamne@gmail.com">sayali03lamne@gmail.com</a> / <a href="tel:+14129801140">412-980-1140</a></span>
+        </li>
+      </ul>
+    </div>
+    <div class="about__text">
+      <span class="quote quote--open cine" style="--d:.7s" aria-hidden="true">&ldquo;</span>
+      <h1 class="about__title cine" style="--d:.9s">Hello, I'm Sayali.</h1>
+      <p class="about__tagline cine" style="--d:1.25s">I work at the intersection of energy, technology, and the built environment.</p>
+      <div class="about__body">
+        {paragraphs.map((lines, i) => (
+          <p class="cine" style={`--d:${(1.6 + i * 0.22).toFixed(2)}s`}>
+            {lines.map((line, j) => <>{j > 0 && <br />}{line}</>)}
+          </p>
+        ))}
+      </div>
+      <p class="about__goal cine" style="--d:2.8s">My goal is to contribute to building energy systems that are not only more sustainable and resilient, but also intelligent, economically compelling, and built for scale.<span class="quote quote--close" aria-hidden="true">&rdquo;</span></p>
+    </div>
+  </main>
+
+  <script is:inline>
+    (function () {
+      var items = Array.prototype.slice.call(document.querySelectorAll('.cine'));
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) { items.forEach(function (el) { el.classList.add('is-in'); }); return; }
+      // Everything on the first screen plays as one slow opening sequence.
+      // Paragraphs further down keep their reveal for when they scroll into view, without the long opening delay.
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          items.forEach(function (el) {
+            var r = el.getBoundingClientRect();
+            if (r.top < window.innerHeight) { el.classList.add('is-in'); }
+            else { el.style.setProperty('--d', '0s'); io.observe(el); }
+          });
+        });
+      });
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+        });
+      }, { rootMargin: '0px 0px 40px 0px', threshold: 0 });
+    })();
+  </script>
+</body>
+</html>

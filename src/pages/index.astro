@@ -13,7 +13,7 @@ const portrait = await optimizedImage(portraitSrc);
 <meta name="description" content="Sayali Lamne, sustainability and energy strategist. Scroll-revealed Sankey diagram of electricity, water, cooling and heat flows in a 100 MW data center.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600&family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700&family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
 <!-- Landing motion graphic: vertical data-center Sankey (source: Front Page/data-center-sankey-vertical-v3.html) -->
 <style is:global>
 :root{--bg:#fcfcf9;--ink:#24211f;--mute:#6f6a66;--line:rgba(36,33,31,.1);--coral:#E8735A;--blue:#6FAEE3;--ice:#B5D8F3;--rose:#D4576C;--amber:#EFA24C;--peach:#EDB56B;--lav:#A691D8}
@@ -26,9 +26,9 @@ body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-se
 @keyframes drop{from{opacity:0;translate:0 -12px}}
 @keyframes rise{from{opacity:0;translate:0 22px}}
 @keyframes cue{0%,100%{transform:scaleY(.4);transform-origin:top}50%{transform:scaleY(1)}}
-nav{position:fixed;inset:0 0 auto 0;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,56px);z-index:6;font-family:Raleway,sans-serif;font-weight:300;background:linear-gradient(var(--bg) 70%,transparent);animation:drop 1s cubic-bezier(.2,.7,.2,1) .15s backwards}
+nav{position:fixed;inset:0 0 auto 0;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,56px) 0 clamp(16px,4.9vw,70px);z-index:6;font-family:Raleway,sans-serif;font-weight:300;background:linear-gradient(var(--bg) 70%,transparent);animation:drop 1s cubic-bezier(.2,.7,.2,1) .15s backwards}
 nav b{font-weight:300;font-size:20px;letter-spacing:.02em}
-nav .logo{font:700 18px/1 Raleway,sans-serif;letter-spacing:.05em;color:var(--ink);opacity:1;text-decoration:none}nav .logo:hover{color:var(--coral)}
+nav .logo{font:700 18px/1 'Raleway',sans-serif;letter-spacing:.05em;color:#111;opacity:1;text-decoration:none}:root[data-mode=dark] nav .logo{color:var(--ink)}nav .logo:hover{color:var(--coral)}
 nav div{display:flex;gap:clamp(14px,3.5vw,56px);font-size:16px;letter-spacing:.025em}
 nav a{color:var(--ink);opacity:.85;text-decoration:none;transition:color .2s}nav a:hover{color:var(--coral)}
 .intro{position:fixed;left:clamp(16px,4vw,64px);bottom:clamp(20px,5vh,48px);width:min(372px,31vw);z-index:4;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Inter,sans-serif;-webkit-font-smoothing:antialiased;transform-origin:50% 100%;will-change:transform,opacity;animation:rise 1.2s cubic-bezier(.2,.7,.2,1) .4s backwards}
@@ -112,7 +112,7 @@ svg.focus .nd.in{opacity:.25}svg.focus .nd.in.on{opacity:1}
 </style>
 </head>
 <body>
-<nav><a class="logo" href="/" aria-label="Sayali Lamne, home">SL</a><div><a href="/" aria-current="page">Home</a><a href="/projects">Projects</a><a href="/projects/research-leadership">Research</a><a href="#">About me</a><a href="mailto:sayali03lamne@gmail.com">Contacts</a></div></nav>
+<nav><a class="logo" href="/" aria-label="Sayali Lamne, home">SL</a><div><a href="/" aria-current="page">Home</a><a href="/projects">Projects</a><a href="/projects/research-leadership">Research</a><a href="/about">About me</a><a href="mailto:sayali03lamne@gmail.com">Contacts</a></div></nav>
 <canvas id="parts" aria-hidden="true"></canvas>
 <div class="intro">
  <img class="photo" id="photo" src={portrait} alt="Sayali Lamne" />
