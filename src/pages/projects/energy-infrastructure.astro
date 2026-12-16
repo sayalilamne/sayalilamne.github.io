@@ -149,26 +149,65 @@ const finalScenarioResult = await optimizedImage(finalScenarioResultSrc);
     }
     .back:hover .back-arrow { color: #db634c; }
 
+    /* Back link under the SL logo, in the scroll cue's grey */
+    .back-top {
+      position: absolute;
+      top: 96px;
+      left: 70px;
+      z-index: 2;
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.4;
+      letter-spacing: 0.05em;
+      color: #b3b3b3;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .back-top:hover { color: #db634c; }
+    .back-top:focus-visible { outline: 2px solid #db634c; outline-offset: 3px; }
+
+    /* Opening screen: title, drawing, project facts and the scroll cue fill
+       exactly one window; the description starts on the next. */
+    .intro {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      padding-top: 80px;
+      transition: opacity 0.55s ease-out;
+    }
+    .content { scroll-margin-top: 80px; }
+    .glide .intro.is-past { opacity: 0.16; }
+    .glide .body-text { opacity: 0.16; transform: translateY(56px); transition: opacity 0.55s ease-out, transform 0.75s cubic-bezier(0.16, 1, 0.3, 1); }
+    .glide .body-text.is-in { opacity: 1; transform: none; }
+    @media (max-width: 700px) { .intro { min-height: 0; } }
     .hero-split {
       position: relative;
       width: 100%;
-      height: calc(100vh - 80px - 80px);
-      max-height: 900px;
-      overflow: hidden;
-      margin-top: 80px;
-    }
-    .overview-bar {
       display: flex;
-      align-items: center;
-      padding: 20px 0 0;
+      flex: 1 0 auto;
+      overflow: hidden;
+    }
+    /* Project facts: bold label over light detail, as on the Research page */
+    .overview-bar__inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px 1.7%;
+      border-top: 1px solid #e8e8e8;
+      border-bottom: 1px solid #e8e8e8;
     }
     .overview-bar .meta {
-      font-size: 18px;
-      font-weight: 600;
-      line-height: 32px;
-      color: #111;
-      margin: 0;
+      display: grid;
+      grid-template-columns: 1.5fr 1.15fr 1fr 0.8fr;
+      gap: 0 clamp(20px, 3vw, 44px);
     }
+    /* shared rows, so descriptions line up even when a label wraps */
+    .meta > div { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 5px; }
+    .meta dt { font-size: 18px; font-weight: 600; line-height: 1.4; color: #222; }
+    .meta dd { font-size: 16px; font-weight: 400; line-height: 1.5; color: #111; } /* .body-text p, with tighter lines for the narrow columns */
+    .meta dd span { display: block; }
+    .meta dd b { font-weight: inherit; white-space: nowrap; }
+    @media (max-width: 700px) { .overview-bar .meta { grid-template-columns: 1fr 1fr; } .meta > div:nth-child(n+3) { margin-top: 16px; } }
     .hero-right {
       position: absolute;
       left: 0;
@@ -180,37 +219,36 @@ const finalScenarioResult = await optimizedImage(finalScenarioResultSrc);
       background: #ffffff;
     }
     .hero-right img {
+      /* width: capped so the drawing also fits short windows */
+      --w: min(62.1vw, 780px, max(420px, (100vh - 392px) * 1.95));
       position: absolute;
-      width: 62.1%;
+      width: var(--w);
       height: auto;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
+      /* sits to the right so the left-aligned title stays readable */
+      right: max(0px, calc((100% - 1100px) / 2 - 60px));
+      /* The platform's bottom corner lands on the subtitle's last line:
+         82px = thesis line + spacing below it; 4.26% of the width is the
+         blank margin under the drawing inside the image file. */
+      bottom: calc(82px - var(--w) * 0.0426);
       display: block;
     }
+    @media (max-width: 900px) { .hero-right img { --w: 54vw; } }
+    @media (max-width: 700px) { .hero-right img { width: 62.1%; height: 100%; object-fit: contain; bottom: auto; top: 0; } }
 
-    @media (min-width: 1600px) {
-      .hero-split {
-        max-height: 900px;
-      }
-    }
     .scroll-cue {
-      position: absolute;
-      bottom: -1px;
-      left: 50%;
-      transform: translateX(-50%);
+      align-self: center;
+      margin: 14px 0 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 4px;
-      background: #fff;
-      padding: 0 20px;
       color: #b3b3b3;
       text-decoration: none;
       transition: color 0.3s ease, opacity 0.4s ease;
       z-index: 2;
       white-space: nowrap;
     }
+    @media (max-width: 600px) { .scroll-cue { display: none; } }
     .scroll-cue:hover { color: #8a8a8a; }
     .scroll-cue__label {
       font-size: 11px;
@@ -237,20 +275,19 @@ const finalScenarioResult = await optimizedImage(finalScenarioResultSrc);
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      padding: 0 5% 56px 70px;
-      height: 100%;
-      width: 45%;
+      /* same left edge as .content below */
+      padding: 52px 1.7% 36px calc(max(0px, (100% - 1100px) / 2) + 1.7%);
+      width: 100%;
     }
     .hero-num {
-      font-size: clamp(80px, 12vw, 160px);
-      font-weight: 700;
-      color: rgba(0,0,0,0.25);
-      line-height: 0.9;
-      user-select: none;
-      pointer-events: none;
-      margin-bottom: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      font-variant-numeric: lining-nums;
+      letter-spacing: 0.04em;
+      color: #db634c;
+      line-height: 1;
+      margin-bottom: 18px;
     }
-    .hero-left-content {}
 
     .content {
       max-width: 1100px;
@@ -259,38 +296,34 @@ const finalScenarioResult = await optimizedImage(finalScenarioResultSrc);
     }
 
     .project-title {
-      font-size: clamp(28px, 4.5vw, 48px);
+      /* editorial type, as on the Research & Thought Leadership page */
+      font-size: clamp(44px, 5.6vw, 80px);
       font-weight: 700;
-      line-height: 1.15;
-      letter-spacing: -0.3px;
-      margin-bottom: 6px;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      max-width: 5.6em; /* two lines, clear of the drawing */
+      margin-bottom: 22px;
     }
+    @media (max-width: 1024px) { .project-title { font-size: clamp(44px, 7.4vw, 76px); } }
     .project-subtitle {
-      font-size: clamp(18px, 2.5vw, 26px);
+      font-size: 22px;
       font-weight: 600;
-      line-height: 1.2;
-      color: #111;
-      margin-bottom: 14px;
+      line-height: 1.4;
+      color: #333;
+      max-width: 24em;
+      margin-bottom: 12px;
     }
     .project-tag {
       display: inline-block;
       font-size: 18px;
       font-weight: 600;
+      line-height: 1.45;
       color: #db634c;
-      margin-bottom: 28px;
-      letter-spacing: 0.01em;
     }
     .divider {
       border: none;
       border-top: 1px solid #e8e8e8;
       margin: 28px 0;
-    }
-    .meta {
-      font-size: 14px;
-      font-weight: 600;
-      line-height: 1.9;
-      color: #111;
-      margin-bottom: 36px;
     }
     .body-text p {
       font-size: 16px;
@@ -664,33 +697,33 @@ const finalScenarioResult = await optimizedImage(finalScenarioResultSrc);
 
     /* ── Final Results section ── */
     .final-results-section {
-      margin-top: 32px;
-      width: 138.48%;
-      margin-left: -19.24%;
+      margin-top: 32px; /* same margins as the paragraphs above */
     }
     .final-results-grid {
+      /* 2 x 2: each diagram is heading row / image / caption, on shared rows */
       display: grid;
-      grid-template-columns: 1.85fr 2.3fr 2.3fr 1.75fr;
-      grid-template-rows: 74.49px auto auto auto;
-      gap: 12px 16px;
-      align-items: start;
-      position: relative;
-      margin-top: -16px;
+      grid-template-columns: 1fr 1fr;
+      column-gap: clamp(20px, 3vw, 40px);
+      margin-top: 40px;
     }
-    /* Left column — display:contents so children become direct grid items,
-       letting the header/image/caption rows align across all 4 columns */
-    .fr-left {
-      display: contents;
+    .final-results-grid > div {
+      display: grid;
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      row-gap: 14px;
+    }
+    .final-results-grid > div:nth-child(n+3) { margin-top: 48px; }
+    .fr-building-img img, .fr-mid-img img, .fr-result-img img { aspect-ratio: 5 / 4; object-fit: cover; }
+    @media (max-width: 700px) {
+      .final-results-grid { grid-template-columns: 1fr; }
+      .final-results-grid > div:nth-child(n+2) { margin-top: 40px; }
     }
     .fr-stats {
       display: flex;
       flex-direction: row;
       gap: 10px;
       justify-content: space-between;
-      grid-column: 1;
-      grid-row: 1;
-      align-self: start;
-      transform: translateY(46px);
+      align-self: end;
     }
     .fr-stat-item {
       display: flex;
@@ -698,11 +731,11 @@ const finalScenarioResult = await optimizedImage(finalScenarioResultSrc);
       align-items: center;
       text-align: center;
       gap: 3px;
-      flex: 1;
+      flex: 1; justify-content: flex-end;
     }
     .fr-stat-icon {
-      width: 32px;
-      height: 32px;
+      width: 52px;
+      height: 52px;
       flex-shrink: 0;
       border-radius: 50%;
       border: 1px solid #ddd;
@@ -712,8 +745,8 @@ const finalScenarioResult = await optimizedImage(finalScenarioResultSrc);
       justify-content: center;
     }
     .fr-stat-icon img {
-      width: 16px;
-      height: 16px;
+      width: 28px;
+      height: 28px;
       object-fit: contain;
     }
     .fr-stat-text { flex: 1; }
@@ -728,7 +761,7 @@ const finalScenarioResult = await optimizedImage(finalScenarioResultSrc);
       margin: 0 auto;
     }
     .fr-stat-label {
-      font-size: 10px;
+      font-size: 13px;
       font-weight: 600;
       color: #111;
       text-transform: none;
@@ -736,20 +769,15 @@ const finalScenarioResult = await optimizedImage(finalScenarioResultSrc);
       line-height: 1.2;
     }
     .fr-stat-value {
-      font-size: 14px;
+      font-size: 18px;
       font-weight: 700;
       color: #111;
       line-height: 1.1;
     }
     .fr-stat-unit {
-      font-size: 11px;
+      font-size: 14px;
       font-weight: 400;
       color: #555;
-    }
-    .fr-building-img {
-      grid-column: 1;
-      grid-row: 2;
-      align-self: end;
     }
     .fr-building-img img {
       width: 100%;
@@ -778,62 +806,47 @@ const finalScenarioResult = await optimizedImage(finalScenarioResultSrc);
       text-align: justify;
       margin-bottom: 16px;
     }
-    /* Middle columns — display:contents so children align into shared grid rows */
-    .fr-mid {
-      display: contents;
-    }
     .fr-icon-labels {
       display: grid;
       gap: 4px;
       align-self: end;
     }
     .fr-icon-labels span {
-      font-size: 11px;
+      font-size: 13px;
       font-weight: 500;
       color: #111;
       text-align: center;
       line-height: 1.3;
     }
-    .fr-icon-labels--4 { grid-template-columns: repeat(4, 1fr); }
+    .fr-icon-labels--4 { grid-template-columns: repeat(4, 1fr); padding: 0 9% 0 4.2%; } /* labels sit over the circles in the image */
     .fr-icon-labels--5 { grid-template-columns: repeat(5, 1fr); }
-    .fr-mid:nth-of-type(2) .fr-icon-labels { grid-column: 2; grid-row: 1; }
-    .fr-mid:nth-of-type(2) .fr-mid-img { grid-column: 2; grid-row: 2; }
-    .fr-mid:nth-of-type(2) .fr-mid-caption { grid-column: 2; grid-row: 3; }
-    .fr-mid:nth-of-type(3) .fr-icon-labels { grid-column: 3; grid-row: 1; }
-    .fr-mid:nth-of-type(3) .fr-mid-img { grid-column: 3; grid-row: 2; }
-    .fr-mid:nth-of-type(3) .fr-mid-caption { grid-column: 3; grid-row: 3; }
     .fr-mid-img img {
       width: 100%;
       height: auto;
       display: block;
     }
     .fr-mid-caption {
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 300;
       font-style: italic;
       color: #888;
       text-align: center;
       line-height: 1.5;
     }
-    /* Right column — display:contents so children align into shared grid rows */
-    .fr-right {
-      display: contents;
-    }
     .fr-benefits {
       display: flex;
       flex-direction: row;
       gap: 10px;
       justify-content: space-between;
-      grid-column: 4;
-      grid-row: 1;
-      align-self: start;
-      transform: translateY(46px);
+      align-self: start; /* labels and icons level with the savings figures beside them */
     }
     .fr-benefit-item {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      justify-content: flex-end;
+      flex: 1;
+      gap: 3px;
       text-align: center;
     }
     .fr-benefit-circle {
@@ -852,15 +865,10 @@ const finalScenarioResult = await optimizedImage(finalScenarioResultSrc);
       object-fit: contain;
     }
     .fr-benefit-label {
-      font-size: 10px;
+      font-size: 13px;
       font-weight: 500;
       color: #333;
-      line-height: 1.3;
-    }
-    .fr-result-img {
-      grid-column: 4;
-      grid-row: 2;
-      align-self: end;
+      line-height: 1.2;
     }
     .fr-result-img img {
       width: 100%;
@@ -868,14 +876,18 @@ const finalScenarioResult = await optimizedImage(finalScenarioResultSrc);
       display: block;
     }
     .fr-result-caption {
-      grid-column: 4;
-      grid-row: 3;
-      font-size: 11px;
+      font-size: 14px;
       font-weight: 300;
       font-style: italic;
       color: #888;
       text-align: center;
       line-height: 1.4;
+    }
+    /* night view and its title sit 50px higher, right under the icons */
+    @media (min-width: 701px) {
+      .fr-result-img, .fr-result-caption { position: relative; top: -50px; }
+      .fr-result-img img { clip-path: inset(10px 0 0); } /* top 10px cropped, leaving a gap under the icons */
+      .fr-benefits { position: relative; z-index: 1; }
     }
 
     /* ── Site Analysis section ── */
@@ -935,6 +947,8 @@ const finalScenarioResult = await optimizedImage(finalScenarioResultSrc);
     </div>
   </nav>
 
+  <section class="intro">
+  <a class="back-top" href="/projects">← Back to Projects</a>
   <div class="hero-split">
     <div class="hero-left">
       <span class="hero-num">01</span>
@@ -950,22 +964,36 @@ const finalScenarioResult = await optimizedImage(finalScenarioResultSrc);
   </div>
 
   <div class="overview-bar">
-    <div style="position: relative; max-width: 1100px; margin: 0 auto; padding: 0 1.7%; width: 100%; border-bottom: 1px solid #e8e8e8; padding-bottom: 20px;">
-      <div class="meta">
-        <div>Advisors: Dana Cupkova (Track-Chair), Vivian Loftness (Co-Advisor), Azadeh Sawyer</div>
-        <div>Kushagra Varma, Sinan Goral</div>
-        <div>Master in Sustainable Design&nbsp; |&nbsp; Carnegie Mellon University, PA&nbsp; |&nbsp; 2023</div>
-        <div>Tools: EnergyPlus, IDF editor, HOMER Grid</div>
-      </div>
-      <a href="#content" class="scroll-cue" aria-label="Scroll down">
-        <span class="scroll-cue__label">Scroll Down</span>
-        <span class="scroll-cue__arrows" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
-      </a>
+    <div class="overview-bar__inner">
+      <dl class="meta">
+        <div>
+          <dt>Advisors</dt>
+          <dd><span>Dana Cupkova <b>(Track-Chair),</b> Vivian Loftness <b>(Co-Advisor),</b> Azadeh Sawyer</span><span>Kushagra Varma, <b>Sinan Goral</b></span></dd>
+        </div>
+        <div>
+          <dt>MS in Sustainable Design</dt>
+          <dd>Carnegie Mellon University, <b>PA | 2023</b></dd>
+        </div>
+        <div>
+          <dt>Tools</dt>
+          <dd>EnergyPlus, IDF editor, HOMER Grid</dd>
+        </div>
+        <div>
+          <dt>Type of Work</dt>
+          <dd>Academic <b>(Graduate Thesis)</b></dd>
+        </div>
+      </dl>
     </div>
   </div>
+
+  <a href="#content" class="scroll-cue" aria-label="Scroll down">
+    <span class="scroll-cue__label">Scroll Down</span>
+    <span class="scroll-cue__arrows" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+  </a>
+  </section>
 
   <div id="content" class="content">
 
@@ -1282,7 +1310,7 @@ const finalScenarioResult = await optimizedImage(finalScenarioResultSrc);
 
       <div class="final-results-grid">
 
-        <!-- Column 1: Stats + Building + Text -->
+        <!-- Top left: stats + building -->
         <div class="fr-left">
 
           <!-- 3 stat infographics -->
@@ -1313,21 +1341,29 @@ const finalScenarioResult = await optimizedImage(finalScenarioResultSrc);
           </div>
         </div>
 
-        <!-- Column 2: DER systems -->
-        <div class="fr-mid">
-          <div class="fr-icon-labels fr-icon-labels--4">
-            <span>Rooftop Canopy</span>
-            <span>Solar Carport</span>
-            <span>Solar Garden</span>
-            <span>Combined Garage Rooftop</span>
+        <!-- Top right: Benefit icons + night result image -->
+        <div class="fr-right">
+          <div class="fr-benefits">
+            <div class="fr-benefit-item">
+              <span class="fr-benefit-label">Improvement in Energy Resilience</span>
+              <div class="fr-benefit-circle"><img src={growthGraph} alt="Energy Resilience" /></div>
+            </div>
+            <div class="fr-benefit-item">
+              <span class="fr-benefit-label">Economic<br />Growth</span>
+              <div class="fr-benefit-circle"><img src={pngwingCom51} alt="Economic Growth" /></div>
+            </div>
+            <div class="fr-benefit-item">
+              <span class="fr-benefit-label">Equitable Social Sustainability</span>
+              <div class="fr-benefit-circle"><img src={co2Cloud} alt="Equitable Social Sustainability" /></div>
+            </div>
           </div>
-          <div class="fr-mid-img">
-            <img src={img4AllSolarSystems} alt="Integration of DER strategies — Rooftop Canopy, Solar Carport, Solar Garden, Combined Garage Rooftop" />
+          <div class="fr-result-img">
+            <img src={finalScenarioResult} alt="Benefits after adopting Building as a Battery framework" />
           </div>
-          <p class="fr-mid-caption">The integration of strategies to adopt Distributed Energy Resources (DER)</p>
+          <p class="fr-result-caption">Benefits after adopting 'Building as a battery' framework</p>
         </div>
 
-        <!-- Column 3: Storage systems + Conclusion -->
+        <!-- Bottom left: storage systems -->
         <div class="fr-mid">
           <div class="fr-icon-labels fr-icon-labels--5">
             <span>Kinetic Flywheel</span>
@@ -1342,26 +1378,18 @@ const finalScenarioResult = await optimizedImage(finalScenarioResultSrc);
           <p class="fr-mid-caption">The integration of various energy storages system from our toolkit</p>
         </div>
 
-        <!-- Column 4: Benefit icons + night result image -->
-        <div class="fr-right">
-          <div class="fr-benefits">
-            <div class="fr-benefit-item">
-              <span class="fr-benefit-label">Improvement in Energy Resilience</span>
-              <div class="fr-benefit-circle"><img src={growthGraph} alt="Energy Resilience" /></div>
-            </div>
-            <div class="fr-benefit-item">
-              <span class="fr-benefit-label">Economic Growth</span>
-              <div class="fr-benefit-circle"><img src={pngwingCom51} alt="Economic Growth" /></div>
-            </div>
-            <div class="fr-benefit-item">
-              <span class="fr-benefit-label">Equitable Social Sustainability</span>
-              <div class="fr-benefit-circle"><img src={co2Cloud} alt="Equitable Social Sustainability" /></div>
-            </div>
+        <!-- Bottom right: DER systems -->
+        <div class="fr-mid">
+          <div class="fr-icon-labels fr-icon-labels--4">
+            <span>Rooftop Canopy</span>
+            <span>Solar Carport</span>
+            <span>Solar Garden</span>
+            <span>Combined Garage Rooftop</span>
           </div>
-          <div class="fr-result-img">
-            <img src={finalScenarioResult} alt="Benefits after adopting Building as a Battery framework" />
+          <div class="fr-mid-img">
+            <img src={img4AllSolarSystems} alt="Integration of DER strategies — Rooftop Canopy, Solar Carport, Solar Garden, Combined Garage Rooftop" />
           </div>
-          <p class="fr-result-caption">Benefits after adopting 'Building as a battery' framework</p>
+          <p class="fr-mid-caption">The integration of strategies to adopt Distributed Energy Resources (DER)</p>
         </div>
 
       </div>
@@ -1373,15 +1401,81 @@ const finalScenarioResult = await optimizedImage(finalScenarioResultSrc);
 
   </div>
   <script is:inline>
-    (function() {
-      const el = document.querySelector('.scroll-cue');
-      function update() {
-        const hidden = window.scrollY > 60;
-        el.style.opacity = hidden ? '0' : '1';
-        el.style.pointerEvents = hidden ? 'none' : 'auto';
+    /* Opening screen <-> description: one scroll glides the hero up and brings
+       the description to the top. Further down, scrolling is untouched. */
+    (function () {
+      const root = document.documentElement;
+      const intro = document.querySelector('.intro');
+      const text = document.querySelector('.body-text');
+      const cue = document.querySelector('.scroll-cue');
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const small = window.matchMedia('(max-width: 700px)'); // innerWidth is inflated by the wide results section
+      const NAV = 80, DURATION = 800;
+      let end = 0, enabled = false, gliding = false;
+      let settling = false, settleStart = 0, lastWheel = 0, lastDelta = 0;
+
+      function measure() {
+        end = Math.round(intro.offsetHeight - NAV);
+        // only when the whole opening screen is visible, so nothing is skipped
+        enabled = !still.matches && !small.matches && intro.offsetHeight <= window.innerHeight + 4;
+        root.classList.toggle('glide', enabled);
+        update();
       }
-      update();
+      function update() {
+        const past = window.scrollY > end * 0.35;
+        intro.classList.toggle('is-past', past);
+        text.classList.toggle('is-in', past);
+      }
+      const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+      function glide(to) {
+        if (gliding) return;
+        gliding = true;
+        const from = window.scrollY, t0 = performance.now();
+        (function step(now) {
+          const t = Math.min(1, Math.max(0, (now - t0) / DURATION));
+          window.scrollTo({ top: from + (to - from) * ease(t), behavior: 'instant' });
+          if (t < 1) return requestAnimationFrame(step);
+          gliding = false; settling = true; settleStart = performance.now();
+        })(t0);
+      }
+      // where a scroll in this direction should glide to, or null to leave it alone
+      function target(dir) {
+        const y = window.scrollY;
+        if (dir > 0 && y < end - 2) return end;
+        if (dir < 0 && y > 0 && y <= end + 2) return 0;
+        return null;
+      }
+
+      window.addEventListener('wheel', (e) => {
+        if (!enabled || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.deltaY) return;
+        const now = performance.now(), size = Math.abs(e.deltaY);
+        if (gliding) { e.preventDefault(); lastWheel = now; lastDelta = size; return; }
+        if (settling) {
+          // swallow the trackpad's leftover momentum, but not a fresh scroll
+          const leftover = now - lastWheel < 90 && size <= lastDelta + 2 && now - settleStart < 700;
+          lastWheel = now; lastDelta = size;
+          if (leftover) { e.preventDefault(); return; }
+          settling = false;
+        }
+        const to = target(e.deltaY);
+        if (to !== null) { e.preventDefault(); lastWheel = now; lastDelta = size; glide(to); }
+      }, { passive: false });
+
+      window.addEventListener('keydown', (e) => {
+        if (!enabled || e.altKey || e.ctrlKey || e.metaKey) return;
+        const down = e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey);
+        const up = e.key === 'ArrowUp' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey);
+        if (!down && !up) return;
+        const to = target(down ? 1 : -1);
+        if (gliding || to !== null) { e.preventDefault(); if (to !== null) glide(to); }
+      });
+
+      cue.addEventListener('click', (e) => { if (enabled) { e.preventDefault(); glide(end); } });
       window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', measure);
+      window.addEventListener('load', measure);
+      if (document.fonts) document.fonts.ready.then(measure);
+      measure();
     })();
   </script>
 </body>
