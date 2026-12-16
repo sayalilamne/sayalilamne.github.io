@@ -1,0 +1,270 @@
+---
+/* Opening screen shared by the project pages, in the editorial style of the
+   "Building as a Battery" page: back link, number, title, picture, project
+   facts and scroll cue fill one window; one scroll glides to the description
+   (the page's first .body-text, inside #content). */
+interface Props {
+  num: string;
+  title: string;
+  subtitle?: string;
+  tag: string;
+  /** category page this project is listed on */
+  back: string;
+  /** label + detail; each string in `text` starts on its own line */
+  facts: { label: string; text: string[] }[];
+  image: string;
+  alt: string;
+  /** "drawing": shown whole on white; "photo": cropped to fill its frame */
+  kind?: 'drawing' | 'photo';
+  /** object-position of a photo's crop */
+  focus?: string;
+  /** a drawing's blank right and bottom borders, e.g. "10%, 8%", so the drawing itself meets the margin */
+  trim?: string;
+  /** smaller title for long names */
+  longTitle?: boolean;
+}
+const { num, title, subtitle, tag, back, facts, image, alt, kind = 'photo', focus = 'center', trim = '0, 0', longTitle = false } = Astro.props;
+---
+
+<section class="intro">
+  <a class="back-top" href={back}>← Back to Projects</a>
+  <div class:list={['hero', { 'hero--long': longTitle, 'hero--subtitled': subtitle }]}>
+    <div class="hero__text">
+      <span class="hero__num">{num}</span>
+      <h1 class="hero__title">{title}</h1>
+      {subtitle && <h2 class="hero__subtitle">{subtitle}</h2>}
+    </div>
+    <span class="hero__tag">{tag}</span>
+    <div class="hero__media">
+      <img class={kind} src={image} alt={alt} style={kind === 'photo' ? `object-position: ${focus}` : `--trim: ${trim}`} />
+    </div>
+  </div>
+
+  <div class="facts">
+    <dl style={`--cols: ${facts.length}`}>
+      {facts.map((f) => (
+        <div>
+          <dt>{f.label}</dt>
+          <dd>{f.text.map((line) => <span>{line}</span>)}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+
+  <a href="#content" class="scroll-cue" aria-label="Scroll down">
+    <span class="scroll-cue__label">Scroll Down</span>
+    <span class="scroll-cue__arrows" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+  </a>
+</section>
+
+<style>
+  :where(.intro, .intro *) { margin: 0; padding: 0; box-sizing: border-box; }
+  .intro {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    padding-top: 80px; /* fixed menu */
+    overflow-x: clip;
+    transition: opacity 0.55s ease-out;
+  }
+
+  .back-top {
+    position: absolute;
+    top: 96px;
+    left: 70px;
+    z-index: 2;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.4;
+    letter-spacing: 0.05em;
+    color: #b3b3b3;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  .back-top:hover { color: #db634c; }
+  .back-top:focus-visible { outline: 2px solid #db634c; outline-offset: 3px; }
+
+  /* same margins as the page's .content */
+  .hero {
+    --size: clamp(38px, 4.8vw, 68px);
+    --drop: calc(22px + var(--size) * 0.122); /* tag row up to the title's last baseline */
+    flex: 1 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
+    grid-template-rows: 1fr auto;
+    column-gap: clamp(20px, 3vw, 44px);
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 52px 1.7% 36px;
+  }
+  .hero--long { --size: clamp(32px, 3.6vw, 52px); --drop: calc(22px + var(--size) * 0.147); }
+  .hero--subtitled { --drop: 20px; }
+  .hero__text { display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; }
+  .hero__num {
+    font-size: 15px;
+    font-weight: 600;
+    font-variant-numeric: lining-nums;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    color: #db634c;
+    margin-bottom: 18px;
+  }
+  .hero__title {
+    font-size: var(--size);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    color: #111;
+    margin-bottom: 22px;
+  }
+  .hero--long .hero__title { line-height: 1; }
+  .hero__subtitle { font-size: 22px; font-weight: 600; line-height: 1.4; color: #333; margin-bottom: 12px; }
+  .hero__tag { font-size: 18px; font-weight: 600; line-height: 1.45; color: #db634c; grid-row: 2; }
+
+  /* out of flow, so the picture takes the space left over in the window */
+  .hero__media { position: relative; grid-area: 1 / 2; margin-bottom: var(--drop); }
+  .hero__media img { position: absolute; right: 0; bottom: 0; }
+  .hero__media .drawing { max-width: 112%; max-height: 112%; transform: translate(var(--trim)); }
+  .hero__media .photo { width: 100%; aspect-ratio: 5 / 4; max-height: 100%; object-fit: cover; }
+
+  .facts dl {
+    display: grid;
+    grid-template-columns: repeat(var(--cols), auto);
+    justify-content: space-between;
+    gap: 0 clamp(20px, 3vw, 44px);
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 1.7%;
+    border-top: 1px solid #e8e8e8;
+    border-bottom: 1px solid #e8e8e8;
+  }
+  /* shared rows, so details line up even when a label wraps */
+  .facts dl > div { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 5px; }
+  .facts dt { font-size: 18px; font-weight: 600; line-height: 1.4; color: #222; }
+  .facts dd { font-size: 16px; font-weight: 400; line-height: 1.5; color: #111; }
+  .facts dd span { display: block; text-wrap: balance; }
+
+  .scroll-cue {
+    align-self: center;
+    margin: 14px 0 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: #b3b3b3;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.3s ease;
+  }
+  .scroll-cue:hover { color: #8a8a8a; }
+  .scroll-cue__label { font-size: 11px; font-weight: 300; letter-spacing: 2px; line-height: 1.6; text-transform: uppercase; }
+  .scroll-cue__arrows { display: flex; flex-direction: column; align-items: center; line-height: 0.55; animation: scrollFloat 1.9s ease-in-out infinite; }
+  .scroll-cue__arrows svg { width: 14px; height: 14px; }
+  @keyframes scrollFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(5px); }
+  }
+
+  @media (max-width: 700px) {
+    .intro { min-height: 0; }
+    .back-top { left: 5%; }
+    .hero { grid-template-columns: 1fr; grid-template-rows: none; padding: 64px 5% 28px; }
+    .hero__media { grid-area: 3 / 1; margin: 28px 0 0; }
+    .hero__media img { position: static; display: block; width: 100%; }
+    .hero__media .drawing { max-width: 100%; max-height: none; transform: none; }
+    .facts dl { grid-template-columns: 1fr 1fr; padding: 20px 5%; }
+    .facts dl > div:nth-child(n+3) { margin-top: 16px; }
+    .scroll-cue { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .scroll-cue__arrows { animation: none; } }
+
+  /* glide states, switched on by the script below */
+  :global(#content) { scroll-margin-top: 80px; }
+  :global(.glide) .intro.is-past { opacity: 0.16; }
+  :global(.glide #content > .body-text:first-child) { opacity: 0.16; transform: translateY(56px); transition: opacity 0.55s ease-out, transform 0.75s cubic-bezier(0.16, 1, 0.3, 1); }
+  :global(.glide #content > .body-text.is-in:first-child) { opacity: 1; transform: none; }
+</style>
+
+<script is:inline>
+  /* Opening screen <-> description: one scroll glides the hero up and brings
+     the description to the top. Further down, scrolling is untouched. */
+  document.addEventListener('DOMContentLoaded', () => {
+    const root = document.documentElement;
+    const intro = document.querySelector('.intro');
+    const text = document.querySelector('#content .body-text');
+    const cue = document.querySelector('.scroll-cue');
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const small = window.matchMedia('(max-width: 700px)');
+    const NAV = 80, DURATION = 800;
+    let end = 0, enabled = false, gliding = false;
+    let settling = false, settleStart = 0, lastWheel = 0, lastDelta = 0;
+
+    function measure() {
+      end = Math.round(intro.offsetHeight - NAV);
+      // only when the whole opening screen is visible, so nothing is skipped
+      enabled = !still.matches && !small.matches && intro.offsetHeight <= window.innerHeight + 4;
+      root.classList.toggle('glide', enabled);
+      update();
+    }
+    function update() {
+      const past = window.scrollY > end * 0.35;
+      intro.classList.toggle('is-past', past);
+      text.classList.toggle('is-in', past);
+    }
+    const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    function glide(to) {
+      if (gliding) return;
+      gliding = true;
+      const from = window.scrollY, t0 = performance.now();
+      (function step(now) {
+        const t = Math.min(1, Math.max(0, (now - t0) / DURATION));
+        window.scrollTo({ top: from + (to - from) * ease(t), behavior: 'instant' });
+        if (t < 1) return requestAnimationFrame(step);
+        gliding = false; settling = true; settleStart = performance.now();
+      })(t0);
+    }
+    // where a scroll in this direction should glide to, or null to leave it alone
+    function target(dir) {
+      const y = window.scrollY;
+      if (dir > 0 && y < end - 2) return end;
+      if (dir < 0 && y > 0 && y <= end + 2) return 0;
+      return null;
+    }
+
+    window.addEventListener('wheel', (e) => {
+      if (!enabled || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.deltaY) return;
+      const now = performance.now(), size = Math.abs(e.deltaY);
+      if (gliding) { e.preventDefault(); lastWheel = now; lastDelta = size; return; }
+      if (settling) {
+        // swallow the trackpad's leftover momentum, but not a fresh scroll
+        const leftover = now - lastWheel < 90 && size <= lastDelta + 2 && now - settleStart < 700;
+        lastWheel = now; lastDelta = size;
+        if (leftover) { e.preventDefault(); return; }
+        settling = false;
+      }
+      const to = target(e.deltaY);
+      if (to !== null) { e.preventDefault(); lastWheel = now; lastDelta = size; glide(to); }
+    }, { passive: false });
+
+    window.addEventListener('keydown', (e) => {
+      if (!enabled || e.altKey || e.ctrlKey || e.metaKey) return;
+      const down = e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey);
+      const up = e.key === 'ArrowUp' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey);
+      if (!down && !up) return;
+      const to = target(down ? 1 : -1);
+      if (gliding || to !== null) { e.preventDefault(); if (to !== null) glide(to); }
+    });
+
+    cue.addEventListener('click', (e) => { if (enabled) { e.preventDefault(); glide(end); } });
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', measure);
+    window.addEventListener('load', measure);
+    if (document.fonts) document.fonts.ready.then(measure);
+    measure();
+  });
+</script>
