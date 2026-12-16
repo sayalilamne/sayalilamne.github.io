@@ -1,554 +1,303 @@
 ---
+// Professional Experience. Copy lives in src/data/experience.ts; base type,
+// colours, back link and page width come from the Research page stylesheet.
+import '../../styles/research.css';
+import { header, jobs as jobData } from '../../data/experience';
+import { optimizedImage } from '../../lib/optimized-image';
+
+const jobs = await Promise.all(
+  jobData.map(async (job) => ({ ...job, iconUrl: await optimizedImage(job.icon) })),
+);
 ---
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Professional Experience — Sayali Lamne</title>
+  <meta name="description" content={header.tagline} />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,300;0,400;0,600;0,700;1,300&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
   <style>
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      font-family: 'Raleway', sans-serif;
-      background: #ffffff;
-      color: #111111;
-      line-height: 1.6;
-      overflow-x: hidden;
+    /* ---------- Header ---------- */
+    .exp-hero { padding-top: clamp(28px, 4vw, 48px); }
+    .exp-hero__index { font-size: 14px; font-weight: 600; letter-spacing: 0.05em; color: var(--accent); margin-bottom: 14px; }
+    .exp-hero__tagline {
+      margin-top: clamp(24px, 2.6vw, 38px);
+      max-width: 62ch;
+      font-size: clamp(16px, 1.4vw, 20px);
+      font-weight: 300;
+      line-height: 1.5;
+      color: var(--charcoal);
     }
 
-    /* ── Nav ── */
-    .nav { padding: 32px 5%; position: relative; z-index: 10; }
-    .back {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 13px; font-weight: 500; color: #db634c;
-      text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase;
-    }
-    .back:hover { text-decoration: underline; }
-
-    /* ── Page header ── */
-    .page-header { padding: 0 5% 60px; }
-    .page-index {
-      font-size: 13px; font-weight: 600; color: #db634c;
-      letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px;
-    }
-    .page-title {
-      font-size: clamp(32px, 4.5vw, 54px); font-weight: 700;
-      line-height: 1.1; letter-spacing: -0.5px; max-width: 700px;
-    }
-    .page-divider { border: none; border-top: 1px solid #e8e8e8; margin: 32px 0 0; }
-
-    /* ── Main layout: wider left col (290px = 242 × 1.2) ── */
-    .experience-layout {
+    /* ---------- Timeline layout ---------- */
+    .exp {
+      --rail: clamp(48px, 5vw, 72px); /* timeline line -> text */
+      --node: 56px;
       display: grid;
-      grid-template-columns: 290px 1px 1fr;
-      gap: 0;
-      padding: 0 5%;
+      grid-template-columns: minmax(0, 23fr) minmax(0, 77fr);
+      column-gap: calc(var(--node) / 2 + 12px);
+      margin-top: calc(clamp(56px, 7vw, 88px) - 40px);
+      border-top: 1px solid var(--rule-strong);
     }
 
-    /* ── Left sticky nav ── */
-    .exp-nav {
-      position: sticky; top: 80px; align-self: start;
-      padding: 48px 28px 48px 0;
+    .exp-nav { position: sticky; top: 0; align-self: start; padding: 40px 0; }
+    .exp-nav__item {
+      display: block; width: 100%; padding: 11px 0;
+      border: 0; background: none; text-align: left;
+      font-family: inherit; cursor: pointer;
     }
-    .exp-nav-item {
-      display: block; padding: 14px 0; cursor: pointer;
-      border: none; background: none; text-align: left; width: 100%;
-      transition: all 0.3s ease;
-    }
-    .exp-nav-item__role {
-      font-size: 17px; font-weight: 600; line-height: 1.3; color: #bbb;
-      transition: color 0.3s ease;
-    }
-    .exp-nav-item__org {
-      font-size: 14px; font-weight: 400; color: #ccc; margin-top: 4px;
-      transition: color 0.3s ease;
-    }
-    .exp-nav-item__dates {
-      font-size: 13px; font-weight: 300; color: #ddd; margin-top: 3px;
-      transition: color 0.3s ease;
-    }
-    .exp-nav-item.is-active .exp-nav-item__role  { color: #db634c; }
-    .exp-nav-item.is-active .exp-nav-item__org   { color: #444; }
-    .exp-nav-item.is-active .exp-nav-item__dates { color: #888; }
-    .exp-nav-item:hover .exp-nav-item__role { color: rgba(219,99,76,0.7); }
+    .exp-nav__item span { display: block; line-height: 1.4; transition: color 0.3s var(--ease); }
+    .exp-nav__role { font-size: clamp(14px, 1.15vw, 16px); font-weight: 600; color: #8a8a8a; }
+    .exp-nav__org { margin-top: 2px; font-size: clamp(12px, 0.95vw, 13px); font-weight: 400; color: #8a8a8a; }
+    .exp-nav__dates { font-size: 12px; font-weight: 300; color: #8a8a8a; }
+    .exp-nav__item.is-active .exp-nav__role, .exp-nav__item:hover .exp-nav__role { color: var(--accent); }
+    .exp-nav__item.is-active .exp-nav__org { color: var(--title); }
+    .exp-nav__item.is-active .exp-nav__dates { color: var(--grey); }
+    .exp-nav__item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-    /* ── Center timeline ── */
-    .timeline-line {
-      width: 1px;
-      background: linear-gradient(to bottom, transparent, #e0e0e0 80px, #e0e0e0 calc(100% - 80px), transparent);
+    /* The line is the content column's left edge; every circle is centred on it. */
+    .exp-list { position: relative; padding-left: var(--rail); }
+    .exp-list::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px;
+      background: linear-gradient(to bottom, #d9d9d9 calc(100% - 120px), transparent);
+      transform: translateX(-50%);
     }
 
-    /* ── Right content ── */
-    .exp-content { padding: 0 0 0 56px; }
-
-    /* ── Individual experience card ── */
-    .exp-card {
-      min-height: 100vh; padding: 52px 0 88px;
-      display: flex; flex-direction: column; gap: 32px;
-      position: relative;
-      opacity: 0.2; transform: translateY(20px) scale(0.99);
-      transition: opacity 0.7s ease, transform 0.7s ease;
+    /* ---------- One role ---------- */
+    .job { position: relative; padding: 44px 0 clamp(56px, 6vw, 84px); scroll-margin-top: 0; }
+    .job + .job { border-top: 1px solid var(--rule); }
+    /* a full window each, so only blank space sits under a short role */
+    .job { min-height: 100vh; }
+    /* Only the text fades, blurs and rises; the role itself stays still, so
+       scrolling and the circles on the line are never disturbed. */
+    .job__main {
+      opacity: 0.16; filter: blur(2.5px); transform: translateY(48px);
+      transition: opacity 0.5s ease-out, filter 0.5s ease-out, transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .exp-card.is-active { opacity: 1; transform: translateY(0) scale(1); }
+    .job.is-past .job__main { transform: none; }
+    .job.is-active .job__main, .job:focus-within .job__main { opacity: 1; filter: none; transform: none; }
+    .job:not(.is-active) .job__role, .job:not(.is-active) .job__node { cursor: pointer; }
 
-    /* ── Timeline node — filled circle with white icon ── */
-    .exp-card__node {
-      position: absolute;
-      left: -72px; top: 60px;
-      width: 40px; height: 40px;
+    .job__node {
+      position: absolute; z-index: 2;
+      left: calc(var(--rail) * -1);
+      top: calc(44px + var(--role-size) * 0.55); /* centre of the role title's first line */
+      width: var(--node); height: var(--node);
+      transform: translate(-50%, -50%);
+      display: grid; place-items: center;
       border-radius: 50%;
-      background: #eee;
-      border: 2px solid transparent;
-      display: flex; align-items: center; justify-content: center;
-      transition: background 0.4s ease, transform 0.4s ease, box-shadow 0.4s ease;
-      z-index: 2;
+      background: #ececec;
+      box-shadow: 0 0 0 6px #fff;
+      transition: background 0.4s var(--ease), box-shadow 0.4s var(--ease);
     }
-    .exp-card__node svg { width: 18px; height: 18px; }
-    .exp-card.is-active .exp-card__node {
-      background: #db634c;
-      border-color: #db634c;
-      transform: scale(1.15);
-      box-shadow: 0 0 0 6px rgba(219,99,76,0.15), 0 4px 16px rgba(219,99,76,0.25);
+    .job__icon {
+      display: block; width: 50%; height: 50%;
+      background: #8a8a8a;
+      -webkit-mask: var(--icon) center / contain no-repeat;
+      mask: var(--icon) center / contain no-repeat;
+      transition: background 0.4s var(--ease);
     }
+    .job.is-active .job__node { background: var(--accent); box-shadow: 0 0 0 6px #fff, 0 0 0 11px rgba(219, 99, 76, 0.16); }
+    .job.is-active .job__icon { background: #fff; }
 
-    /* ── Image area ── */
-    .exp-card__image {
-      width: 100%; aspect-ratio: 16/7;
-      background: linear-gradient(135deg, #f5f5f5 0%, #ebebeb 100%);
-      border-radius: 6px; overflow: hidden; position: relative;
-      transform: scale(0.98); transition: transform 0.7s ease;
-    }
-    .exp-card.is-active .exp-card__image { transform: scale(1); }
-    .exp-card__image-placeholder {
-      width: 100%; height: 100%;
-      display: flex; align-items: center; justify-content: center;
-      color: #bbb; font-size: 14px; font-weight: 300; letter-spacing: 0.06em;
-    }
-    .exp-card__image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .exp-list { --role-size: clamp(26px, 2.7vw, 40px); }
+    .job__role { font-size: var(--role-size); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; color: var(--ink); }
+    .job__org { margin-top: 10px; font-size: clamp(14px, 1.2vw, 17px); font-weight: 600; line-height: 1.4; color: var(--accent); }
+    .job__when { margin-top: 3px; font-size: clamp(12px, 0.95vw, 13px); font-weight: 300; color: var(--grey); }
+    .job__summary { margin-top: 20px; max-width: 70ch; font-size: clamp(14px, 1.15vw, 16px); font-weight: 600; line-height: 1.5; color: var(--title); }
 
-    /* ── Header ── */
-    .exp-card__role {
-      font-size: clamp(24px, 3vw, 34px); font-weight: 700;
-      line-height: 1.15; letter-spacing: -0.3px; margin-bottom: 8px;
+    .job__groups { margin-top: 24px; }
+    .job__group--titled {
+      display: grid; grid-template-columns: minmax(0, 27fr) minmax(0, 73fr); column-gap: var(--gap);
+      padding: 18px 0; border-top: 1px solid var(--rule);
     }
-    .exp-card__org { font-size: 17px; font-weight: 600; color: #db634c; margin-bottom: 6px; }
-    .exp-card__dates { font-size: 14px; font-weight: 300; color: #888; }
+    .job__heading { font-size: clamp(14px, 1.1vw, 16px); font-weight: 600; line-height: 1.4; color: var(--title); }
+    .job__bullets { padding-left: 1.1em; max-width: 84ch; font-size: clamp(12px, 0.97vw, 14px); font-weight: 400; line-height: 1.65; color: var(--charcoal); }
+    .job__bullets li + li { margin-top: 8px; }
+    .job__bullets li::marker { color: var(--accent); }
 
-    /* ── Description bullets ── */
-    .exp-card__body {
-      font-size: 16px; font-weight: 300; line-height: 1.85; color: #444;
-    }
-    .exp-card__body ul { list-style: none; display: flex; flex-direction: column; gap: 14px; }
-    .exp-card__body li { padding-left: 20px; position: relative; }
-    .exp-card__body li::before {
-      content: '';
-      position: absolute; left: 0; top: 12px;
-      width: 8px; height: 1.5px; background: #db634c;
-    }
-    .exp-card__body strong { font-weight: 600; color: #111; }
-
-    /* ── Tag chips ── */
-    .exp-card__tags {
-      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px;
-    }
-    .exp-card__tag {
-      font-size: 11px; font-weight: 600; letter-spacing: 0.06em;
-      text-transform: uppercase; color: #db634c;
-      padding: 4px 10px; border: 1px solid rgba(219,99,76,0.3);
-      border-radius: 2px; background: rgba(219,99,76,0.04);
-    }
-
-    /* ── Find More ── */
-    .exp-card__more { border-top: 1px solid #f0f0f0; padding-top: 24px; }
-    .exp-card__more-label {
-      font-size: 12px; font-weight: 600; color: #db634c;
-      letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 14px;
-    }
-    .exp-card__more-links { display: flex; flex-wrap: wrap; gap: 10px; }
-    .exp-card__more-link {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 13px; font-weight: 500; color: #555;
-      text-decoration: none; padding: 7px 16px;
-      border: 1px solid #e0e0e0; border-radius: 2px;
+    /* Find More, then tags: each under its own dividing line */
+    .job__more, .job__tags { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--rule); }
+    .job__more-label { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+    .job__links, .job__tags { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+    .job__link {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 16px;
+      border: 1px solid #e0e0e0; border-radius: 2px; background: none;
+      font-size: 13px; font-weight: 500; line-height: 1.6; color: #555; text-decoration: none;
       transition: border-color 0.2s, color 0.2s, background 0.2s;
     }
-    .exp-card__more-link:hover {
-      border-color: #db634c; color: #db634c; background: rgba(219,99,76,0.04);
+    a.job__link:hover, a.job__link:focus-visible { border-color: var(--accent); color: var(--accent); background: rgba(219, 99, 76, 0.04); }
+    a.job__link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .job__tags { gap: 8px; }
+    .job__tags li {
+      padding: 4px 10px; border: 1px solid rgba(219, 99, 76, 0.3); border-radius: 2px; background: rgba(219, 99, 76, 0.04);
+      font-size: 11px; font-weight: 600; letter-spacing: 0.06em; line-height: 1.6; text-transform: uppercase; color: var(--accent);
     }
-    .exp-card__more-link::after { content: '→'; font-size: 12px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-    /* ── Responsive ── */
+    /* ---------- Smaller screens ---------- */
+    @media (max-width: 900px) {
+      .job__group--titled { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
+    }
     @media (max-width: 768px) {
-      .experience-layout { grid-template-columns: 1fr; padding: 0 4%; }
-      .timeline-line { display: none; }
-      .exp-nav {
-        position: static; padding: 20px 0;
-        display: flex; gap: 10px; overflow-x: auto;
-        border-bottom: 1px solid #eee; margin-bottom: 32px;
-      }
-      .exp-nav-item { flex-shrink: 0; padding: 8px 12px; border: 1px solid #eee; border-radius: 2px; width: auto; }
-      .exp-content { padding: 0; }
-      .exp-card { min-height: auto; opacity: 1; transform: none; }
-      .exp-card__node { display: none; }
+      .exp { --rail: 40px; --node: 44px; grid-template-columns: minmax(0, 1fr); padding-left: calc(var(--node) / 2); }
+      .exp-nav { display: none; }
+      .exp-hero .hero__title { font-size: clamp(34px, 10vw, 60px); }
+      .job { min-height: 0; }
+      .job__main { opacity: 1; filter: none; transform: none; }
+      .job__link { padding: 11px 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .job__main, .job__node, .job__icon, .exp-nav__item span, .job__link { transition: none; }
+      .job__main { transform: none; }
     }
   </style>
 </head>
 <body>
+  <a class="back" href="/projects">← Back to Projects</a>
 
-  <nav class="nav">
-    <a class="back" href="/projects">← Back to Projects</a>
-  </nav>
+  <main class="wrap">
+    <header class="exp-hero">
+      <p class="exp-hero__index">{header.index}</p>
+      <h1 class="hero__title">{header.title.map((line) => <span>{line} </span>)}</h1>
+      <p class="exp-hero__tagline">{header.tagline}</p>
+    </header>
 
-  <div class="page-header">
-    <p class="page-index">01</p>
-    <h1 class="page-title">Energy, Infrastructure &amp; Sustainable Systems</h1>
-    <hr class="page-divider" />
-  </div>
+    <div class="exp">
+      <nav class="exp-nav" aria-label="Roles">
+        {jobs.map((job, i) => (
+          <button class:list={['exp-nav__item', { 'is-active': i === 0 }]} type="button" data-target={job.id}>
+            <span class="exp-nav__role">{job.nav.role}</span>
+            <span class="exp-nav__org">{job.nav.org}</span>
+            <span class="exp-nav__dates">{job.dates}</span>
+          </button>
+        ))}
+      </nav>
 
-  <div class="experience-layout">
+      <div class="exp-list">
+        {jobs.map((job, i) => (
+          <article class:list={['job', { 'is-active': i === 0 }]} id={job.id} aria-labelledby={`${job.id}-role`}>
+            <div class="job__node" aria-hidden="true"><span class="job__icon" style={`--icon: url('${job.iconUrl}')`}></span></div>
+            <div class="job__main">
+              <h2 class="job__role" id={`${job.id}-role`}>{job.role}</h2>
+              <p class="job__org">{job.org}</p>
+              <p class="job__when">{job.place} · {job.dates}</p>
+              {job.summary && <p class="job__summary">{job.summary}</p>}
 
-    <!-- Left sticky nav -->
-    <nav class="exp-nav" aria-label="Experience navigation">
-      <button class="exp-nav-item is-active" data-target="exp-nbi">
-        <div class="exp-nav-item__role">Project Manager</div>
-        <div class="exp-nav-item__org">New Buildings Institute</div>
-        <div class="exp-nav-item__dates">2023 – Present</div>
-      </button>
-      <button class="exp-nav-item" data-target="exp-gatik">
-        <div class="exp-nav-item__role">Fleet Sustainability Assoc.</div>
-        <div class="exp-nav-item__org">Gatik AI</div>
-        <div class="exp-nav-item__dates">Sep – Oct 2023</div>
-      </button>
-      <button class="exp-nav-item" data-target="exp-cbpd">
-        <div class="exp-nav-item__role">Research Assistant</div>
-        <div class="exp-nav-item__org">CBPD, CMU</div>
-        <div class="exp-nav-item__dates">2021 – 2023</div>
-      </button>
-      <button class="exp-nav-item" data-target="exp-crumble">
-        <div class="exp-nav-item__role">Research Assistant</div>
-        <div class="exp-nav-item__org">CRuMBLE, CMU</div>
-        <div class="exp-nav-item__dates">May – Aug 2022</div>
-      </button>
-      <button class="exp-nav-item" data-target="exp-samir">
-        <div class="exp-nav-item__role">Assistant Architect</div>
-        <div class="exp-nav-item__org">Samir Chinai Associates</div>
-        <div class="exp-nav-item__dates">2019 – 2021</div>
-      </button>
-      <button class="exp-nav-item" data-target="exp-iba">
-        <div class="exp-nav-item__role">Design Intern</div>
-        <div class="exp-nav-item__org">Ideas Beyond Architecture</div>
-        <div class="exp-nav-item__dates">Nov 2016 – Feb 2017</div>
-      </button>
-    </nav>
+              <div class="job__groups">
+                {job.groups.map((group) => (
+                  <section class:list={['job__group', { 'job__group--titled': group.heading }]}>
+                    {group.heading && <h3 class="job__heading">{group.heading}</h3>}
+                    <ul class="job__bullets">{group.bullets.map((b) => <li>{b}</li>)}</ul>
+                  </section>
+                ))}
+              </div>
 
-    <!-- Center timeline line -->
-    <div class="timeline-line"></div>
+              {job.links && (
+                <div class="job__more">
+                  <p class="job__more-label">Find More</p>
+                  <ul class="job__links">
+                    {job.links.map((link) => (
+                      <li>
+                        {link.href ? (
+                          <a class="job__link" href={link.href} target="_blank" rel="noopener noreferrer">
+                            {link.label} <span aria-hidden="true">→</span><span class="sr-only">(opens in a new tab)</span>
+                          </a>
+                        ) : (
+                          <span class="job__link">{link.label}</span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
-    <!-- Right scrolling content -->
-    <div class="exp-content">
-
-      <!-- 1. NBI — icon: grid / energy bar chart -->
-      <article class="exp-card is-active" id="exp-nbi">
-        <div class="exp-card__node">
-          <!-- Energy/grid icon -->
-          <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M10 2L4 11h5.5l-1 7 7-10H10L10 2z" fill="white" stroke="white" stroke-width="0.5" stroke-linejoin="round"/>
-          </svg>
-        </div>
-        <div class="exp-card__image">
-          <div class="exp-card__image-placeholder">Image placeholder — New Buildings Institute</div>
-        </div>
-        <div>
-          <div class="exp-card__tags">
-            <span class="exp-card__tag">Policy</span>
-            <span class="exp-card__tag">Grid</span>
-            <span class="exp-card__tag">ESS</span>
-            <span class="exp-card__tag">EV Charging</span>
-            <span class="exp-card__tag">Decarbonization</span>
-          </div>
-        </div>
-        <div class="exp-card__header">
-          <h2 class="exp-card__role">Project Manager – Codes &amp; Policy</h2>
-          <p class="exp-card__org">New Buildings Institute (NBI), OR</p>
-          <p class="exp-card__dates">2023 – Present</p>
-        </div>
-        <div class="exp-card__body">
-          <ul>
-            <li>Spearheaded project planning &amp; execution of multi-release projects across <strong>grid interactivity, DR, V2X, ESS, solar PV, EV charging, and energy resilience</strong>, delivering scalable solutions aligned with evolving codes, standards, and policies.</li>
-            <li>Orchestrated end-to-end delivery of <strong>13+ high-impact technical deliverables</strong> advancing market adoption and code readiness of grid electrification and decarbonization technologies under utility-led zero net energy (ZNE) initiatives.</li>
-            <li>Devised policy frameworks for <strong>Pacific Northwest data center infrastructure</strong>, aligning regulatory and market dynamics with grid interconnection and infrastructure performance improvement for hyperscale operators.</li>
-            <li>Built San Diego's municipal design guidelines for stand-alone &amp; grid-interactive solar PV, EV charging infrastructure, and ESS, enabling policy-compliant project execution and establishing bidder-ready procurement frameworks.</li>
-            <li>Directed code compliance modeling in Ekotrope and quantified TOU savings across utility rate structures for V2B systems.</li>
-            <li>Assessed building stock energy and carbon emissions across <strong>7+ U.S. cities</strong>, benchmarking 100+ commercial buildings to identify decarbonization pathways and inform regional climate strategy and policy development.</li>
-            <li>Formulated for EVCS adoption under ASHRAE 90.1, informing infrastructure readiness and code provisions.</li>
-          </ul>
-        </div>
-        <div class="exp-card__more">
-          <p class="exp-card__more-label">Find More</p>
-          <div class="exp-card__more-links">
-            <a class="exp-card__more-link" href="#">GTZ Conference</a>
-            <a class="exp-card__more-link" href="#">Grid Interactive Buildings</a>
-            <a class="exp-card__more-link" href="#">UHI Policy Research</a>
-            <a class="exp-card__more-link" href="#">ZNE Initiatives</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- 2. Gatik — icon: autonomous vehicle / leaf -->
-      <article class="exp-card" id="exp-gatik">
-        <div class="exp-card__node">
-          <!-- Leaf / sustainability icon -->
-          <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M10 2C6 2 3 5 3 9c0 3.5 2.5 6.5 6 7.5V18h2v-1.5c3.5-1 6-4 6-7.5 0-4-3-7-7-7z" fill="white"/>
-            <line x1="10" y1="18" x2="10" y2="11" stroke="white" stroke-width="1.5"/>
-          </svg>
-        </div>
-        <div class="exp-card__image">
-          <div class="exp-card__image-placeholder">Image placeholder — Gatik AI</div>
-        </div>
-        <div>
-          <div class="exp-card__tags">
-            <span class="exp-card__tag">GHG Protocol</span>
-            <span class="exp-card__tag">Fleet</span>
-            <span class="exp-card__tag">CDP</span>
-            <span class="exp-card__tag">Lifecycle Emissions</span>
-          </div>
-        </div>
-        <div class="exp-card__header">
-          <h2 class="exp-card__role">Fleet Sustainability Associate</h2>
-          <p class="exp-card__org">Gatik, CA</p>
-          <p class="exp-card__dates">Sep 2023 – Oct 2023</p>
-        </div>
-        <div class="exp-card__body">
-          <ul>
-            <li>Designed enterprise decarbonization roadmap for a Series C AV company (fleet of 50+ vehicles), establishing baseline GHG inventories aligned with <strong>GHG Protocol and CDP</strong>, and implementing scalable carbon accounting frameworks.</li>
-            <li>Benchmarked lifecycle emissions, conducted policy analysis, and developed KPIs across transportation and product systems, identifying <strong>~25% emissions reduction opportunities</strong> and delivering long-term data-driven sustainability strategies.</li>
-          </ul>
-        </div>
-        <div class="exp-card__more">
-          <p class="exp-card__more-label">Find More</p>
-          <div class="exp-card__more-links">
-            <a class="exp-card__more-link" href="#">Fleet Decarbonization</a>
-            <a class="exp-card__more-link" href="#">GHG Protocol</a>
-            <a class="exp-card__more-link" href="#">CDP Reporting</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- 3. CBPD — icon: research / microscope / data -->
-      <article class="exp-card" id="exp-cbpd">
-        <div class="exp-card__node">
-          <!-- Data / research icon -->
-          <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="3" y="13" width="3" height="5" rx="1" fill="white"/>
-            <rect x="8.5" y="9" width="3" height="9" rx="1" fill="white"/>
-            <rect x="14" y="5" width="3" height="13" rx="1" fill="white"/>
-            <polyline points="4.5,12 10,8 15.5,4" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <div class="exp-card__image">
-          <div class="exp-card__image-placeholder">Image placeholder — CBPD, Carnegie Mellon University</div>
-        </div>
-        <div>
-          <div class="exp-card__tags">
-            <span class="exp-card__tag">Net-Zero</span>
-            <span class="exp-card__tag">Policy</span>
-            <span class="exp-card__tag">NASEM</span>
-            <span class="exp-card__tag">IIJA</span>
-            <span class="exp-card__tag">IRA</span>
-          </div>
-        </div>
-        <div class="exp-card__header">
-          <h2 class="exp-card__role">Research Assistant</h2>
-          <p class="exp-card__org">Center for Building Performance &amp; Diagnostics | Prof. Vivian Loftness | CMU, PA</p>
-          <p class="exp-card__dates">2021 – 2023</p>
-        </div>
-        <div class="exp-card__body">
-          <ul>
-            <li>Synthesized data-driven recommendations to achieve <strong>net-zero carbon by 2050</strong> in the built environment, contributing to the National Academy of Sciences, Engineering, and Medicine (NASEM) report, informing policy recommendations.</li>
-            <li>Analyzed federal clean energy funding mechanisms under the <strong>Infrastructure Investment and Jobs Act (IIJA)</strong> and Inflation Reduction Act (IRA) to shape equitable renewable energy policies and scalable deployment strategies.</li>
-          </ul>
-        </div>
-        <div class="exp-card__more">
-          <p class="exp-card__more-label">Find More</p>
-          <div class="exp-card__more-links">
-            <a class="exp-card__more-link" href="#">NASEM Report</a>
-            <a class="exp-card__more-link" href="#">IIJA &amp; IRA Policy</a>
-            <a class="exp-card__more-link" href="#">Net-Zero Research</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- 4. CRuMBLE — icon: molecule / material -->
-      <article class="exp-card" id="exp-crumble">
-        <div class="exp-card__node">
-          <!-- Molecule / atom icon -->
-          <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="10" cy="10" r="2.5" fill="white"/>
-            <circle cx="4" cy="5" r="1.5" fill="white" opacity="0.7"/>
-            <circle cx="16" cy="5" r="1.5" fill="white" opacity="0.7"/>
-            <circle cx="4" cy="15" r="1.5" fill="white" opacity="0.7"/>
-            <circle cx="16" cy="15" r="1.5" fill="white" opacity="0.7"/>
-            <line x1="10" y1="10" x2="4" y2="5" stroke="white" stroke-width="1" opacity="0.5"/>
-            <line x1="10" y1="10" x2="16" y2="5" stroke="white" stroke-width="1" opacity="0.5"/>
-            <line x1="10" y1="10" x2="4" y2="15" stroke="white" stroke-width="1" opacity="0.5"/>
-            <line x1="10" y1="10" x2="16" y2="15" stroke="white" stroke-width="1" opacity="0.5"/>
-          </svg>
-        </div>
-        <div class="exp-card__image">
-          <div class="exp-card__image-placeholder">Image placeholder — CRuMBLE Research, CMU</div>
-        </div>
-        <div>
-          <div class="exp-card__tags">
-            <span class="exp-card__tag">Circular Economy</span>
-            <span class="exp-card__tag">Material Research</span>
-            <span class="exp-card__tag">Carbon Reduction</span>
-          </div>
-        </div>
-        <div class="exp-card__header">
-          <h2 class="exp-card__role">Research Assistant – CRuMBLE Material Research</h2>
-          <p class="exp-card__org">Prof. Dana Cupkova | CMU, PA</p>
-          <p class="exp-card__dates">May – Aug 2022</p>
-        </div>
-        <div class="exp-card__body">
-          <ul>
-            <li>Executed experimental research on <strong>recycled asphalt shingles</strong> with varying binder compositions, analyzing compressive strength and carbon reduction impacts to support circular economy and sustainable material reuse.</li>
-          </ul>
-        </div>
-        <div class="exp-card__more">
-          <p class="exp-card__more-label">Find More</p>
-          <div class="exp-card__more-links">
-            <a class="exp-card__more-link" href="#">Recycled Asphalt Research</a>
-            <a class="exp-card__more-link" href="#">Circular Economy</a>
-            <a class="exp-card__more-link" href="#">Material Reuse</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- 5. Samir Chinai — icon: building / architecture -->
-      <article class="exp-card" id="exp-samir">
-        <div class="exp-card__node">
-          <!-- Building / architecture icon -->
-          <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="4" y="9" width="12" height="9" rx="0.5" fill="white" opacity="0.9"/>
-            <polygon points="2,9 10,2 18,9" fill="white"/>
-            <rect x="8" y="13" width="4" height="5" fill="#db634c"/>
-            <rect x="5.5" y="11" width="2" height="2" fill="#db634c" opacity="0.6"/>
-            <rect x="12.5" y="11" width="2" height="2" fill="#db634c" opacity="0.6"/>
-          </svg>
-        </div>
-        <div class="exp-card__image">
-          <div class="exp-card__image-placeholder">Image placeholder — Samir Chinai Associates, Mumbai</div>
-        </div>
-        <div>
-          <div class="exp-card__tags">
-            <span class="exp-card__tag">BIM LOD 300</span>
-            <span class="exp-card__tag">IGBC</span>
-            <span class="exp-card__tag">Green Building</span>
-            <span class="exp-card__tag">Clash Detection</span>
-          </div>
-        </div>
-        <div class="exp-card__header">
-          <h2 class="exp-card__role">Assistant Architect</h2>
-          <p class="exp-card__org">Samir Chinai Associates, Mumbai, India</p>
-          <p class="exp-card__dates">2019 – 2021</p>
-        </div>
-        <div class="exp-card__body">
-          <ul>
-            <li>Produced GFC drawings, technical details, and construction documentation for a <strong>platinum pre-certified green building</strong> under Indian Green Building Council standards, executed fully in BIM (LOD 300) and owned integrated BIM workflows.</li>
-            <li>Directed clash detection reports that <strong>reduced design conflicts by ~30%</strong> and improved cross-discipline coordination.</li>
-          </ul>
-        </div>
-        <div class="exp-card__more">
-          <p class="exp-card__more-label">Find More</p>
-          <div class="exp-card__more-links">
-            <a class="exp-card__more-link" href="#">Salsette 27</a>
-            <a class="exp-card__more-link" href="#">BIM Documentation</a>
-            <a class="exp-card__more-link" href="#">IGBC Green Building</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- 6. IBA — icon: pencil / design -->
-      <article class="exp-card" id="exp-iba">
-        <div class="exp-card__node">
-          <!-- Pencil / design icon -->
-          <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M14 3l3 3-9 9H5v-3L14 3z" fill="white" stroke="white" stroke-width="0.5" stroke-linejoin="round"/>
-            <line x1="3" y1="18" x2="17" y2="18" stroke="white" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
-          </svg>
-        </div>
-        <div class="exp-card__image">
-          <div class="exp-card__image-placeholder">Image placeholder — Ideas Beyond Architecture, Mumbai</div>
-        </div>
-        <div>
-          <div class="exp-card__tags">
-            <span class="exp-card__tag">Architecture</span>
-            <span class="exp-card__tag">Design</span>
-            <span class="exp-card__tag">Mumbai</span>
-          </div>
-        </div>
-        <div class="exp-card__header">
-          <h2 class="exp-card__role">Design Intern</h2>
-          <p class="exp-card__org">Ideas Beyond Architecture (IBA), Mumbai, India</p>
-          <p class="exp-card__dates">Nov 2016 – Feb 2017</p>
-        </div>
-        <div class="exp-card__body">
-          <ul>
-            <li>Contributed to residential and commercial design projects, developing technical drawings, design documentation, and conceptual presentations under senior architectural supervision.</li>
-            <li>Engaged in client-facing design reviews and coordinated across disciplines to ensure project delivery and design intent.</li>
-          </ul>
-        </div>
-        <div class="exp-card__more">
-          <p class="exp-card__more-label">Find More</p>
-          <div class="exp-card__more-links">
-            <a class="exp-card__more-link" href="#">Mumbai Projects</a>
-            <a class="exp-card__more-link" href="#">Design Portfolio</a>
-          </div>
-        </div>
-      </article>
-
+              <ul class="job__tags" aria-label="Topics">{job.tags.map((tag) => <li>{tag}</li>)}</ul>
+            </div>
+          </article>
+        ))}
+      </div>
     </div>
-  </div>
+  </main>
 
   <script is:inline>
     (function () {
-      const cards    = document.querySelectorAll('.exp-card');
-      const navItems = document.querySelectorAll('.exp-nav-item');
+      var jobs = Array.prototype.slice.call(document.querySelectorAll('.job'));
+      var items = Array.prototype.slice.call(document.querySelectorAll('.exp-nav__item'));
+      var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var canHover = window.matchMedia('(hover: hover) and (min-width: 769px)');
+      var current = -1, queued = false;
 
-      // Smooth scroll on nav click
-      navItems.forEach(btn => {
-        btn.addEventListener('click', () => {
-          const target = document.getElementById(btn.dataset.target);
-          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      function goTo(i) {
+        busy = true; heldX = lastX; heldY = lastY;
+        clearTimeout(settle); settle = setTimeout(release, 250);
+        jobs[i].scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'start' });
+      }
+
+      // Pointing at a role (in the menu, or its faint title / circle) brings it
+      // to the top. Guards that keep the page from running away: the pointer has
+      // to rest for a moment; only real pointer movement counts; and after a
+      // jump, hovering is off until scrolling stops and the pointer has moved
+      // 24px (the menu slides under the pointer, so a twitch must not count).
+      var timer = 0, wanted = -1, lastX = -1, lastY = -1;
+      var busy = false, settle = 0, heldX = null, heldY = null;
+      function release() { busy = false; }
+      window.addEventListener('scroll', function () {
+        if (busy) { clearTimeout(settle); settle = setTimeout(release, 150); }
+      }, { passive: true });
+      function cancel() { clearTimeout(timer); wanted = -1; }
+      document.addEventListener('mousemove', function (e) {
+        if (e.clientX === lastX && e.clientY === lastY) return;
+        lastX = e.clientX; lastY = e.clientY;
+        if (!canHover.matches || calm.matches || busy) return;
+        if (heldX !== null) {
+          if (Math.hypot(e.clientX - heldX, e.clientY - heldY) < 24) return;
+          heldX = heldY = null;
+        }
+        var el = e.target.closest && e.target.closest('.exp-nav__item, .job__role, .job__node');
+        if (!el) { cancel(); return; }
+        var i = el.matches('.exp-nav__item') ? items.indexOf(el) : jobs.indexOf(el.closest('.job'));
+        if (i === wanted) return;
+        cancel();
+        if (i === current) return;
+        wanted = i;
+        timer = setTimeout(function () { goTo(i); }, 160);
+      });
+      window.addEventListener('wheel', cancel, { passive: true });
+
+      items.forEach(function (btn, i) {
+        btn.addEventListener('click', function () { cancel(); goTo(i); });
+      });
+      jobs.forEach(function (job, i) {
+        job.addEventListener('click', function (e) {
+          if (i !== current && e.target.closest('.job__role, .job__node')) { cancel(); goTo(i); }
         });
       });
 
-      // Activate card + nav + fade siblings
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (!entry.isIntersecting) return;
-          const id = entry.target.id;
-
-          cards.forEach(c => {
-            const active = c.id === id;
-            c.classList.toggle('is-active', active);
-            c.style.opacity     = active ? '1'   : '0.18';
-            c.style.transform   = active ? 'translateY(0) scale(1)' : 'translateY(10px) scale(0.99)';
-          });
-
-          navItems.forEach(n => {
-            n.classList.toggle('is-active', n.dataset.target === id);
-          });
+      // Current role = the last one whose top has risen past 60% of the window.
+      function update() {
+        queued = false;
+        var line = window.innerHeight * 0.6, next = 0;
+        jobs.forEach(function (j, i) { if (j.getBoundingClientRect().top <= line) next = i; });
+        if (next === current) return;
+        current = next;
+        jobs.forEach(function (j, i) {
+          j.classList.toggle('is-active', i === next);
+          j.classList.toggle('is-past', i < next);
         });
-      }, { threshold: 0.35, rootMargin: '-8% 0px -8% 0px' });
-
-      cards.forEach(c => observer.observe(c));
+        items.forEach(function (b, i) {
+          b.classList.toggle('is-active', i === next);
+          if (i === next) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+        });
+      }
+      function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+      window.addEventListener('scroll', queue, { passive: true });
+      window.addEventListener('resize', queue);
+      update();
     })();
   </script>
-
 </body>
 </html>
