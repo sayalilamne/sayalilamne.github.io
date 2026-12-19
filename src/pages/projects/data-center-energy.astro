@@ -1,4 +1,14 @@
 ---
+import { optimizedImage } from "../../lib/optimized-image";
+import energyMixSrc from "../../assets/data-center/energy-mix.png";
+import ppaRiskSrc from "../../assets/data-center/ppa-risk-engine.png";
+import resourceFlowSrc from "../../assets/data-center/energy-resource-flow.png";
+import renewableInvestmentSrc from "../../assets/data-center/renewable-investment.png";
+
+const energyMix = await optimizedImage(energyMixSrc);
+const ppaRisk = await optimizedImage(ppaRiskSrc);
+const resourceFlow = await optimizedImage(resourceFlowSrc);
+const renewableInvestment = await optimizedImage(renewableInvestmentSrc);
 const title = "Data Center Energy & Decarbonization";
 ---
 <html lang="en">
@@ -12,20 +22,262 @@ const title = "Data Center Energy & Decarbonization";
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { font-family: 'Raleway', sans-serif; background: #fff; color: #111; }
-    .back { display: inline-block; margin: 40px 5%; font-size: 14px; color: #db634c; text-decoration: none; letter-spacing: 0.05em; }
-    .back:hover { text-decoration: underline; }
-    .hero { padding: 80px 5% 120px; }
+
+    /* same type as the cards' grey taglines (.cat-card__desc) */
+    /* on hover: underlined (arrow included) and terracotta */
+    .back {
+      display: inline-block;
+      margin: 40px 5%;
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.5;
+      color: #808080; /* the Projects page intro text */
+      text-decoration: none;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+      transition: color 0.3s ease;
+    }
+    .back:hover, .back:focus-visible { color: #db634c; text-decoration-line: underline; }
+    .back:focus-visible { outline: 2px solid #db634c; outline-offset: 3px; }
+
+    .hero { padding: 80px 5% 100px; }
     .index { font-size: 13px; font-weight: 500; color: #db634c; font-family: system-ui, sans-serif; margin-bottom: 24px; }
     h1 { font-size: clamp(36px, 6vw, 72px); font-weight: 600; line-height: 1.1; letter-spacing: -0.5px; max-width: 800px; }
-    .placeholder { margin-top: 80px; padding: 60px; background: #f5f5f5; text-align: center; color: #aaa; font-size: 16px; font-weight: 300; border-radius: 2px; }
+
+    /* ---- Sub-projects section ---- */
+    .subprojects-section {
+      padding: 0 5% 120px;
+    }
+    .subprojects-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px 20px;
+    }
+
+    /* Cards — identical to homepage .cat-card pattern */
+    .cat-card {
+      display: flex;
+      flex-direction: column;
+      background: transparent;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .cat-card__top {
+      position: relative;
+      padding-left: 28px;
+    }
+    .cat-card__index {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      font-family: system-ui, sans-serif;
+      font-weight: 500;
+      font-size: 13px;
+      line-height: 1;
+      color: #db634c;
+    }
+    .cat-card__media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background-color: #f2f2f2;
+      overflow: hidden;
+      border: 1px solid #e8e8e8; /* thin frame around the dashboard screenshots */
+    }
+    .cat-card__fill {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #f2f2f2;
+      background-size: cover;
+      background-position: center;
+      transform: scale(1);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cat-card__text {
+      padding-top: 14px;
+    }
+    .cat-card__subheading {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 500;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #db634c;
+      margin: 0 0 6px;
+    }
+    .cat-card__title {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 600;
+      font-size: 18px;
+      line-height: 1.3;
+      color: #111111;
+      margin: 0;
+    }
+    .cat-card__desc {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #6b6b6b;
+      margin: 8px 0 0;
+    }
+    .cat-card__title,
+    .cat-card__subheading {
+      transition: color 0.3s ease, font-size 0.3s ease;
+    }
+    .cat-card:hover .cat-card__fill,
+    .cat-card.is-active .cat-card__fill {
+      transform: scale(1.1);
+    }
+    .cat-card:hover .cat-card__title,
+    .cat-card.is-active .cat-card__title {
+      color: #db634c;
+      font-size: 20px;
+    }
+
+    /* Scroll-reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(60px);
+      transition:
+        opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 880px) {
+      .subprojects-grid { grid-template-columns: repeat(2, 1fr); gap: 44px 36px; }
+    }
+    @media (max-width: 560px) {
+      .subprojects-grid { grid-template-columns: 1fr; gap: 40px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .cat-card__fill { transition: none; }
+      .back { transition: none; }
+    }
   </style>
 </head>
 <body>
   <a class="back" href="/projects">← Back to Projects</a>
+
   <div class="hero">
     <p class="index">02</p>
     <h1>{title}</h1>
-    <div class="placeholder">Content coming soon</div>
   </div>
+
+  <section class="subprojects-section">
+    <div class="subprojects-grid">
+        <a class="cat-card reveal" href="https://sayalilamne.com/energy-market-analysis/#overview" aria-pressed="false">
+          <div class="cat-card__top">
+            <span class="cat-card__index">01</span>
+            <div class="cat-card__media"><span class="cat-card__fill" style={`background-image: url('${energyMix}'); background-position: center top;`}></span></div>
+          </div>
+          <div class="cat-card__text">
+            <p class="cat-card__subheading">Energy strategy decision tool</p>
+            <h3 class="cat-card__title">Data Center Energy Mix &amp; Infrastructure Strategy - Dashboard</h3>
+            <p class="cat-card__desc">Optimize the on-site energy mix for a 175 MW data center.</p>
+          </div>
+        </a>
+
+        <a class="cat-card reveal" href="https://sayalilamne.com/ppa-risk-engine/#instructions" aria-pressed="false">
+          <div class="cat-card__top">
+            <span class="cat-card__index">02</span>
+            <div class="cat-card__media"><span class="cat-card__fill" style={`background-image: url('${ppaRisk}'); background-position: center top;`}></span></div>
+          </div>
+          <div class="cat-card__text">
+            <p class="cat-card__subheading">Energy procurement decision tool</p>
+            <h3 class="cat-card__title">Data Center Power Procurement &amp; PPA Risk Engine - Dashboard</h3>
+            <p class="cat-card__desc">Plan 15 years of power purchases: contracts, costs and remaining price risk.</p>
+          </div>
+        </a>
+
+        <a class="cat-card reveal" href="https://sayalilamne.com/data-center-energy-dashboard/#overview" aria-pressed="false">
+          <div class="cat-card__top">
+            <span class="cat-card__index">03</span>
+            <div class="cat-card__media"><span class="cat-card__fill" style={`background-image: url('${resourceFlow}'); background-position: left top;`}></span></div>
+          </div>
+          <div class="cat-card__text">
+            <p class="cat-card__subheading">Cooling Design decision Engine</p>
+            <h3 class="cat-card__title">Data Center Energy &amp; Resource Flow – Dashboard</h3>
+            <p class="cat-card__desc">Compare cooling designs by their power, water and heat use on a 100 MW AI campus.</p>
+          </div>
+        </a>
+
+        <a class="cat-card reveal" href="https://sayalilamne.com/renewable-energy-investment-dashboard/#/instructions" aria-pressed="false">
+          <div class="cat-card__top">
+            <span class="cat-card__index">04</span>
+            <div class="cat-card__media"><span class="cat-card__fill" style={`background-image: url('${renewableInvestment}'); background-position: center top;`}></span></div>
+          </div>
+          <div class="cat-card__text">
+            <p class="cat-card__subheading">Solar Investment Screening</p>
+            <h3 class="cat-card__title">Renewable Energy Investment Intelligence - Dashboard</h3>
+            <p class="cat-card__desc">Test a utility-scale solar project&#39;s returns, financing and path to its hurdle rate.</p>
+          </div>
+        </a>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      // Scroll-reveal
+      const items = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.15, rootMargin: '0px 0px -10% 0px' }
+        );
+        items.forEach((el, i) => {
+          el.style.transitionDelay = Math.min(i * 80, 320) + 'ms';
+          io.observe(el);
+        });
+      }
+
+      // Single-select active state (mirrors homepage behavior)
+      const cards = document.querySelectorAll('.cat-card');
+      function selectCard(card) {
+        const wasActive = card.classList.contains('is-active');
+        cards.forEach((c) => {
+          c.classList.remove('is-active');
+          c.setAttribute('aria-pressed', 'false');
+        });
+        if (!wasActive) {
+          card.classList.add('is-active');
+          card.setAttribute('aria-pressed', 'true');
+        }
+      }
+      cards.forEach((card) => {
+        card.addEventListener('click', (e) => {
+          // Only prevent navigation on second click (deselect), allow on first
+          if (!card.classList.contains('is-active')) {
+            selectCard(card);
+          }
+        });
+        card.addEventListener('keydown', (e) => {
+          if (e.key === ' ' || e.key === 'Spacebar') {
+            e.preventDefault();
+            card.click();
+          }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
